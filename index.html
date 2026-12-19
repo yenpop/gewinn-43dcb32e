@@ -813,4 +813,43 @@ document.querySelectorAll(".langbar button").forEach(function(b){
 try{if(isDE&&localStorage.getItem("de-giveaway-lang")==="en"){
   document.documentElement.lang="en";applyLang();}}catch(e){}
 })();
-</script></body></html>
+</script><style id="premium-v6">
+/* premium-v6 2026-12-20: 活動需要消費 rename; mobile one-line title/headings; desktop left full-height map, aligned rows, right warning/buttons, bobbing animation stage (no sliding, never covers text). Mobile gets no desktop right-align/stage. */
+header h1,.hero h1{white-space:nowrap!important;background:none!important;color:#FFFDF5!important;-webkit-text-fill-color:#FFFDF5!important;-webkit-text-stroke:1px rgba(255,183,71,.85);text-shadow:0 2px 0 #050A1A,0 3px 0 rgba(5,10,26,.9),2px 0 0 rgba(5,10,26,.55),-2px 0 0 rgba(5,10,26,.55),0 0 14px rgba(255,209,102,.55),0 8px 20px rgba(0,0,0,.5)!important;filter:none!important}
+details.bigsec>summary,details.cat>summary{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+details.bigsec>summary .secshare,details.cat>summary .secshare{flex:0 0 auto!important;margin-left:10px}
+@media(min-width:641px){
+header,.hero{position:relative!important;padding-left:128px!important}
+header h1 .map3d,.hero h1 .map3d{position:absolute!important;left:18px!important;top:10px!important;height:calc(100% - 20px)!important;width:auto!important;max-width:96px;margin:0!important;vertical-align:baseline!important}
+header h1 .mapdecor,.hero h1 .mapdecor{display:none!important}
+.headtitles{flex:0 1 auto!important}
+.headrow1 .headanim{flex:1 1 auto!important;height:70px!important;overflow:hidden!important}
+.headrow1 .headanim .trav{animation:headbob6 2.2s ease-in-out infinite!important;top:24px!important}
+.headrow1 .headanim .trav:nth-child(1){left:14%!important}
+.headrow1 .headanim .trav:nth-child(2){left:34%!important;animation-delay:-.4s!important;top:12px!important}
+.headrow1 .headanim .trav:nth-child(3){left:54%!important;animation-delay:-.8s!important;top:30px!important}
+.headrow1 .headanim .trav:nth-child(4){left:72%!important;animation-delay:-1.2s!important;top:16px!important}
+.headrow1 .headanim .trav:nth-child(5){left:88%!important;animation-delay:-1.6s!important;top:32px!important}
+@keyframes headbob6{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+.headrow2{flex-wrap:nowrap!important;gap:14px!important}
+.headrow2 .warnbadge{margin-left:auto!important;white-space:nowrap}
+.headrow2 .pagenav{gap:14px!important}
+.headrow2 .langbar{margin-left:0!important}
+details.bigsec>summary{font-size:clamp(19px,2.4vw,26px)!important}
+}
+@media(max-width:640px){
+header,.hero{padding:11px 12px 10px!important}
+.headrow1{gap:6px!important;min-height:0!important}
+.headtitles{flex:1 1 auto!important;min-width:0!important}
+header h1,.hero h1{font-size:clamp(20px,6.4vw,28px)!important;letter-spacing:.01em!important}
+header h1 .map3d,.hero h1 .map3d{height:40px!important;vertical-align:-8px!important;margin-right:5px!important}
+header h1 .mapdecor,.hero h1 .mapdecor{display:none!important}
+.headrow1 .headanim{display:none!important}
+.headsub{font-size:13px!important;letter-spacing:.14em!important;white-space:nowrap}
+.headrow2{gap:8px!important}
+.headrow2 .refreshrow button,.headrow2 .refreshbtn{font-size:12.5px!important;padding:4px 10px!important}
+details.bigsec>summary{font-size:clamp(15px,4.6vw,19px)!important;padding-left:10px!important;padding-right:10px!important}
+details.bigsec>summary .secshare{font-size:11.5px!important;padding:4px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){.headrow1 .headanim .trav{animation:none!important}}
+</style></body></html>
