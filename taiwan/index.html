@@ -4723,8 +4723,8 @@ var DOCS={
     zh:["免責聲明","<p>「我來找好康」只是整理公開的抽獎、買一送一與折扣資訊，方便大家一次看完。我們不是活動主辦單位，也沒有和主辦單位合作。</p><p>活動內容、參加資格、期限、獎品與名額，都以主辦單位官方公告為準；資訊可能有誤或臨時變更，參加前請到官方連結再確認一次。</p><p>你參加活動、消費或領獎所產生的任何費用、損失或爭議，請直接向主辦單位反映，本站不負擔相關責任。</p>"],
     en:["Disclaimer","<p>“我來找好康” only aggregates public giveaway, buy-one-get-one and discount information for convenience. We are not the organizer of any activity and have no partnership with the organizers.</p><p>Activity details, eligibility, deadlines, prizes and quotas follow the organizer's official announcement. Information may contain errors or change at short notice — please re-check via the official link before joining.</p><p>Any cost, loss or dispute arising from joining, purchasing or claiming a prize should be taken up with the organizer; this site is not liable for it.</p>"]},
   privacy:{
-    zh:["隱私說明","<p>本站不需要註冊，也不會要你填姓名、電話或任何個人資料。</p><p>為了方便使用，你的瀏覽器會在本機記住兩件事：這台裝置已輸入過密碼（下次不用再打），以及德國頁的語言選擇。這些只存在你自己的裝置裡，不會傳送給我們；清除瀏覽器資料即可刪除。</p><p>本站使用 Umami 做匿名訪客統計（看有多少人來、來自哪個國家城市的大概），不記錄完整 IP、不追蹤個人身分，也不會記錄你看了哪些活動。</p><p>點「確定前往」後，你會離開本站前往主辦單位網站，那邊的隱私做法以該網站的說明為準。</p>"],
-    en:["Privacy","<p>This site needs no registration and never asks for your name, phone number or any personal data.</p><p>For convenience, your browser remembers two things locally on your own device: that this device has entered the password (so you don't type it again), and your language choice on the Germany page. These stay on your device and are not sent to us; clearing your browser data removes them.</p><p>This site uses Umami for anonymous visitor statistics (roughly how many people visit and from which country/city), without recording full IP addresses or tracking individual identity, and does not record which activities you view.</p><p>After you tap “Continue” you leave this site for the organizer's website, whose own privacy practices then apply.</p>"]},
+    zh:["隱私說明","<p>本站不需要註冊，也不會要你填姓名、電話或任何個人資料。你填的暱稱會存到會員後台，只供管理員核准加入使用。</p><p>為了方便使用，你的瀏覽器會在本機記住兩件事：這台裝置已輸入過密碼（下次不用再打），以及德國頁的語言選擇。這些只存在你自己的裝置裡，不會傳送給我們；清除瀏覽器資料即可刪除。</p><p>本站使用 Umami 做匿名訪客統計（看有多少人來、來自哪個國家城市的大概），不記錄完整 IP、不追蹤個人身分，也不會記錄你看了哪些活動。</p><p>點「確定前往」後，你會離開本站前往主辦單位網站，那邊的隱私做法以該網站的說明為準。</p>"],
+    en:["Privacy","<p>This site needs no registration and never asks for your name, phone number or any personal data. The nickname you enter is stored in our member backend and used only for the admin to approve your access.</p><p>For convenience, your browser remembers two things locally on your own device: that this device has entered the password (so you don't type it again), and your language choice on the Germany page. These stay on your device and are not sent to us; clearing your browser data removes them.</p><p>This site uses Umami for anonymous visitor statistics (roughly how many people visit and from which country/city), without recording full IP addresses or tracking individual identity, and does not record which activities you view.</p><p>After you tap “Continue” you leave this site for the organizer's website, whose own privacy practices then apply.</p>"]},
   contact:{
     zh:["聯絡我們","<p>活動資訊有誤、連結壞掉，或想請我們取消某一篇，請透過 Telegram 回報，並附上<strong>活動名稱</strong>與<strong>活動編號／官方連結</strong>，我們確認後會處理，下一次更新時同步到網站上。</p><p>Telegram：<a href=&quot;https://t.me/wo_lai_zhao_hao_kang_123bot&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>@wo_lai_zhao_hao_kang_123bot</a></p>"],
     en:["Contact us","<p>If an activity is wrong, a link is broken, or you would like an item removed, please report it via Telegram with the <strong>activity name</strong> and its <strong>ID / official link</strong>. We will check it and sync the change to the site at the next update.</p><p>Telegram: <a href=&quot;https://t.me/wo_lai_zhao_hao_kang_123bot&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>@wo_lai_zhao_hao_kang_123bot</a></p>"]},
@@ -5253,4 +5253,129 @@ function ckSet(k,v){try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=3
    greet();},900);});
  greet();
 })();
-</script><script id="pwa-v8">if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});}</script></body></html>
+</script><script id="pwa-v8">if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});}</script><style id="member-v1-css">
+#memberApply{margin-top:14px;border-top:1px dashed #cbd5e1;padding-top:12px}
+#memberApply button.alt{background:#fff!important;color:#1E3A8A!important;border:2px solid #1E3A8A!important;box-shadow:none!important}
+#memberApply .mnote{font-size:14px;color:#64748b;line-height:1.6}
+#memberWait{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0B1226,#1E3A8A);display:flex;align-items:center;justify-content:center;padding:16px}
+#memberWait[hidden]{display:none!important}
+#memberWait .box{background:#fff;border-radius:20px;padding:28px 22px;max-width:400px;width:100%;text-align:center;color:#101828;box-shadow:0 24px 48px -16px rgba(0,0,0,.6)}
+#memberWait h2{margin:0 0 10px;font-size:24px;line-height:1.35;overflow-wrap:break-word}
+#memberWait p{color:#475569;line-height:1.7}
+#memberWait button{width:100%;min-height:48px;border-radius:999px;border:2px solid #1E3A8A;background:#fff;color:#1E3A8A;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
+</style>
+<script id="member-v1">
+(function(){
+"use strict";
+var SB="https://cfbkbjlvmphfgchlfwou.supabase.co";
+var KEY="sb_publishable_Ho05YHLYUaRt6xIWVasR7w_RYuy-fNk";
+function ls(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}}
+function ck(k){var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}
+function en(){return document.documentElement.lang==="en"||ls("de-giveaway-lang")==="en"||ls("haokang-member-lang")==="en"}
+var T={
+ apply:{zh:"沒有密碼，申請加入",en:"No password? Apply to join"},
+ applyNote:{zh:"填暱稱送出申請，管理員核准後就能進來，不用密碼。",en:"Enter a nickname and apply. Once the admin approves you, you can come in — no password needed."},
+ send:{zh:"送出申請",en:"Send application"},
+ sending:{zh:"送出中…",en:"Sending…"},
+ needNick:{zh:"請先輸入暱稱",en:"Please enter a nickname first"},
+ fail:{zh:"送不出去，檢查網路再試一次。",en:"Couldn't send it — check your connection and try again."},
+ waitT:{zh:"申請已送出，等管理員核准",en:"Application sent — waiting for approval"},
+ waitP:{zh:"管理員核准後，重新打開這一頁就會自動放行，不用再填一次。",en:"Once approved, just reopen this page and you'll be let in automatically. No need to apply again."},
+ pendingT:{zh:"還在等核准",en:"Still waiting for approval"},
+ removedT:{zh:"你已被管理員移除",en:"You have been removed by the admin"},
+ removedP:{zh:"如有疑問，請透過 Telegram 聯絡我們。",en:"If you think this is a mistake, contact us on Telegram."},
+ recheck:{zh:"再檢查一次",en:"Check again"},
+ checking:{zh:"檢查中…",en:"Checking…"},
+ usePw:{zh:"我有密碼，用密碼進",en:"I have a password — use it instead"},
+ approved:{zh:"核准了，歡迎進來！",en:"Approved — welcome in!"}
+};
+function t(k){return en()?T[k].en:T[k].zh}
+function deviceId(){var d=ls("haokang-device-id")||ck("haokang-device-id");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+"-"+Math.random().toString(36).slice(2);set("haokang-device-id",d)}return d}
+function headers(){return{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"}}
+function insertMember(nick,type,status){
+ var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";
+ return fetch(SB+"/rest/v1/members",{method:"POST",headers:Object.assign(headers(),{"Prefer":"return=minimal"}),
+  body:JSON.stringify({id:id||undefined,nickname:nick,pass_type:type,status:status,device_id:deviceId()})})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return id});
+}
+function rpcStatus(id){
+ return fetch(SB+"/rest/v1/rpc/get_member_status",{method:"POST",headers:headers(),body:JSON.stringify({member_id:id})})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(v){return typeof v==="string"?v:(v&&v.status)||""});
+}
+function unlock(){var g=document.getElementById("gate");if(g)g.hidden=true;document.body.style.overflow="";var w=document.getElementById("memberWait");if(w)w.hidden=true}
+function showWait(kind){
+ var w=document.getElementById("memberWait");
+ if(!w){w=document.createElement("div");w.id="memberWait";document.body.appendChild(w)}
+ var title=kind==="removed"?t("removedT"):(kind==="pending"?t("pendingT"):t("waitT"));
+ var body=kind==="removed"?t("removedP"):t("waitP");
+ w.innerHTML='<div class="box"><h2>'+title+'</h2><p>'+body+'</p>'+
+  (kind==="removed"?"":'<button type="button" id="memberRecheck">'+t("recheck")+'</button>')+
+  '<button type="button" id="memberUsePw">'+t("usePw")+'</button></div>';
+ w.hidden=false;document.body.style.overflow="hidden";
+ var rc=document.getElementById("memberRecheck");
+ if(rc)rc.addEventListener("click",function(){rc.textContent=t("checking");checkStatus(true)});
+ document.getElementById("memberUsePw").addEventListener("click",function(){
+   w.hidden=true;var g=document.getElementById("gate");if(g){g.hidden=false;document.body.style.overflow="hidden"}});
+}
+function checkStatus(manual){
+ var id=ls("haokang-member-id")||ck("haokang-member-id");
+ if(!id)return;
+ rpcStatus(id).then(function(st){
+   if(st==="approved"){set("haokang-member-status","approved");unlock()}
+   else if(st==="removed"){set("haokang-member-status","removed");showWait("removed")}
+   else if(st==="pending"){set("haokang-member-status","pending");if(!ls("giveaway-gate"))showWait("pending")}
+ }).catch(function(){/* RPC not ready / offline: degrade silently, password gate still works */});
+}
+function pendingDirectRetry(){
+ var raw=ls("haokang-member-pending-direct");if(!raw)return;
+ try{var o=JSON.parse(raw);insertMember(o.nickname,"direct","approved").then(function(id){
+   if(id){set("haokang-member-id",id);set("haokang-member-status","approved")}
+   try{localStorage.removeItem("haokang-member-pending-direct")}catch(e){}
+ }).catch(function(){})}catch(e){}
+}
+function init(){
+ deviceId();
+ /* approved member device: let in even without password hash */
+ if(ls("haokang-member-status")==="approved"&&(ls("haokang-member-id")||ck("haokang-member-id")))unlock();
+ checkStatus(false);
+ pendingDirectRetry();
+ var gate=document.getElementById("gate");if(!gate)return;
+ var box=gate.querySelector(".gatebox");if(!box||document.getElementById("memberApply"))return;
+ var div=document.createElement("div");div.id="memberApply";
+ div.innerHTML='<button type="button" class="alt" id="memberApplyBtn">'+t("apply")+'</button>'+
+   '<p class="mnote">'+t("applyNote")+'</p><p id="memberErr" role="alert" style="color:#dc2626;font-weight:700;min-height:1.2em"></p>';
+ box.appendChild(div);
+ document.getElementById("memberApplyBtn").addEventListener("click",function(){
+   var inp=document.getElementById("gatenick");
+   var nick=inp?inp.value.trim():(ls("haokang-nickname")||"");
+   var err=document.getElementById("memberErr");
+   if(!nick){err.textContent=t("needNick");if(inp)inp.focus();return}
+   var btn=this;btn.disabled=true;btn.textContent=t("sending");err.textContent="";
+   set("haokang-nickname",nick);
+   insertMember(nick,"approval","pending").then(function(id){
+     if(id)set("haokang-member-id",id);
+     set("haokang-member-status","pending");
+     gate.hidden=true;showWait("sent");
+   }).catch(function(){btn.disabled=false;btn.textContent=t("apply");err.textContent=t("fail")});
+ });
+ /* direct password success -> register approved member (never block entry) */
+ var gbtn=document.getElementById("gatebtn");
+ if(gbtn)gbtn.addEventListener("click",function(){
+   setTimeout(function(){
+     if(!ls("giveaway-gate"))return; /* wrong password */
+     if(ls("haokang-member-status")==="approved"&&ls("haokang-member-id"))return;
+     var inp=document.getElementById("gatenick");
+     var nick=(inp&&inp.value.trim())||ls("haokang-nickname")||"";
+     if(!nick)return;
+     insertMember(nick,"direct","approved").then(function(id){
+       if(id)set("haokang-member-id",id);set("haokang-member-status","approved");
+     }).catch(function(){set("haokang-member-pending-direct",JSON.stringify({nickname:nick}))});
+   },1200);
+ });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+</body></html>
