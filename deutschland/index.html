@@ -113,7 +113,49 @@ a.card b{grid-column:1;grid-row:1;align-self:end}
 a.card .go{grid-column:1;grid-row:2;align-self:start}
 @media(max-width:560px){a.card .map3d{height:88px!important}}
 </style><!-- Umami placeholder: add website-id script here after user creates free Umami account; no visitor stats until then -->
-</head><body><div id="gate" hidden><div class="gatebox">
+<style id="figma-ui-v1">
+/* figma-ui-v1 modern buttons/cards 2026-12-19 */
+:root{--ink:#1f2430;--mut:#667085;--line:#f0e2cf;--red:#d92d20;--org:#f79009;--grn:#12b76a;--sh:0 2px 6px rgba(16,24,40,.06),0 12px 28px -12px rgba(185,28,28,.25);--sh2:0 4px 10px rgba(16,24,40,.08),0 18px 36px -14px rgba(185,28,28,.35)}
+body{background:linear-gradient(180deg,#fff3df,#fffaf2 340px,#fff7ea)!important;color:var(--ink)}
+button,.btn,.chip,.secshare,.sharebtn,.refreshbtn,.langbar button{font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .15s ease,filter .15s ease}
+button:active,.btn:active,.chip:active{transform:translateY(1px) scale(.97)!important;box-shadow:0 2px 6px rgba(16,24,40,.18)!important}
+@media(hover:hover){button:hover,.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}details.bigsec>summary:hover,details.cat>summary:hover{box-shadow:var(--sh2)}}
+details.bigsec>summary,h2,.toolsdetails>summary{border:1px solid var(--line)!important;background:linear-gradient(180deg,#fff,#fffaf3)!important;border-left:6px solid var(--red)!important;border-radius:18px!important;box-shadow:var(--sh)!important;padding:14px 16px!important;font-weight:800;letter-spacing:.2px}
+details.bigsec[open]>summary{border-left-color:var(--org)!important;background:linear-gradient(180deg,#fff7e8,#fff)!important}
+details.cat{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 2px 8px rgba(16,24,40,.05)!important;padding:8px 14px!important;margin:10px 0!important}
+details.cat>summary{padding:10px 2px!important;font-weight:800}
+summary{position:relative}
+details>summary::after{content:"›";margin-left:6px;font-size:22px;line-height:1;color:#d92d20;font-weight:900;transition:transform .15s}
+details[open]>summary::after{transform:rotate(90deg)}
+.card{background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 2px 8px rgba(16,24,40,.05)!important;padding:16px!important;margin:12px 0!important}
+.card h3{border:0!important;background:linear-gradient(135deg,#fff4e5,#ffe9e5)!important;border-radius:14px!important;padding:12px 14px!important;font-size:18px!important;font-weight:900;line-height:1.45}
+.btn{display:inline-flex!important;align-items:center;gap:7px;background:linear-gradient(135deg,#f04438,#d92d20 55%,#b42318)!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:12px 20px!important;font-weight:800;box-shadow:0 8px 18px -6px rgba(217,45,32,.55),inset 0 1px 0 rgba(255,255,255,.35)!important;text-decoration:none}
+.btn::before{content:"➜";font-weight:900}
+.secshare{background:linear-gradient(135deg,#32d583,#039855)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:8px 16px!important;font-weight:800;box-shadow:0 8px 16px -6px rgba(3,152,85,.55),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.secshare::before{content:"↗ "}
+.sharebtn{background:#fff!important;border:1.5px solid #a6f4c5!important;color:#027a48!important;border-radius:999px!important;padding:9px 16px!important;font-weight:800;box-shadow:0 3px 8px rgba(16,24,40,.06)}
+.sharebtn::before{content:"💬 "}
+.sharebtn.cp{border-color:#eaecf0!important;color:#344054!important}.sharebtn.cp::before{content:"⧉ "}
+.sharebtn.wa{border-color:#a6f4c5!important;color:#027a48!important}
+.chip{background:#fff!important;border:1.5px solid #fecdca!important;color:#b42318!important;border-radius:999px!important;padding:8px 16px!important;font-weight:800;box-shadow:0 3px 8px rgba(16,24,40,.05)}
+.chip.on{background:linear-gradient(135deg,#f04438,#d92d20)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 16px -6px rgba(217,45,32,.55)!important}
+.tools{background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--sh)!important;padding:16px!important}
+.tools input[type=search],.tools select,.gatebox input{border:1.5px solid #eaecf0!important;border-radius:14px!important;background:#fcfcfd!important;padding:12px 14px!important;box-shadow:inset 0 1px 3px rgba(16,24,40,.05)}
+.tools input[type=search]:focus,.gatebox input:focus{outline:3px solid rgba(244,68,56,.25);border-color:#f04438!important}
+.langbar button{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.65)!important;border-radius:999px!important;font-weight:800}
+.langbar button.on,.langbar button[aria-pressed=true]{background:#fff!important;color:#b42318!important}
+header .refreshbtn{background:#fff!important;color:#b42318!important;border-radius:999px!important;box-shadow:0 6px 14px -4px rgba(0,0,0,.35)!important;font-weight:900}
+.gatebox{border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 24px 48px -16px rgba(185,28,28,.4)!important;padding:28px 22px!important}
+.gatebox button{background:linear-gradient(135deg,#f04438,#b42318)!important;border-radius:14px!important;box-shadow:0 10px 20px -6px rgba(217,45,32,.6)!important}
+#sharebar{background:rgba(24,24,27,.94)!important;backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.15);box-shadow:0 -10px 28px rgba(0,0,0,.25)}
+#sharebar button{border-radius:999px!important;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.daily,.area{border-radius:999px}
+.daily{background:linear-gradient(135deg,#fdb022,#f79009)!important;padding:2px 9px!important;box-shadow:0 4px 10px -3px rgba(247,144,9,.6)}
+.sellab{background:#f9fafb;border:1px solid #eaecf0;border-radius:999px;padding:6px 12px}
+a.card{border-radius:22px!important;box-shadow:var(--sh)!important}
+a.card .go{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f04438,#b42318);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;box-shadow:0 8px 16px -6px rgba(217,45,32,.55)}
+@media(max-width:640px){.card{padding:14px!important}.btn{width:100%;justify-content:center}.sharebtn{flex:1;justify-content:center}details.bigsec>summary,h2{padding:13px 14px!important;font-size:19px!important}}
+</style></head><body><div id="gate" hidden><div class="gatebox">
 <h2>🔒 <span class="i18n" data-zh="請輸入密碼" data-en="Enter password">請輸入密碼</span></h2>
 <p><span class="i18n" data-zh="這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。" data-en="This page is for family and friends. Enter the password once; this device will remember it.">這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</span></p>
 <input id="gatepw" type="password" autocomplete="current-password">
