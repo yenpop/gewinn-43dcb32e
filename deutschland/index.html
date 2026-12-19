@@ -5891,4 +5891,34 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
-</body></html>
+<style id="premium-v10">
+/* premium-v10 2026-12-20 compact header: user said header too big/wide with empty left.
+   Shrink map column, title, animation stage, padding; keep title/update/warning/nav/
+   refresh/lang complete, no truncation/overlap, refresh never cut off. */
+@media(min-width:641px){
+header,.hero{grid-template-columns:82px minmax(0,1fr)!important;column-gap:14px!important;padding:10px 16px 9px 14px!important}
+header:has(.map-de),.hero:has(.map-de){grid-template-columns:112px minmax(0,1fr)!important}
+header .mapcol,.hero .mapcol{min-height:0!important}
+header .mapcol .map3d,.hero .mapcol .map3d{height:94px!important;max-width:80px!important;max-height:100px!important}
+header .mapcol .map-de,.hero .mapcol .map-de{height:94px!important;max-width:110px!important;width:auto!important}
+.headrow1{min-height:0!important;gap:10px!important}
+header h1,.hero h1{font-size:clamp(25px,2.6vw,32px)!important;line-height:1.12!important}
+.headsub{font-size:13px!important;margin-top:2px!important}
+.headrow1 .headanim{flex:0 0 168px!important;width:168px!important;height:46px!important;margin-left:4px!important}
+.headrow1 .headanim .trav{font-size:20px!important}
+.headrow1 .headanim .trav:nth-child(1){left:2px!important;top:14px!important}
+.headrow1 .headanim .trav:nth-child(2){left:38px!important;top:2px!important}
+.headrow1 .headanim .trav:nth-child(3){left:74px!important;top:20px!important}
+.headrow1 .headanim .trav:nth-child(4){left:110px!important;top:6px!important}
+.headrow1 .headanim .trav:nth-child(5){left:142px!important;top:22px!important}
+.headrow2{gap:10px!important;margin-top:6px!important;flex-wrap:wrap!important}
+}
+@media(max-width:640px){
+header,.hero{grid-template-columns:40px minmax(0,1fr)!important;column-gap:8px!important;padding:9px 11px 8px!important}
+header .mapcol .map3d,.hero .mapcol .map3d{height:56px!important;max-width:40px!important}
+header .mapcol .map-de,.hero .mapcol .map-de{height:44px!important;max-width:52px!important}
+header h1,.hero h1{font-size:clamp(19px,5.6vw,24px)!important}
+.headsub{font-size:12px!important}
+.headrow2{gap:6px!important;margin-top:6px!important}
+}
+</style></body></html>
