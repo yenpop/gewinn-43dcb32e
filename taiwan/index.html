@@ -52,6 +52,30 @@ body{padding-bottom:0}body.hasbar{padding-bottom:76px}
 h2,h3,summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;overflow-wrap:normal;word-break:keep-all}
 .secshare{flex-shrink:0}
 details.bigsec{background:transparent;border:0;margin:0;padding:0}details.bigsec>summary{background:#fff;border:2px solid #b91c1c;border-radius:12px;padding:10px 12px;font-size:20px;line-height:1.35;cursor:pointer;list-style:none}details.bigsec>summary::-webkit-details-marker{display:none}
+/* desktop full layout 2026-12-19: wide, two-column sections, stats; mobile unchanged */
+.flag{width:36px;height:24px;border-radius:3px;vertical-align:-5px;box-shadow:0 0 0 1px rgba(0,0,0,.25);margin-right:8px;flex:none}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stat{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700;white-space:nowrap}
+.stat b{font-size:17px}
+summary .secshare,h2 .secshare{margin-left:auto}
+@media(min-width:900px){
+ body{background:linear-gradient(180deg,#fff1d6,#fff7e8 320px)}
+ header{padding:22px 36px}header h1{font-size:31px;display:flex;align-items:center}
+ header .flag{width:52px;height:35px}
+ .upd{font-size:14px;margin-top:6px}
+ main{max-width:1240px;padding:22px 26px 36px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+ main>*{min-width:0}
+ main>.tools,main>#noresult{grid-column:1/-1}
+ section.specsec,section.mainsec{margin:0}
+ details.bigsec>summary{padding:20px 20px;font-size:23px;min-height:76px;box-shadow:0 2px 10px rgba(185,28,28,.10)}
+ h2{padding:18px 20px;font-size:23px;margin:0 0 14px;box-shadow:0 2px 10px rgba(185,28,28,.10)}
+ details.cat{padding:15px 18px;margin:12px 0}
+ summary{font-size:19px}
+ .lowsec{padding:14px 16px}
+ .tools{padding:18px 20px}
+ .card{padding:14px 4px}
+}
+
 </style></head><body>
 <div id="gate" hidden><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
@@ -59,8 +83,8 @@ details.bigsec{background:transparent;border:0;margin:0;padding:0}details.bigsec
 <input id="gatepw" type="password" autocomplete="current-password">
 <button type="button" id="gatebtn">進入</button>
 <p id="gateerr" role="alert"></p></div></div>
-<header><h1>🇹🇼 台灣抽獎和買一送一儀表板</h1>
-<div class="upd">更新時間：台灣 2026-12-19 21:14｜共 143 筆（免費 51／要費用 92／免費・留言200以下 5／買一送一・折扣 54）｜限台灣參加，每筆以官方公告為準</div></header>
+<header><h1><svg class="flag" viewBox="0 0 90 60" role="img" aria-label="台灣"><rect width="90" height="60" fill="#fe0000"/><rect width="45" height="30" fill="#000095"/><g stroke="#fff" stroke-width="3"><path d="M22.5 4v22M11.5 15h22M14.7 7.2l15.6 15.6M30.3 7.2L14.7 22.8"/></g><circle cx="22.5" cy="15" r="6.5" fill="#fff"/></svg>台灣抽獎和買一送一儀表板</h1>
+<div class="upd">更新時間：台灣 2026-12-19 21:19｜共 143 筆（免費 51／要費用 92／免費・留言200以下 5／買一送一・折扣 54）｜限台灣參加，每筆以官方公告為準</div><div class="stats"><span class="stat">共 <b>143</b> 筆</span><span class="stat">⏰ 三日內截止 <b>19</b></span><span class="stat">🏷️ 買一送一・折扣 <b>54</b></span><span class="stat">免費 <b>51</b></span><span class="stat">要費用 <b>92</b></span><span class="stat">⭐ 留言200以下 <b>5</b></span></div></header>
 <main>
 <section class="specsec soonsec" data-sec><details class="bigsec" data-sec><summary>⏰ 三日內截止（19）<button type="button" class="secshare">分享本區</button></summary>
 <p class="hint">今天到大後天截止、已經開始的活動，先看這區。</p>
