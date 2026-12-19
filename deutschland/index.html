@@ -4477,7 +4477,7 @@ document.querySelectorAll(".langbar button").forEach(function(b){b.classList.tog
 try{localStorage.setItem("de-giveaway-lang",l);}catch(e){}window.scrollTo(0,y);}
 document.querySelectorAll(".langbar button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);});});
 setLang((function(){try{return localStorage.getItem("de-giveaway-lang")||"zh";}catch(e){return "zh";}})());
-</script><script>(function(){var H="__GATE_SHA256_NOT_SET__";if(!/^[0-9a-f]{64}$/.test(H))return;
+</script><script>(function(){var H="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";if(!/^[0-9a-f]{64}$/.test(H))return;
 var g=document.getElementById("gate"),pw=document.getElementById("gatepw"),err=document.getElementById("gateerr");
 try{if(localStorage.getItem("giveaway-gate")===H)return;}catch(e){}
 g.hidden=false;document.body.style.overflow="hidden";setTimeout(function(){pw.focus();},50);
