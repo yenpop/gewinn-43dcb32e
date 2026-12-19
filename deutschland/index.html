@@ -5786,9 +5786,9 @@ function t(k){return en()?T[k].en:T[k].zh}
 function deviceId(){var d=ls("haokang-device-id")||ck("haokang-device-id");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+"-"+Math.random().toString(36).slice(2);set("haokang-device-id",d)}return d}
 function headers(){return{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"}}
 function insertMember(nick,type,status){
- var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";
+ var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);return v.toString(16)});
  return fetch(SB+"/rest/v1/members",{method:"POST",headers:Object.assign(headers(),{"Prefer":"return=minimal"}),
-  body:JSON.stringify({id:id||undefined,nickname:nick,pass_type:type,status:status,device_id:deviceId()})})
+  body:JSON.stringify({id:id,nickname:nick,pass_type:type,status:status,device_id:deviceId()})})
   .then(function(r){if(!r.ok)throw new Error(r.status);return id});
 }
 function rpc(name,body){
@@ -5852,19 +5852,30 @@ function handleAttempt(){
  if(err)err.textContent=t("checkingPw");
  /* give the existing password-A hash check a moment; if it unlocked, this was password A */
  setTimeout(function(){
-   if(ls("giveaway-gate")||ck("giveaway-gate")){registerDirect(nick);return}
+   if(ls("giveaway-gate")||ck("giveaway-gate")){registerDirect(nick);unlock();return}
    if(busy)return;busy=true;
    if(err)err.textContent=t("checkingPw");
    rpc("check_approval_pass",{pass:pw}).then(function(ok){
      if(ok!==true){busy=false;if(err)err.textContent=t("wrong");if(pwInp)pwInp.select();return}
-     if(ls("haokang-member-status")==="pending"&&(ls("haokang-member-id")||ck("haokang-member-id"))){
-       busy=false;if(gate)gate.hidden=true;showWait("pending");return}
-     insertMember(nick,"approval","pending").then(function(id){
-       busy=false;
-       if(id)set("haokang-member-id",id);
-       set("haokang-member-status","pending");
-       if(gate)gate.hidden=true;showWait("sent");
-     }).catch(function(){busy=false;if(err)err.textContent=t("fail")});
+     var doInsert=function(){
+       insertMember(nick,"approval","pending").then(function(id){
+         busy=false;
+         if(!id){if(gate)gate.hidden=false;if(err)err.textContent=t("fail");return}
+         set("haokang-member-id",id);
+         set("haokang-member-status","pending");
+         if(gate)gate.hidden=true;showWait("sent");
+       }).catch(function(){busy=false;set("haokang-member-status","");if(gate)gate.hidden=false;if(err)err.textContent=t("fail")});
+     };
+     var oldId=ls("haokang-member-id")||ck("haokang-member-id");
+     if(ls("haokang-member-status")==="pending"&&oldId){
+       rpcStatus(oldId).then(function(st){
+         if(st==="approved"){busy=false;set("haokang-member-status","approved");unlock()}
+         else if(st==="pending"){busy=false;if(gate)gate.hidden=true;showWait("pending")}
+         else if(st==="removed"){busy=false;set("haokang-member-status","removed");if(gate)gate.hidden=true;showWait("removed")}
+         else doInsert();
+       }).catch(function(){doInsert()});
+       return}
+     doInsert();
    }).catch(function(){busy=false;if(err)err.textContent=t("fail")});
  },700);
 }
@@ -5921,4 +5932,76 @@ header h1,.hero h1{font-size:clamp(19px,5.6vw,24px)!important}
 .headsub{font-size:12px!important}
 .headrow2{gap:6px!important;margin-top:6px!important}
 }
-</style></body></html>
+</style><style id="premium-v11">
+/* premium-v11 2026-12-20: floating collapse shrunk to edge, below gate/modal layers,
+   hidden while typing or when it would cover any input/button/link (JS shifts it up first);
+   bottom padding lets last cards/buttons scroll clear of it. ZH/EN label unchanged (v8). */
+#floatcollapse{right:8px!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;z-index:60!important;padding:6px 11px!important;font-size:12.5px!important;line-height:1.25!important;max-width:min(38vw,150px)!important;white-space:nowrap;opacity:.92}
+#floatcollapse.fc-avoid{visibility:hidden!important;pointer-events:none!important}
+body:has(#gate:not([hidden])) #floatcollapse,body:has(#memberWait:not([hidden])) #floatcollapse,body:has(#nickbox) #floatcollapse,body:has(#extmodal:not([hidden])) #floatcollapse{display:none!important}
+#nickgreet{z-index:60!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:has(#gate:not([hidden])) #nickgreet,body:has(#memberWait:not([hidden])) #nickgreet,body:has(#nickbox) #nickgreet,body:has(#extmodal:not([hidden])) #nickgreet{display:none!important}
+main{padding-bottom:128px!important}
+@media(max-width:640px){#floatcollapse{right:6px!important;padding:6px 10px!important;font-size:12px!important}}
+</style><script id="premium-v11-js">
+/* premium-v11-js: keep floating collapse off inputs/buttons/links.
+   Tries higher docks first; if every dock would cover something interactive,
+   hides until scroll/resize/focus change makes a dock clear. Section-end and
+   summary collapse buttons always remain. */
+(function(){
+if(window.__premiumV11)return;window.__premiumV11=1;
+var fb=document.getElementById("floatcollapse");if(!fb)return;
+var DOCKS=[72,136,200,264],timer=0;
+function modalOpen(){
+ var g=document.getElementById("gate");if(g&&!g.hidden)return true;
+ var w=document.getElementById("memberWait");if(w&&!w.hidden)return true;
+ if(document.getElementById("nickbox"))return true;
+ var x=document.getElementById("extmodal");if(x&&!x.hidden)return true;
+ return false;
+}
+function typing(){var a=document.activeElement;return !!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName));}
+function dockClear(bottom,w,h){
+ var right=window.innerWidth-(window.innerWidth<=640?6:8),left=right-w;
+ var bEdge=window.innerHeight-bottom,top=bEdge-h,m=4;
+ var els=document.querySelectorAll("input,select,textarea,button,a[href],summary");
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el===fb||el.id==="nickgreet")continue;
+  if(el.closest&&el.closest("#gate,#memberWait,#nickbox,#extmodal"))continue;
+  var r=el.getBoundingClientRect();
+  if(r.width<1||r.height<1||r.bottom<0||r.top>window.innerHeight)continue;
+  var cs=getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden")continue;
+  if(r.left<right+m&&r.right>left-m&&r.top<bEdge+m&&r.bottom>top-m)return false;
+ }
+ return true;
+}
+function place(){
+ if(!fb.classList.contains("show")){fb.classList.remove("fc-avoid");fb.style.bottom="";return;}
+ if(modalOpen()||typing()){fb.classList.add("fc-avoid");return;}
+ var w=fb.offsetWidth||96,h=fb.offsetHeight||32;
+ for(var i=0;i<DOCKS.length;i++){
+  if(dockClear(DOCKS[i],w,h)){
+   fb.style.bottom=i===0?"":DOCKS[i]+"px";
+   fb.classList.remove("fc-avoid");return;
+  }
+ }
+ fb.classList.add("fc-avoid");
+}
+function schedule(){if(timer)return;timer=setTimeout(function(){timer=0;place();},120);}
+window.addEventListener("scroll",schedule,{passive:true});
+window.addEventListener("resize",schedule);
+document.addEventListener("toggle",function(){setTimeout(place,30);},true);
+document.addEventListener("focusin",function(){setTimeout(place,30);});
+document.addEventListener("focusout",function(){setTimeout(place,180);});
+document.addEventListener("click",function(){setTimeout(place,80);},true);
+fb.addEventListener("click",function(){fb.style.bottom="";fb.classList.remove("fc-avoid");});
+if(window.MutationObserver){
+ var mo=new MutationObserver(schedule);
+ ["gate","memberWait","extmodal"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)mo.observe(el,{attributes:true,attributeFilter:["hidden"]});
+ });
+ mo.observe(document.body,{childList:true});
+}
+place();setTimeout(place,400);
+})();
+</script></body></html>
