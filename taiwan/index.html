@@ -4506,4 +4506,61 @@ footer{color:#334155!important;font-weight:700}
 @media(max-width:560px){.secshare{font-size:12px!important;padding:4px 9px!important}details.bigsec>summary,.toolsdetails>summary{border-radius:15px!important}}
 </style><script id="premium-v3-js">/* premium-v3-js: travelling gift/coins in header empty right side; no layout shift, pointer-events none */
 (function(){if(document.querySelector('.headanim'))return;var host=document.querySelector('header')||document.querySelector('.hero');if(!host)return;var d=document.createElement('div');d.className='headanim';d.setAttribute('aria-hidden','true');['🎁','🪙','✨','🎟️','⭐'].forEach(function(e){var s=document.createElement('span');s.className='trav';s.textContent=e;d.appendChild(s);});host.appendChild(d);})();
+</script><style id="premium-v4">/* premium-v4 2026-12-19 batch: DE card equal button/Deutschland one line; sticky nav home+other region; free/paid deep bars (fix lively specificity bug: .mainbig pale rules beat premium-v3); header single row (topinfo merged in, no second band); red official warning badge right of update time. */
+header{position:sticky!important;top:0;z-index:60;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;padding:10px 16px!important}
+header h1{order:1;margin:0!important}
+header .upd{order:2;margin:0!important;font-size:12.5px!important;color:#DCE6FF!important;font-weight:700}
+.warnbadge{order:3;display:inline-flex;align-items:center;gap:5px;background:#FFF1F2!important;color:#C81E1E!important;border:2px solid #E11D48!important;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #881337,inset 0 1px 0 #fff;position:relative;z-index:3}
+header .langbar{order:4;margin:0!important}
+.pagenav{order:5;display:inline-flex;gap:8px;margin-left:auto;position:relative;z-index:3}
+.pagenav a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;white-space:nowrap;font-weight:900;font-size:13.5px;color:#FFD166!important;background:linear-gradient(180deg,#3D5AFE,#1E3A8A 55%,#0B1226)!important;border:2px solid #050A1A!important;border-radius:12px;padding:6px 13px;box-shadow:0 5px 0 #050A1A,inset 0 2px 0 rgba(255,255,255,.55);text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.pagenav a:active{transform:translateY(3px);box-shadow:0 2px 0 #050A1A}
+header .refreshrow{order:6;margin:0!important;display:inline-flex}
+.topinfo{display:none!important}
+.hero{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 12px!important;padding:14px 18px!important}
+.hero h1{order:1;margin:0!important}
+.hero .heroupd{order:2;margin:0!important;font-weight:700}
+.hero .warnbadge{order:3}
+.hero .refreshrow{order:4;margin:0 0 0 auto!important;display:inline-flex}
+/* homepage cards equal, Deutschland one line, equal go buttons lower */
+.cards{align-items:stretch!important}
+a.card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto 1fr auto!important;align-items:center!important;column-gap:14px!important;height:100%!important;min-height:190px!important;padding:24px 22px 26px!important}
+a.card b{grid-column:1!important;grid-row:1!important;align-self:start!important;white-space:nowrap!important;font-size:clamp(21px,5.6vw,28px)!important;line-height:1.2!important;margin:0!important}
+a.card .map3d{grid-column:2!important;grid-row:1/span 3!important;align-self:center!important;justify-self:end!important;height:104px!important;width:auto!important;margin:0!important}
+a.card .go{grid-column:1!important;grid-row:3!important;align-self:end!important;justify-self:start!important;width:min(300px,100%)!important;min-height:52px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;font-size:17px!important;padding:12px 18px!important;margin:14px 0 0!important;text-align:center!important}
+@media(max-width:760px){a.card{min-height:168px!important;padding:20px 18px 24px!important}a.card .map3d{height:88px!important}a.card .go{width:min(280px,100%)!important}header{padding:9px 11px!important}.pagenav{margin-left:0}.warnbadge{font-size:12px;padding:3px 9px}}
+/* section bars: higher specificity than lively .mainbig pale rules */
+section.specsec>details.bigsec>summary,section.mainsec>details.bigsec.mainbig>summary,main details.toolsdetails>summary{color:#fff!important;border:3px solid rgba(0,0,0,.6)!important;border-radius:18px!important;text-shadow:0 2px 0 rgba(0,0,0,.5)!important;box-shadow:0 8px 0 rgba(5,10,26,.9),0 20px 32px -16px rgba(11,18,38,.65),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.35)!important}
+section.soonsec>details.bigsec>summary{background:linear-gradient(180deg,#EF4444,#B91C1C 70%,#7F1D1D)!important;border-color:#450A0A!important}
+section.bogosec>details.bigsec>summary{background:linear-gradient(180deg,#EC4899,#BE185D 70%,#831843)!important;border-color:#500724!important}
+section.freesec>details.bigsec.mainbig>summary{background:linear-gradient(180deg,#2563EB,#1E40AF 70%,#172554)!important;border-color:#172554!important;box-shadow:0 8px 0 #172554,0 20px 32px -16px rgba(30,64,175,.75),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.35)!important}
+section.condsec>details.bigsec.mainbig>summary{background:linear-gradient(180deg,#B45309,#92400E 70%,#451A03)!important;border-color:#451A03!important;box-shadow:0 8px 0 #451A03,0 20px 32px -16px rgba(146,64,14,.75),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.35)!important}
+main details.toolsdetails>summary{background:linear-gradient(180deg,#0284C7,#075985 70%,#0C2D48)!important;border-color:#082F49!important}
+section.specsec>details.bigsec>summary .sumtitle,section.mainsec>details.bigsec.mainbig>summary .sumtitle,main details.toolsdetails>summary .sumtitle{background:transparent!important;color:#fff!important;box-shadow:none!important;text-shadow:0 2px 0 rgba(0,0,0,.5)!important}
+section.specsec>details.bigsec>summary .expbtn,section.mainsec>details.bigsec.mainbig>summary .expbtn,main details.toolsdetails>summary .expbtn{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.3))!important;color:#fff!important;border:2px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 3px 7px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.4)!important;text-shadow:0 1px 0 rgba(0,0,0,.7)!important}
+details.cat>summary{background:linear-gradient(180deg,#FFFFFF,#E2E8F0)!important;color:#0B1226!important}
+details.cat>summary .sumtitle{color:#0B1226!important;text-shadow:none!important}
+details.cat>summary .expbtn{background:linear-gradient(180deg,#94A3B8,#CBD5E1)!important;color:#0B1226!important;border-color:#475569!important;text-shadow:none!important}
+.secshare{color:#fff!important}
+</style><script id="premium-v4-js">/* premium-v4-js: merge topinfo into header (single row), red warning badge after update time, sticky nav home+other region */
+(function(){
+function badge(en){var s=document.createElement('span');s.className='warnbadge';s.innerHTML='⚠️ <span class="i18n" data-zh="活動以官方為主，參加前再確認" data-en="Official announcement prevails — please re-check before joining">活動以官方為主，參加前再確認</span>';return s;}
+function nav(links){var n=document.createElement('nav');n.className='pagenav';links.forEach(function(L){var a=document.createElement('a');a.href=L[0];a.innerHTML=L[1];n.appendChild(a);});return n;}
+var path=location.pathname;
+var header=document.querySelector('header');
+if(header){
+ var top=document.querySelector('.topinfo');
+ var upd=top?top.querySelector('.upd'):null;
+ var rr=top?top.querySelector('.refreshrow'):null;
+ if(upd)header.appendChild(upd);
+ if(upd)upd.after(badge());
+ if(/\/taiwan\//.test(path))header.appendChild(nav([['../','🏠 回首頁'],['../deutschland/','🇩🇪 去德國']]));
+ else if(/\/deutschland\//.test(path))header.appendChild(nav([['../','🏠 <span class="i18n" data-zh="回首頁" data-en="Home">回首頁</span>'],['../taiwan/','🇹🇼 <span class="i18n" data-zh="去台灣" data-en="Go to Taiwan">去台灣</span>']]));
+ if(rr)header.appendChild(rr);
+ if(top)top.remove();
+}
+var hero=document.querySelector('.hero');
+if(hero){var hu=hero.querySelector('.heroupd');if(hu&&!hero.querySelector('.warnbadge'))hu.after(badge());}
+try{if(localStorage.getItem('de-giveaway-lang')==='en'){document.querySelectorAll('.warnbadge .i18n,.pagenav .i18n').forEach(function(e){e.textContent=e.getAttribute('data-en');});}}catch(e){}
+})();
 </script></body></html>
