@@ -5746,9 +5746,7 @@ function ckSet(k,v){try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=3
  greet();
 })();
 </script><script id="pwa-v8">if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});}</script><style id="member-v1-css">
-#memberApply{margin-top:14px;border-top:1px dashed #cbd5e1;padding-top:12px}
-#memberApply button.alt{background:#fff!important;color:#1E3A8A!important;border:2px solid #1E3A8A!important;box-shadow:none!important}
-#memberApply .mnote{font-size:14px;color:#64748b;line-height:1.6}
+#memberNote{font-size:14px;color:#64748b;line-height:1.6;margin-top:10px}
 #memberWait{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0B1226,#1E3A8A);display:flex;align-items:center;justify-content:center;padding:16px}
 #memberWait[hidden]{display:none!important}
 #memberWait .box{background:#fff;border-radius:20px;padding:28px 22px;max-width:400px;width:100%;text-align:center;color:#101828;box-shadow:0 24px 48px -16px rgba(0,0,0,.6)}
@@ -5757,6 +5755,8 @@ function ckSet(k,v){try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=3
 #memberWait button{width:100%;min-height:48px;border-radius:999px;border:2px solid #1E3A8A;background:#fff;color:#1E3A8A;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
 </style>
 <script id="member-v1">
+/* member-v1 two-password gate: password A (existing hash) + nickname = direct in;
+   password B (Supabase RPC check_approval_pass) + nickname = application, admin approves. No passwordless apply. */
 (function(){
 "use strict";
 var SB="https://cfbkbjlvmphfgchlfwou.supabase.co";
@@ -5764,13 +5764,13 @@ var KEY="sb_publishable_Ho05YHLYUaRt6xIWVasR7w_RYuy-fNk";
 function ls(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}}
 function ck(k){var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}
-function en(){return document.documentElement.lang==="en"||ls("de-giveaway-lang")==="en"||ls("haokang-member-lang")==="en"}
+function en(){return document.documentElement.lang==="en"}
 var T={
- apply:{zh:"沒有密碼，申請加入",en:"No password? Apply to join"},
- applyNote:{zh:"填暱稱送出申請，管理員核准後就能進來，不用密碼。",en:"Enter a nickname and apply. Once the admin approves you, you can come in — no password needed."},
- send:{zh:"送出申請",en:"Send application"},
- sending:{zh:"送出中…",en:"Sending…"},
+ note:{zh:"密碼有兩種：一種填暱稱直接進，另一種填暱稱送申請、等管理員核准。",en:"Two kinds of passwords: one lets you straight in with your nickname; the other sends an application for the admin to approve."},
  needNick:{zh:"請先輸入暱稱",en:"Please enter a nickname first"},
+ needPw:{zh:"請先輸入密碼",en:"Please enter the password first"},
+ wrong:{zh:"密碼不對，再試一次。",en:"Wrong password — please try again."},
+ checkingPw:{zh:"確認密碼中…",en:"Checking password…"},
  fail:{zh:"送不出去，檢查網路再試一次。",en:"Couldn't send it — check your connection and try again."},
  waitT:{zh:"申請已送出，等管理員核准",en:"Application sent — waiting for approval"},
  waitP:{zh:"管理員核准後，重新打開這一頁就會自動放行，不用再填一次。",en:"Once approved, just reopen this page and you'll be let in automatically. No need to apply again."},
@@ -5779,8 +5779,7 @@ var T={
  removedP:{zh:"如有疑問，請透過 Telegram 聯絡我們。",en:"If you think this is a mistake, contact us on Telegram."},
  recheck:{zh:"再檢查一次",en:"Check again"},
  checking:{zh:"檢查中…",en:"Checking…"},
- usePw:{zh:"我有密碼，用密碼進",en:"I have a password — use it instead"},
- approved:{zh:"核准了，歡迎進來！",en:"Approved — welcome in!"}
+ usePw:{zh:"換一組密碼再試",en:"Try a different password"}
 };
 function t(k){return en()?T[k].en:T[k].zh}
 function deviceId(){var d=ls("haokang-device-id")||ck("haokang-device-id");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+"-"+Math.random().toString(36).slice(2);set("haokang-device-id",d)}return d}
@@ -5791,9 +5790,12 @@ function insertMember(nick,type,status){
   body:JSON.stringify({id:id||undefined,nickname:nick,pass_type:type,status:status,device_id:deviceId()})})
   .then(function(r){if(!r.ok)throw new Error(r.status);return id});
 }
+function rpc(name,body){
+ return fetch(SB+"/rest/v1/rpc/"+name,{method:"POST",headers:headers(),body:JSON.stringify(body)})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+}
 function rpcStatus(id){
- return fetch(SB+"/rest/v1/rpc/get_member_status",{method:"POST",headers:headers(),body:JSON.stringify({member_id:id})})
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+ return rpc("get_member_status",{member_id:id})
   .then(function(v){return typeof v==="string"?v:(v&&v.status)||""});
 }
 function unlock(){var g=document.getElementById("gate");if(g)g.hidden=true;document.body.style.overflow="";var w=document.getElementById("memberWait");if(w)w.hidden=true}
@@ -5807,16 +5809,17 @@ function showWait(kind){
   '<button type="button" id="memberUsePw">'+t("usePw")+'</button></div>';
  w.hidden=false;document.body.style.overflow="hidden";
  var rc=document.getElementById("memberRecheck");
- if(rc)rc.addEventListener("click",function(){rc.textContent=t("checking");checkStatus(true)});
+ if(rc)rc.addEventListener("click",function(){rc.textContent=t("checking");checkStatus(true);setTimeout(function(){if(rc.isConnected)rc.textContent=t("recheck")},1500)});
  document.getElementById("memberUsePw").addEventListener("click",function(){
-   w.hidden=true;var g=document.getElementById("gate");if(g){g.hidden=false;document.body.style.overflow="hidden"}});
+   w.hidden=true;var g=document.getElementById("gate");if(g){g.hidden=false;document.body.style.overflow="hidden"}
+   var pw=document.getElementById("gatepw");if(pw){pw.value="";pw.focus()}});
 }
 function checkStatus(manual){
  var id=ls("haokang-member-id")||ck("haokang-member-id");
  if(!id)return;
  rpcStatus(id).then(function(st){
    if(st==="approved"){set("haokang-member-status","approved");unlock()}
-   else if(st==="removed"){set("haokang-member-status","removed");showWait("removed")}
+   else if(st==="removed"){set("haokang-member-status","removed");if(!ls("giveaway-gate"))showWait("removed")}
    else if(st==="pending"){set("haokang-member-status","pending");if(!ls("giveaway-gate"))showWait("pending")}
  }).catch(function(){/* RPC not ready / offline: degrade silently, password gate still works */});
 }
@@ -5827,45 +5830,61 @@ function pendingDirectRetry(){
    try{localStorage.removeItem("haokang-member-pending-direct")}catch(e){}
  }).catch(function(){})}catch(e){}
 }
+function registerDirect(nick){
+ if(ls("haokang-member-status")==="approved"&&ls("haokang-member-id"))return;
+ insertMember(nick,"direct","approved").then(function(id){
+   if(id)set("haokang-member-id",id);set("haokang-member-status","approved");
+ }).catch(function(){set("haokang-member-pending-direct",JSON.stringify({nickname:nick}))});
+}
+var busy=false,lastAttempt=0;
+function handleAttempt(){
+ var now=Date.now();if(now-lastAttempt<900)return;lastAttempt=now;
+ var gate=document.getElementById("gate");
+ var pwInp=document.getElementById("gatepw");
+ var nickInp=document.getElementById("gatenick");
+ var err=document.getElementById("gateerr");
+ var nick=(nickInp&&nickInp.value.trim())||ls("haokang-nickname")||"";
+ var pw=pwInp?pwInp.value:"";
+ if(!nick){if(err)err.textContent=t("needNick");if(nickInp)nickInp.focus();return}
+ if(!pw){if(err)err.textContent=t("needPw");if(pwInp)pwInp.focus();return}
+ set("haokang-nickname",nick);
+ /* give the existing password-A hash check a moment; if it unlocked, this was password A */
+ setTimeout(function(){
+   if(ls("giveaway-gate")||ck("giveaway-gate")){registerDirect(nick);return}
+   if(busy)return;busy=true;
+   if(err)err.textContent=t("checkingPw");
+   rpc("check_approval_pass",{pass:pw}).then(function(ok){
+     if(ok!==true){busy=false;if(err)err.textContent=t("wrong");if(pwInp)pwInp.select();return}
+     if(ls("haokang-member-status")==="pending"&&(ls("haokang-member-id")||ck("haokang-member-id"))){
+       busy=false;if(gate)gate.hidden=true;showWait("pending");return}
+     insertMember(nick,"approval","pending").then(function(id){
+       busy=false;
+       if(id)set("haokang-member-id",id);
+       set("haokang-member-status","pending");
+       if(gate)gate.hidden=true;showWait("sent");
+     }).catch(function(){busy=false;if(err)err.textContent=t("fail")});
+   }).catch(function(){busy=false;if(err)err.textContent=t("fail")});
+ },700);
+}
+function refreshNote(){var n=document.getElementById("memberNote");if(n)n.textContent=t("note")}
 function init(){
  deviceId();
- /* approved member device: let in even without password hash */
  if(ls("haokang-member-status")==="approved"&&(ls("haokang-member-id")||ck("haokang-member-id")))unlock();
  checkStatus(false);
  pendingDirectRetry();
  var gate=document.getElementById("gate");if(!gate)return;
- var box=gate.querySelector(".gatebox");if(!box||document.getElementById("memberApply"))return;
- var div=document.createElement("div");div.id="memberApply";
- div.innerHTML='<button type="button" class="alt" id="memberApplyBtn">'+t("apply")+'</button>'+
-   '<p class="mnote">'+t("applyNote")+'</p><p id="memberErr" role="alert" style="color:#dc2626;font-weight:700;min-height:1.2em"></p>';
- box.appendChild(div);
- document.getElementById("memberApplyBtn").addEventListener("click",function(){
-   var inp=document.getElementById("gatenick");
-   var nick=inp?inp.value.trim():(ls("haokang-nickname")||"");
-   var err=document.getElementById("memberErr");
-   if(!nick){err.textContent=t("needNick");if(inp)inp.focus();return}
-   var btn=this;btn.disabled=true;btn.textContent=t("sending");err.textContent="";
-   set("haokang-nickname",nick);
-   insertMember(nick,"approval","pending").then(function(id){
-     if(id)set("haokang-member-id",id);
-     set("haokang-member-status","pending");
-     gate.hidden=true;showWait("sent");
-   }).catch(function(){btn.disabled=false;btn.textContent=t("apply");err.textContent=t("fail")});
- });
- /* direct password success -> register approved member (never block entry) */
+ var box=gate.querySelector(".gatebox");
+ if(box&&!document.getElementById("memberNote")){
+   var note=document.createElement("p");note.id="memberNote";note.textContent=t("note");box.appendChild(note);
+ }
  var gbtn=document.getElementById("gatebtn");
- if(gbtn)gbtn.addEventListener("click",function(){
-   setTimeout(function(){
-     if(!ls("giveaway-gate"))return; /* wrong password */
-     if(ls("haokang-member-status")==="approved"&&ls("haokang-member-id"))return;
-     var inp=document.getElementById("gatenick");
-     var nick=(inp&&inp.value.trim())||ls("haokang-nickname")||"";
-     if(!nick)return;
-     insertMember(nick,"direct","approved").then(function(id){
-       if(id)set("haokang-member-id",id);set("haokang-member-status","approved");
-     }).catch(function(){set("haokang-member-pending-direct",JSON.stringify({nickname:nick}))});
-   },1200);
+ if(gbtn)gbtn.addEventListener("click",handleAttempt);
+ var pwInp=document.getElementById("gatepw");
+ if(pwInp)pwInp.addEventListener("keydown",function(e){if(e.key==="Enter")handleAttempt()});
+ document.addEventListener("click",function(e){
+   if(e.target.closest&&e.target.closest(".langbar button,[data-lang]"))setTimeout(refreshNote,80);
  });
+ if(window.MutationObserver)new MutationObserver(refreshNote).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
