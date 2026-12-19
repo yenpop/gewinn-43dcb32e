@@ -4615,14 +4615,13 @@ header h1 .mapdecor,.hero h1 .mapdecor{display:none!important}
 @media(prefers-reduced-motion:reduce){.headrow1 .headanim .trav{animation:none!important}}
 </style><script id="premium-v5-js">/* premium-v5-js: two-row header, external-link warning, footer legal/contact.
    Public pages are display/search/share only: no back-office controls anywhere.
-   Telegram contact is a placeholder config constant below; empty = "coming soon",
-   disabled button, no link rendered. Fill it in later to enable contact.
-   Report flow (placeholder): visitor reports via Telegram with activity
+   Telegram contact: https://t.me/wo_lai_zhao_hao_kang_123bot
+   Report flow: visitor reports via Telegram with activity
    name + ID (official link); assistant/schedule then handles it in the
    private platform, regenerates (hidden/removed activities are excluded) and pushes. */
 (function(){
 if(window.__premiumV5)return;window.__premiumV5=1;
-var TELEGRAM_CONTACT_URL=""; /* PLACEHOLDER: set Telegram contact URL here later */
+var TELEGRAM_CONTACT_URL="https://t.me/wo_lai_zhao_hao_kang_123bot";
 var path=location.pathname;
 var isDE=/\/deutschland\//.test(path),isTW=/\/taiwan\//.test(path);
 function lang(){return (isDE&&document.documentElement.lang==="en")?"en":"zh";}
@@ -4706,8 +4705,8 @@ var DOCS={
     zh:["隱私說明","<p>本站不需要註冊，也不會要你填姓名、電話或任何個人資料。</p><p>為了方便使用，你的瀏覽器會在本機記住兩件事：這台裝置已輸入過密碼（下次不用再打），以及德國頁的語言選擇。這些只存在你自己的裝置裡，不會傳送給我們；清除瀏覽器資料即可刪除。</p><p>目前本站沒有載入任何訪客分析或追蹤工具（Umami 只是預留位置，尚未啟用），也不會記錄你看了哪些活動。</p><p>點「確定前往」後，你會離開本站前往主辦單位網站，那邊的隱私做法以該網站的說明為準。</p>"],
     en:["Privacy","<p>This site needs no registration and never asks for your name, phone number or any personal data.</p><p>For convenience, your browser remembers two things locally on your own device: that this device has entered the password (so you don't type it again), and your language choice on the Germany page. These stay on your device and are not sent to us; clearing your browser data removes them.</p><p>This site currently loads no visitor analytics or tracking tools (Umami is only a placeholder and is not enabled), and does not record which activities you view.</p><p>After you tap “Continue” you leave this site for the organizer's website, whose own privacy practices then apply.</p>"]},
   contact:{
-    zh:["聯絡我們","<p>活動資訊有誤、連結壞掉，或想請我們取消某一篇，請透過 Telegram 回報，並附上<strong>活動名稱</strong>與<strong>活動編號／官方連結</strong>，我們確認後會處理，下一次更新時同步到網站上。</p><p>Telegram 聯絡方式即將開放，敬請稍候。</p>"],
-    en:["Contact us","<p>If an activity is wrong, a link is broken, or you would like an item removed, please report it via Telegram with the <strong>activity name</strong> and its <strong>ID / official link</strong>. We will check it and sync the change to the site at the next update.</p><p>Telegram contact is coming soon.</p>"]},
+    zh:["聯絡我們","<p>活動資訊有誤、連結壞掉，或想請我們取消某一篇，請透過 Telegram 回報，並附上<strong>活動名稱</strong>與<strong>活動編號／官方連結</strong>，我們確認後會處理，下一次更新時同步到網站上。</p><p>Telegram：<a href="https://t.me/wo_lai_zhao_hao_kang_123bot" target="_blank" rel="noopener noreferrer">@wo_lai_zhao_hao_kang_123bot</a></p>"],
+    en:["Contact us","<p>If an activity is wrong, a link is broken, or you would like an item removed, please report it via Telegram with the <strong>activity name</strong> and its <strong>ID / official link</strong>. We will check it and sync the change to the site at the next update.</p><p>Telegram: <a href="https://t.me/wo_lai_zhao_hao_kang_123bot" target="_blank" rel="noopener noreferrer">@wo_lai_zhao_hao_kang_123bot</a></p>"]},
   antiscam:{
     zh:["防詐提醒","<p>真正的抽獎不會先收錢：領獎費、手續費、保證金、運費先付，都是詐騙常見手法。</p><p>不要把密碼、簡訊驗證碼、信用卡資料給任何人，主辦單位也不會這樣要。</p><p>中獎通知先回官方網站或官方帳號核對，不要點來路不明的連結，不要加陌生人的 LINE 或 Telegram 私聊領獎。</p><p>不確定就先停下來，查證後再決定。</p>"],
     en:["Anti-scam reminder","<p>A real giveaway never asks you to pay first: claim fees, handling fees, deposits or “shipping first” are common scam tricks.</p><p>Never give anyone your password, one-time code (OTP) or card details — organizers do not ask for them.</p><p>Verify any winning notice on the official website or official account first. Don't tap unknown links, and don't move to a stranger's LINE or Telegram chat to “claim” a prize.</p><p>If in doubt, stop and verify before you act.</p>"]}
@@ -4728,7 +4727,7 @@ if(footer){
       if(item[0]==="contact"&&!TELEGRAM_CONTACT_URL){
         var btns=modal.querySelector(".extbtns");
         var tg=document.createElement("button");tg.type="button";tg.disabled=true;
-        tg.textContent=L("Telegram 即將開放","Telegram coming soon");
+        tg.textContent=L("Telegram 聯絡","Contact on Telegram");
         btns.insertBefore(tg,btns.firstChild);
       }
     });
