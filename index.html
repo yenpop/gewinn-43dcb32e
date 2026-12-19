@@ -1245,7 +1245,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 function nick(){try{return localStorage.getItem("haokang-nickname")||""}catch(e){return""}}
-function setNick(v){try{localStorage.setItem("haokang-nickname",v);localStorage.setItem("haokang-nickname-at",new Date().toISOString())}catch(e){}}
+function setNick(v){try{localStorage.setItem("haokang-nickname",v);localStorage.setItem("haokang-nickname-at",new Date().toISOString())}catch(e){}try{document.cookie="haokang-nickname="+encodeURIComponent(v)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}}
 function greet(){var n=nick();var g=document.getElementById("nickgreet");if(!n){if(g)g.remove();return}
  if(!g){g=document.createElement("button");g.id="nickgreet";g.type="button";document.body.appendChild(g);
   g.addEventListener("click",function(){askNick(true)});}
@@ -1275,4 +1275,26 @@ function nickGate(){var gate=document.getElementById("gate");var pw=document.get
   if(!nick()&&(!g||g.hidden))askNick(false);greet();},600);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",nickGate);else nickGate();
+
+function ckGet(k){var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}
+function ckSet(k,v){try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}}
+(function persistGate(){
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+ var gate=document.getElementById("gate");
+ var saved="";try{saved=localStorage.getItem("giveaway-gate")||""}catch(e){}
+ var cookie=ckGet("giveaway-gate");
+ if(!saved&&cookie){saved=cookie;try{localStorage.setItem("giveaway-gate",cookie)}catch(e){}}
+ if(saved&&!cookie)ckSet("giveaway-gate",saved);
+ if(saved&&gate&&!gate.hidden){gate.hidden=true;document.body.style.overflow="";}
+ var cn=ckGet("haokang-nickname");
+ if(cn&&!nick()){try{localStorage.setItem("haokang-nickname",cn)}catch(e){}}
+ if(nick()&&!cn)ckSet("haokang-nickname",nick());
+ var btn=document.getElementById("gatebtn");
+ if(btn)btn.addEventListener("click",function(){setTimeout(function(){
+   var v="";try{v=localStorage.getItem("giveaway-gate")||""}catch(e){}
+   if(v)ckSet("giveaway-gate",v);
+   if(nick())ckSet("haokang-nickname",nick());
+   greet();},900);});
+ greet();
+})();
 </script></body></html>
