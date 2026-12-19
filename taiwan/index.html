@@ -4114,12 +4114,12 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
 
 apply();
 </script>
-<script>(function(){var H="118f639e5bcae857bcec5d1895713305577fed1aad8933ecd287d0598548bc89";if(!/^[0-9a-f]{64}$/.test(H))return;
+<script>(function(){var H="118f639e5bcae857bcec5d1895713305577fed1aad8933ecd287d0598548bc89";if(!/^[0-9a-f]{64}$/.test(H))return;window.__gateHash=H;
 var g=document.getElementById("gate"),pw=document.getElementById("gatepw"),err=document.getElementById("gateerr");
 try{if(localStorage.getItem("giveaway-gate")===H)return;}catch(e){}
 g.hidden=false;document.body.style.overflow="hidden";setTimeout(function(){pw.focus();},50);
 function fail(m){err.textContent=m;}
-function tryUnlock(){var v=pw.value;if(!v)return;
+function tryUnlock(){if(window.__memberV1Ready)return;var v=pw.value;if(!v)return;
  if(!(window.crypto&&crypto.subtle)){fail(document.documentElement.lang==="en"?"This browser cannot check the password (needs HTTPS).":"這個瀏覽器無法驗證密碼（需要 HTTPS 連結）。");return;}
  crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(buf){
   var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
@@ -5264,10 +5264,14 @@ function ckSet(k,v){try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=3
 #memberWait button{width:100%;min-height:48px;border-radius:999px;border:2px solid #1E3A8A;background:#fff;color:#1E3A8A;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
 </style>
 <script id="member-v1">
-/* member-v1 two-password gate: password A (existing hash) + nickname = direct in;
-   password B (Supabase RPC check_approval_pass) + nickname = application, admin approves. No passwordless apply. */
+/* member-v1 two-password gate: password A verified by backend RPC check_direct_pass
+   (admin can change it) + nickname = direct in; if that RPC is missing/unreachable,
+   fall back to the old page hash so existing password A still works.
+   Password B (RPC check_approval_pass) + nickname = application, admin approves.
+   No passwordless apply. Remembered devices are never kicked out. */
 (function(){
 "use strict";
+window.__memberV1Ready=1;
 var SB="https://cfbkbjlvmphfgchlfwou.supabase.co";
 var KEY="sb_publishable_Ho05YHLYUaRt6xIWVasR7w_RYuy-fNk";
 function ls(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
@@ -5300,8 +5304,11 @@ function insertMember(nick,type,status){
   .then(function(r){if(!r.ok)throw new Error(r.status);return id});
 }
 function rpc(name,body){
- return fetch(SB+"/rest/v1/rpc/"+name,{method:"POST",headers:headers(),body:JSON.stringify(body)})
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+ var ctrl=(window.AbortController)?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},8000):0;
+ return fetch(SB+"/rest/v1/rpc/"+name,{method:"POST",headers:headers(),body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){if(timer)clearTimeout(timer);if(!r.ok){var e=new Error(r.status);e.status=r.status;throw e}return r.json()})
+  .catch(function(e){if(timer)clearTimeout(timer);throw e});
 }
 function rpcStatus(id){
  return rpc("get_member_status",{member_id:id})
@@ -5357,12 +5364,15 @@ function handleAttempt(){
  if(!nick){if(err)err.textContent=t("needNick");if(nickInp)nickInp.focus();return}
  if(!pw){if(err)err.textContent=t("needPw");if(pwInp)pwInp.focus();return}
  set("haokang-nickname",nick);
+ if(ls("giveaway-gate")||ck("giveaway-gate")){registerDirect(nick);unlock();return}
+ if(busy)return;busy=true;
  if(err)err.textContent=t("checkingPw");
- /* give the existing password-A hash check a moment; if it unlocked, this was password A */
- setTimeout(function(){
-   if(ls("giveaway-gate")||ck("giveaway-gate")){registerDirect(nick);unlock();return}
-   if(busy)return;busy=true;
-   if(err)err.textContent=t("checkingPw");
+ function directIn(){
+   busy=false;
+   set("giveaway-gate",window.__gateHash||"direct-ok");
+   registerDirect(nick);unlock();
+ }
+ function approvalFlow(){
    rpc("check_approval_pass",{pass:pw}).then(function(ok){
      if(ok!==true){busy=false;if(err)err.textContent=t("wrong");if(pwInp)pwInp.select();return}
      var doInsert=function(){
@@ -5385,7 +5395,24 @@ function handleAttempt(){
        return}
      doInsert();
    }).catch(function(){busy=false;if(err)err.textContent=t("fail")});
- },700);
+ }
+ function hashFallback(){
+   /* check_direct_pass unavailable (RPC not created yet / offline / unexpected reply):
+      old page hash still lets password A in; otherwise try password B, whose own
+      network failure shows the "couldn't send" message, never a false "wrong password"
+      or a fake success. */
+   var H=window.__gateHash||"";
+   if(!H||!(window.crypto&&crypto.subtle&&window.TextEncoder)){approvalFlow();return}
+   crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw)).then(function(buf){
+     var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+     if(hex===H)directIn();else approvalFlow();
+   }).catch(function(){approvalFlow()});
+ }
+ rpc("check_direct_pass",{pass:pw}).then(function(ok){
+   if(ok===true)directIn();
+   else if(ok===false)approvalFlow();
+   else hashFallback();
+ }).catch(function(){hashFallback()});
 }
 function refreshNote(){var n=document.getElementById("memberNote");if(n)n.textContent=t("note")}
 function init(){
@@ -5471,7 +5498,7 @@ function typing(){var a=document.activeElement;return !!(a&&/^(INPUT|SELECT|TEXT
 function dockClear(bottom,w,h){
  var right=window.innerWidth-(window.innerWidth<=640?6:8),left=right-w;
  var bEdge=window.innerHeight-bottom,top=bEdge-h,m=4;
- var els=document.querySelectorAll("input,select,textarea,button,a[href],summary");
+ var els=document.querySelectorAll("input,select,textarea,button,a[href],summary,.hint,.empty");
  for(var i=0;i<els.length;i++){var el=els[i];
   if(el===fb||el.id==="nickgreet")continue;
   if(el.closest&&el.closest("#gate,#memberWait,#nickbox,#extmodal"))continue;
@@ -5512,4 +5539,27 @@ if(window.MutationObserver){
 }
 place();setTimeout(place,400);
 })();
-</script></body></html>
+</script><style id="premium-v12">
+/* premium-v12 2026-12-20 anti-occlusion sweep (mobile/desktop, ZH/EN, 3 pages):
+   sticky header must not cover section titles on jump/collapse-scroll;
+   decor (gift/coins/anchor/ship/map) sits below text and never takes taps. */
+html{scroll-padding-top:136px}
+details,summary,section{scroll-margin-top:136px}
+@media(max-width:640px){
+ html{scroll-padding-top:168px}
+ details,summary,section{scroll-margin-top:168px}
+ .headrow1 .headanim{flex:0 0 92px!important;width:92px!important;height:40px!important;margin-left:2px!important}
+ .headrow1 .headanim .trav{font-size:15px!important}
+ .headrow1 .headanim .trav:nth-child(1){left:0!important;top:16px!important}
+ .headrow1 .headanim .trav:nth-child(2){left:22px!important;top:4px!important}
+ .headrow1 .headanim .trav:nth-child(3){left:44px!important;top:24px!important}
+ .headrow1 .headanim .trav:nth-child(4){left:66px!important;top:8px!important}
+ .headrow1 .headanim .trav:nth-child(5){display:none!important}
+}
+.headanim,.headanim .trav,.mapdecor,.mapcol,.map3d,.map-de{pointer-events:none!important}
+.headanim{z-index:0!important}
+header .mapcol,.hero .mapcol{overflow:hidden!important;position:relative;z-index:1}
+header h1,header .headsub,.hero h1,.hero .headsub,.headrow1>*:not(.headanim),.headrow2{position:relative;z-index:2}
+a.card .mapdecor{z-index:0!important}
+a.card>*:not(.mapdecor){position:relative;z-index:1}
+</style></body></html>
