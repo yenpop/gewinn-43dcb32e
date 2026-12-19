@@ -51,6 +51,7 @@ body{padding-bottom:0}body.hasbar{padding-bottom:76px}
 .toolrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.tooltitle{font-weight:800;font-size:18px}.toolrow .secshare{margin-left:auto}
 h2,h3,summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;overflow-wrap:normal;word-break:keep-all}
 .secshare{flex-shrink:0}
+details.bigsec{background:transparent;border:0;margin:0;padding:0}details.bigsec>summary{background:#fff;border:2px solid #b91c1c;border-radius:12px;padding:10px 12px;font-size:20px;line-height:1.35;cursor:pointer;list-style:none}details.bigsec>summary::-webkit-details-marker{display:none}
 </style></head><body>
 <div id="gate" hidden><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
@@ -59,7 +60,7 @@ h2,h3,summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;overflow-wr
 <button type="button" id="gatebtn">進入</button>
 <p id="gateerr" role="alert"></p></div></div>
 <header><h1>🇹🇼 台灣抽獎和買一送一儀表板</h1>
-<div class="upd">更新時間：台灣 2026-12-19 20:12｜共 143 筆（免費 51／要費用 92／免費・留言200以下 5／買一送一・折扣 54）｜限台灣參加，每筆以官方公告為準</div></header>
+<div class="upd">更新時間：台灣 2026-12-19 21:11｜共 143 筆（免費 51／要費用 92／免費・留言200以下 5／買一送一・折扣 54）｜限台灣參加，每筆以官方公告為準</div></header>
 <main>
 <section class="specsec" data-sec><h2>⏰ 三日內截止（19）<button type="button" class="secshare">分享本區</button></h2>
 <p class="hint">今天到大後天截止、已經開始的活動，先看這區。</p>
@@ -391,7 +392,7 @@ h2,h3,summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;overflow-wr
 <a class="btn" href="https://online.uni-prosperity.com.tw/zh/%E8%B2%B7%E7%AC%AC%E4%BA%8C%E4%BB%B6%E5%85%8D%E8%B2%BB" target="_blank" rel="noopener noreferrer">去參加（官方連結）</a>
 <div class="disc">※ 活動內容以主辦單位官方公告為主，參加前請再確認。</div>
 </article></section>
-<section class="specsec" data-sec><h2>🏷️ 買一送一・折扣區（54）<button type="button" class="secshare">分享本區</button></h2>
+<section class="specsec bogosec" data-sec><details class="bigsec" data-sec><summary>🏷️ 買一送一・折扣區（54）<button type="button" class="secshare">分享本區</button></summary>
 <p class="hint">獨立大區（免費區上面）：只收官方查證的折扣，裡面分買一送一、第二件半價、買2送1、折扣、滿額折、壽星禮、優惠券；一檔一筆不拆商品口味門市，點開卡片看適用品牌；卡片同時留在要費用原分類。</p>
 <details class="cat" data-sec><summary>買一送一<span class="cnt">（29）</span><button type="button" class="secshare">分享本區</button></summary><article class="card" data-key="https://www.mr-wish.com/load_page/get_news_content/2/470" data-cat="吃喝" data-spend="paid" data-tags="bogo soon" data-discount="買一送一" data-deadline="2026-12-20" data-people="999999999" data-share="⏰ 三日內截止
 【買一送一】【Uber Eats Mr.WISH參加門市】Mr.WISH × Uber Eats｜人氣飲品買一送一
@@ -1321,7 +1322,7 @@ h2,h3,summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;overflow-wr
 <div class="note">限蝦皮商城（非直營、非全站）；同一帳號／同一人限用 1 次，額滿為止；簽帳金融卡、公司卡、採購卡不適用；不適用服務票券類（儲值金、兌換券等）與部分類別商品。活動內容以主辦單位官方公告為主，參加前請再確認。</div><div class="sharerow"><label class="sellab"><input type="checkbox" class="sel">選分享</label><button type="button" class="sharebtn" data-ch="line">LINE 分享</button><button type="button" class="sharebtn cp" data-ch="copy">複製文字</button></div>
 <a class="btn" href="https://help.shopee.tw/portal/4/article/79752#esun-mall-code" target="_blank" rel="noopener noreferrer">去參加（官方連結）</a>
 <div class="disc">※ 活動內容以主辦單位官方公告為主，參加前請再確認。</div>
-</article></details></section>
+</article></details></details></section>
 <section class="mainsec" data-sec><h2>免費（51）<button type="button" class="secshare">分享本區</button></h2>
 <div class="lowsec" data-sec><details class="cat" data-sec><summary>⭐ 免費・留言 200 以下（5）<button type="button" class="secshare">分享本區</button></summary>
 <p class="hint">免費參加、公開留言／參加估算 200 人以下，比較不擠，依留言數少到多排。人數是估算，不是官方準確人數。</p>
@@ -3805,6 +3806,8 @@ function apply(){
   });
   sec.hidden=!!filtering&&secShown===0;
  });
+ if(!filtering){document.querySelectorAll("details.cat,details.bigsec").forEach(function(d){d.open=false;});}
+ else{document.querySelectorAll("details.bigsec").forEach(function(d){var m=0;d.querySelectorAll(".card").forEach(function(c){if(!c.hidden)m++;});d.open=m>0;});}
  noresult.hidden=!(filtering&&shown===0);
  result.textContent=filtering?((document.documentElement.lang==="en"?shown+" result(s)":"找到 "+shown+" 筆")):"";
 }
@@ -3860,8 +3863,8 @@ document.querySelectorAll(".kwchip").forEach(function(b){b.addEventListener("cli
  document.getElementById("spendsel").value=s.sp||"";
  document.getElementById("sortsel").value=s.sort||"deadline";
  apply();
- var open=s.open||[];
- document.querySelectorAll("details.cat").forEach(function(d,idx){if(open.indexOf(idx)>=0)d.open=true;});
+ /* 預設收合優先：重新整理/回來不還原展開狀態，買一送一區與子目錄都收合，使用者自己點才開 */
+ document.querySelectorAll("details.cat,details.bigsec").forEach(function(d){d.open=false;});
  _restoring=false;
  if(s.y)requestAnimationFrame(function(){window.scrollTo(0,s.y);});
 })();
