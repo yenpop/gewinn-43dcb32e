@@ -228,7 +228,7 @@ details>summary::after{color:#FF4D2E!important}
 .gatebox p{color:#8C7B6E!important}
 #gateerr{color:#E63E2E!important}
 a{color:#FF4D2E}
-</style></head><body>
+</style><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <div id="gate" hidden><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -4889,4 +4889,147 @@ document.querySelectorAll(".refreshbtn").forEach(function(btn){
 });
 })();
 </script>
-</body></html>
+<style id="premium-v8">/* premium-v8 2026-12-20 batch: smaller auto-fit headings, round 官 seal, floating collapse, TW language toggle, short LINE share */
+details.bigsec>summary{font-size:clamp(16px,2vw,21px)!important}
+details.cat>summary{font-size:15.5px!important}
+summary .sumtitle{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+summary .secshare{flex:0 0 auto!important;margin-left:8px!important}
+summary .expbtn{flex:0 0 auto!important}
+@media(max-width:640px){details.bigsec>summary{font-size:14.5px!important}details.cat>summary{font-size:14px!important}summary .secshare{font-size:11px!important;padding:5px 7px!important}}
+.official{display:inline-flex!important;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#f87171,#dc2626 60%,#991b1b)!important;color:transparent!important;font-size:0!important;border:2px solid #fecaca!important;box-shadow:0 2px 6px rgba(153,27,27,.45),inset 0 0 0 2px rgba(255,255,255,.35)!important;vertical-align:middle;transform:rotate(-8deg)}
+.official::after{content:"官";color:#fff;font-size:15px;font-weight:900;line-height:1}
+html[lang="en"] .official::after{content:"✓";font-size:15px}
+#floatcollapse{position:fixed;right:14px;bottom:88px;z-index:9998;display:none;padding:9px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:linear-gradient(180deg,#334155,#0f172a);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.4);cursor:pointer;opacity:.94}
+#floatcollapse.show{display:block}
+.endcollapse{display:block;margin:12px auto 4px;padding:8px 20px;border-radius:999px;border:2px solid #94a3b8;background:linear-gradient(180deg,#fff,#e2e8f0);color:#0f172a;font-weight:800;font-size:14px;cursor:pointer}
+.langbar button.on{background:#f59e0b!important;color:#111!important}
+</style><script id="premium-v8-js">/* premium-v8-js 2026-12-20 batch */
+(function(){
+if(window.__premiumV8)return;window.__premiumV8=1;
+var path=location.pathname,isDE=/deutschland/.test(path),isTW=/taiwan/.test(path),isHome=!isDE&&!isTW;
+/* lively labels (facts unchanged) */
+var lively=[["送的東西：","🎁 送你這個："],["怎麼做：","👉 這樣參加："],["怎麼買：","👉 這樣買："],["門檻：","⚠️ 先看門檻："],["截止：","⏰ 截止："],["開獎：","🎉 開獎："]];
+document.querySelectorAll(".card div").forEach(function(d){
+if(d.children.length)return;
+lively.forEach(function(p){if(d.textContent.indexOf(p[0])===0)d.textContent=p[1]+d.textContent.slice(p[0].length);});
+});
+document.querySelectorAll(".official").forEach(function(o){o.title="官方查證 Official source checked";});
+/* heading auto-fit: shrink title until it fits beside share button */
+function fitHeadings(){
+document.querySelectorAll("summary.sumtitle").forEach(function(t){
+t.style.fontSize="";
+var size=parseFloat(getComputedStyle(t).fontSize),guard=0;
+while(t.scrollWidth>t.clientWidth+1&&size>11&&guard<14){size-=1;t.style.fontSize=size+"px";guard++;}
+});
+}
+window.addEventListener("resize",fitHeadings);
+/* floating + section-end collapse */
+var cur=null;
+var fb=document.createElement("button");fb.id="floatcollapse";fb.type="button";fb.textContent="收合 ▲";
+document.body.appendChild(fb);
+function fbLabel(){fb.textContent=document.documentElement.lang==="en"?"Collapse ▲":"收合 ▲";}
+fb.addEventListener("click",function(){
+if(!cur)return;var d=cur;cur=null;fb.classList.remove("show");d.open=false;
+var s=d.querySelector(":scope>summary");if(s)s.scrollIntoView({block:"start"});
+});
+document.addEventListener("toggle",function(e){
+var d=e.target;if(!d.matches||!d.matches("details.bigsec,details.cat,details.toolsdetails"))return;
+if(d.open){cur=d;fbLabel();fb.classList.add("show");}
+else if(cur===d){cur=null;fb.classList.remove("show");}
+},true);
+document.querySelectorAll("details.bigsec,details.toolsdetails").forEach(function(d){
+if(d.querySelector(":scope>.endcollapse"))return;
+var b=document.createElement("button");b.type="button";b.className="endcollapse";b.textContent="收合這一區 ▲";
+b.addEventListener("click",function(ev){ev.preventDefault();d.open=false;if(cur===d){cur=null;fb.classList.remove("show");}
+var s=d.querySelector(":scope>summary");if(s)s.scrollIntoView({block:"start"});});
+d.appendChild(b);
+});
+/* short LINE share (414 fix): cap length, multi max 3 */
+function shortText(c){
+var en=document.documentElement.lang==="en";
+var title=(c.querySelector("h3")||{}).textContent||"";
+var prize=((c.querySelector(".prize")||{}).textContent||"").replace(/^🎁\s*/,"").slice(0,90);
+var dl=c.dataset.deadline||"";
+var link=c.dataset.key||"";
+var t=""+title.trim()+"\n"+(prize?(en?"Prize/offer: ":"獎品/優惠：")+prize+"\n":"")+(dl?(en?"Ends: ":"截止：")+dl+"\n":"")+link+"\n"+(en?"※ Check the official announcement before joining.":"※參加前請再確認官方公告。");
+return t.slice(0,480);
+}
+function openLine(text){
+var u="https://line.me/R/msg/text/?"+encodeURIComponent(text.slice(0,900));
+window.open(u,"_blank","noopener");
+}
+document.addEventListener("click",function(e){
+var b=e.target.closest?e.target.closest(".sharebtn"):null;
+if(b&&b.dataset.ch==="line"){var c=b.closest(".card");if(c){e.preventDefault();e.stopPropagation();openLine(shortText(c));}return;}
+if(e.target.id==="bar-line"){
+e.preventDefault();e.stopPropagation();
+var seen={},cards=[];
+document.querySelectorAll(".sel:checked").forEach(function(cb){var c=cb.closest(".card");if(c&&!seen[c.dataset.key]){seen[c.dataset.key]=1;cards.push(c);}});
+if(cards.length)openLine(cards.slice(0,3).map(shortText).join("\n\n---\n\n"));
+}
+},true);
+/* language: home fixed Chinese; TW own toggle+key; DE keeps its mechanism, no leak */
+var EN={
+"三日內截止":"Closing in 3 days","三日內結束":"Closing in 3 days","買一送一・折扣區":"Buy One Get One & Deals",
+"免費":"Free entry","活動需要消費":"Purchase required","篩選（含搜尋）":"Filters (incl. search)",
+"免費·留言200以下":"Free · under 200 comments","吃喝":"Food & Drink","買東西":"Shopping","家居3C":"Home & Tech",
+"交通旅遊":"Travel & Transport","銀行電信":"Banking & Telecom","娛樂其他":"Fun & More",
+"買一送一":"Buy one, get one","第二件半價":"Second item half price","買2送1":"Buy 2, get 1 free",
+"折扣":"Discounts","滿額折":"Spend & save","壽星禮":"Birthday treats","優惠券":"Coupons",
+"分享本區":"Share section","展開":"Expand","收合":"Collapse","收合這一區 ▲":"Collapse this section ▲",
+"回首頁":"Home","去德國":"Go to Germany","去台灣":"Go to Taiwan","重新整理":"Refresh",
+"抽獎・買一送一・折扣":"Giveaways · Buy One Get One · Discounts",
+"台灣我來找好康":"Taiwan · 我來找好康","德國我來找好康":"Germany · 我來找好康",
+"選分享":"Select to share","複製文字":"Copy text","天天抽":"Daily draw",
+"去參加（官方連結）":"Enter on the official site","參加人數未公開":"Entries not public","未公布":"not announced yet",
+"※ 活動內容以主辦單位官方公告為主，參加前請再確認。":"※ Details follow the organizer's official announcement — please check before entering.",
+"活動以官方為主，參加前再確認":"Official announcement prevails — please re-check before joining"};
+var PREFIX=[["主辦：","By: "],["🎁 送你這個：","🎁 You get: "],["👉 這樣參加：","👉 How to enter: "],
+["👉 這樣買：","👉 How to get it: "],["⚠️ 先看門檻：","⚠️ The catch: "],["⏰ 截止：","⏰ Ends: "],
+["🎉 開獎：","🎉 Winners announced: "],["開始：","Starts: "],["更新 ","Updated "]];
+function translate(root,en){
+var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+while(walker.nextNode())nodes.push(walker.currentNode);
+nodes.forEach(function(n){
+var p=n.parentElement;if(!p||/SCRIPT|STYLE/.test(p.tagName))return;
+if(n.__zh===undefined)n.__zh=n.nodeValue;
+if(!en){n.nodeValue=n.__zh;return;}
+var t=n.__zh,trim=t.trim();
+var core=trim.replace(/^[^\u4e00-\u9fffA-Za-z]+/,"");
+if(EN[core]){n.nodeValue=t.replace(core,EN[core]);return;}
+if(EN[trim]){n.nodeValue=t.replace(trim,EN[trim]);return;}
+for(var i=0;i<PREFIX.length;i++){if(trim.indexOf(PREFIX[i][0])===0){n.nodeValue=t.replace(PREFIX[i][0],PREFIX[i][1]).replace("未公布","not announced yet");return;}}
+var m=core.match(/^(.*?)(（\d+）)$/);
+if(m&&EN[m[1].trim()])n.nodeValue=t.replace(core,EN[m[1].trim()]+" ("+m[2].slice(1,-1)+")");
+});
+document.querySelectorAll(".official").forEach(function(o){o.title=en?"Official source checked":"官方查證";});
+fbLabel();fitHeadings();
+}
+if(isHome){
+document.documentElement.lang="zh-Hant";
+document.querySelectorAll(".warnbadge .i18n,.pagenav .i18n,.headsub .i18n").forEach(function(e){
+var zh=e.getAttribute("data-zh");if(zh)e.textContent=zh;});
+}
+if(isTW){
+var key="haokang-lang-taiwan",lang="zh";
+try{lang=localStorage.getItem(key)||"zh";}catch(e){}
+var bar=document.createElement("div");bar.className="langbar";
+bar.innerHTML='<button type="button" data-lang="zh">中文</button> <button type="button" data-lang="en">English</button>';
+var row2=document.querySelector(".headrow2");
+if(row2&&!row2.querySelector(".langbar"))row2.appendChild(bar);
+function setTW(l){
+lang=l;try{localStorage.setItem(key,l);}catch(e){}
+document.documentElement.lang=(l==="en"?"en":"zh-Hant");
+bar.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l);});
+document.querySelectorAll(".warnbadge .i18n,.pagenav .i18n,.headsub .i18n").forEach(function(e){
+var v=e.getAttribute("data-"+l)||e.getAttribute("data-zh");if(v)e.textContent=v;});
+translate(document.body,l==="en");
+}
+bar.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){setTW(b.dataset.lang);});});
+setTW(lang==="en"?"en":"zh");
+}
+if(isDE){if(document.documentElement.lang==="en")document.querySelectorAll(".endcollapse").forEach(function(b){b.textContent="Collapse this section ▲";});fbLabel();}
+fitHeadings();
+setTimeout(fitHeadings,300);
+})();
+</script><script id="pwa-v8">if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});}</script></body></html>
