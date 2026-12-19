@@ -1244,6 +1244,7 @@ function boot(){hideExpired();applyEn();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
 
+function lang(){return document.documentElement.lang==="en"?"en":"zh"}
 function nick(){try{return localStorage.getItem("haokang-nickname")||""}catch(e){return""}}
 function setNick(v){try{localStorage.setItem("haokang-nickname",v);localStorage.setItem("haokang-nickname-at",new Date().toISOString())}catch(e){}try{document.cookie="haokang-nickname="+encodeURIComponent(v)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}}
 function greet(){var n=nick();var g=document.getElementById("nickgreet");if(!n){if(g)g.remove();return}
@@ -1400,6 +1401,7 @@ function handleAttempt(){
  if(!nick){if(err)err.textContent=t("needNick");if(nickInp)nickInp.focus();return}
  if(!pw){if(err)err.textContent=t("needPw");if(pwInp)pwInp.focus();return}
  set("haokang-nickname",nick);
+ if(err)err.textContent=t("checkingPw");
  /* give the existing password-A hash check a moment; if it unlocked, this was password A */
  setTimeout(function(){
    if(ls("giveaway-gate")||ck("giveaway-gate")){registerDirect(nick);return}
