@@ -1774,4 +1774,80 @@ if(window.MutationObserver){
   .observe(g,{attributes:true,attributeFilter:["hidden"]});
 }
 })();
-</script></body></html>
+</script>
+
+<script id="discount-regroup-v1">
+(function(){
+var CATS=["\u5403\u559d","\u8cb7\u6771\u897f","家居3C","\u4ea4\u901a\u65c5\u904a","\u9280\u884c\u96fb\u4fe1","\u5a1b\u6a02\u5176\u4ed6"];
+var EN={"gov":"\ud83c\udfdb Government","\u5403\u559d":"Food & Drink","\u8cb7\u6771\u897f":"Shopping","家居3C":"Home & 3C","\u4ea4\u901a\u65c5\u904a":"Travel & Transport","\u9280\u884c\u96fb\u4fe1":"Banking & Telecom","\u5a1b\u6a02\u5176\u4ed6":"Entertainment & Other"};
+function isEn(){try{return (document.documentElement.lang||"").toLowerCase().indexOf("en")===0||document.body.classList.contains("en")||localStorage.getItem("haokang-lang")==="en"}catch(e){return false}}
+function regroup(){
+ var secs=[].slice.call(document.querySelectorAll("details.bigsec"));
+ var disc=secs.filter(function(d){var s=d.querySelector(":scope > summary");return s&&(/折扣區|Discounts|Buy One/.test(s.textContent));})[0];
+ if(!disc||disc.dataset.regrouped)return; disc.dataset.regrouped="1";
+ var subs=[].slice.call(disc.querySelectorAll(":scope > details.cat"));
+ subs.forEach(function(sub){
+   var cards=[].slice.call(sub.querySelectorAll(":scope > article.card"));
+   if(!cards.length)return;
+   var groups={"gov":[]}; CATS.forEach(function(c){groups[c]=[];});
+   cards.forEach(function(card){
+     if(card.dataset.gov==="1")groups.gov.push(card);
+     else{var c=card.dataset.cat; if(!groups[c])c=CATS[5]; groups[c].push(card);}
+   });
+   ["gov"].concat(CATS).forEach(function(key){
+     var list=groups[key]; if(!list.length)return;
+     var d=document.createElement("details"); d.className="cat"+(key==="gov"?" govcat":""); d.setAttribute("data-sec","");
+     var sum=document.createElement("summary");
+     var name=isEn()?EN[key]:(key==="gov"?"\ud83c\udfdb \u653f\u5e9c":key);
+     sum.innerHTML=name+'<span class="cnt">\uff08'+list.length+'\uff09</span><button type="button" class="secshare">'+(isEn()?"Share":"\u5206\u4eab\u672c\u5340")+"</button>";
+     d.appendChild(sum);
+     list.forEach(function(card){d.appendChild(card);});
+     sub.appendChild(d);
+   });
+ });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",regroup);else regroup();
+setTimeout(regroup,500);
+})();
+</script>
+<style id="section-collapse-footer-v1">
+.section-collapse-footer{grid-column:1/-1;width:100%;display:block;margin:14px 0 6px;padding:13px 16px;border:0;border-radius:14px;background:#123a6d;color:#fff;font-size:17px;font-weight:800;letter-spacing:.08em;text-align:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.section-collapse-footer:active{transform:translateY(2px);box-shadow:none}
+</style>
+<script id="section-collapse-footer-js-v1">
+(function(){
+function isEn(){try{return (document.documentElement.lang||"").toLowerCase().indexOf("en")===0||document.body.classList.contains("en")||localStorage.getItem("haokang-lang")==="en"}catch(e){return false}}
+function label(){return isEn()?"Collapse \u25B2":"\u6536\u5408 \u25B2"}
+function closeToTitle(d){
+  var s=d.querySelector(":scope > summary")||d;
+  d.open=false;
+  function go(){var y=s.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y));}
+  requestAnimationFrame(go);setTimeout(go,80);setTimeout(go,250);setTimeout(go,600);
+}
+function addFooter(d){
+  if(d.querySelector(":scope > .section-collapse-footer"))return;
+  var b=document.createElement("button");
+  b.type="button";b.className="section-collapse-footer";b.textContent=label();
+  b.setAttribute("aria-label",label());
+  b.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();closeToTitle(d);});
+  d.appendChild(b);
+}
+function scan(){document.querySelectorAll("details").forEach(addFooter);
+  document.querySelectorAll(".section-collapse-footer").forEach(function(b){b.textContent=label();});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);else scan();
+setTimeout(scan,600);setTimeout(scan,1800);
+if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,250);}).observe(document.body,{childList:true,subtree:true});}
+/* floating collapse: close the section currently in view, stay at its title (never jump to page top) */
+document.addEventListener("click",function(ev){
+  var el=ev.target.closest&&ev.target.closest("[id*='float'],[class*='float-collapse'],[class*='floating-collapse']");
+  if(!el||el.classList.contains("section-collapse-footer"))return;
+  var open=[].slice.call(document.querySelectorAll("details[open]"));
+  if(!open.length)return;
+  var y=window.scrollY+120,best=null;
+  open.forEach(function(d){var r=d.getBoundingClientRect();var top=r.top+window.scrollY;
+    if(top<=y&&(!best||top>best.top))best={d:d,top:top};});
+  if(best){ev.preventDefault();ev.stopPropagation();closeToTitle(best.d);}
+},true);
+})();
+</script>
+</body></html>
