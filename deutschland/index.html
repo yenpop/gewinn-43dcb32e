@@ -215,7 +215,7 @@ a.card b{grid-column:1;grid-row:1;align-self:end}
 a.card .go{grid-column:1;grid-row:2;align-self:start}
 @media(max-width:560px){a.card .map3d{height:88px!important}}
 </style><script defer src="https://cloud.umami.is/script.js" data-website-id="cdfd89e9-a393-4acf-92f5-dbdfa1a19fa2"></script>
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><div id="gate"><div class="gatebox">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><style id="govcat-v2">details.cat.govcat>summary{border-left-color:#B45309!important;background:linear-gradient(180deg,#334155,#0F172A)!important;color:#fff!important}details.cat.govcat>summary .sumtitle,details.cat.govcat>summary .cnt,details.cat.govcat>summary .i18n{color:#fff!important}details.cat.govcat>summary .expbtn{color:#0F172A!important;background:#FFD166!important}.govtag{background:#0F172A!important;color:#FFD166!important;border:2px solid #B45309!important}</style></head><body><div id="gate"><div class="gatebox">
 <h2>🔒 <span class="i18n" data-zh="請輸入密碼" data-en="Enter password">請輸入密碼</span></h2>
 <p><span class="i18n" data-zh="這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。" data-en="This page is for family and friends. Enter the password once; this device will remember it.">這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</span></p>
 <input id="gatepw" type="password" autocomplete="current-password" placeholder="輸入密碼" aria-label="輸入密碼">
@@ -7205,7 +7205,7 @@ function pgRenderOne(box){
    box.dataset.pgLimit=(+(box.dataset.pgLimit||PAGE_SIZE))+PAGE_SIZE;pgRenderOne(box);});}
  btn.hidden=false;
  btn.textContent=pgEn()?("Show more ("+remain+" more)"):("顯示更多（還有 "+remain+" 筆）");
- box.appendChild(btn);
+ var _ft=box.querySelector(":scope > .section-collapse-footer");if(_ft)box.insertBefore(btn,_ft);else box.appendChild(btn);
 }
 function pgRender(d){var gs=d.querySelectorAll(":scope > .pggroup");
  if(gs.length){gs.forEach(pgRenderOne);var b=d.querySelector(":scope > .pgmore");if(b)b.hidden=true;}
@@ -9132,6 +9132,8 @@ function regroup(){
      list.forEach(function(card){d.appendChild(card);});
      sub.appendChild(d);
    });
+   var _pm=sub.querySelector(":scope > .pgmore");if(_pm)_pm.remove();
+   cards.forEach(function(c){c.classList.remove("pg-hide");});
  });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",regroup);else regroup();
@@ -9176,6 +9178,34 @@ document.addEventListener("click",function(ev){
     if(top<=y&&(!best||top>best.top))best={d:d,top:top};});
   if(best){ev.preventDefault();ev.stopPropagation();closeToTitle(best.d);}
 },true);
+
+/* section-order-v2: title -> cards/subsections -> show-more -> collapse footer LAST */
+function rank(el){
+  if(el.tagName==="SUMMARY")return 0;
+  if(el.classList&&(el.classList.contains("hint")||el.classList.contains("pghint")))return 1;
+  if(el.classList&&el.classList.contains("pgmore"))return 3;
+  if(el.classList&&(el.classList.contains("section-collapse-footer")||el.classList.contains("endcollapse")))return 4;
+  return 2;
+}
+function fixOrder(){
+  document.querySelectorAll("details").forEach(function(d){
+    var kids=[].slice.call(d.children);
+    var directCards=kids.filter(function(c){return c.classList&&c.classList.contains("card");});
+    var subSecs=kids.filter(function(c){return c.tagName==="DETAILS";});
+    kids.forEach(function(c){
+      if(c.classList&&c.classList.contains("pgmore")&&!directCards.length&&subSecs.length)c.remove();
+    });
+    kids=[].slice.call(d.children);
+    var sorted=kids.slice().sort(function(a,b){return rank(a)-rank(b);});
+    var same=kids.every(function(c,i){return c===sorted[i];});
+    if(!same)sorted.forEach(function(c){d.appendChild(c);});
+  });
+}
+var _fixT;function fixSoon(){clearTimeout(_fixT);_fixT=setTimeout(fixOrder,60);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fixSoon);else fixSoon();
+[300,900,2000,4000].forEach(function(ms){setTimeout(fixOrder,ms);});
+if(window.MutationObserver){new MutationObserver(fixSoon).observe(document.body,{childList:true,subtree:true});}
+document.addEventListener("click",function(){setTimeout(fixOrder,80);setTimeout(fixOrder,400);},true);
 })();
 </script>
 </body></html>
