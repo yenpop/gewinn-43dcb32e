@@ -229,7 +229,7 @@ a.card .go{grid-column:1;grid-row:2;align-self:start}
 @media(max-width:560px){a.card .map3d{height:88px!important}}
 </style><script defer src="https://cloud.umami.is/script.js" data-website-id="cdfd89e9-a393-4acf-92f5-dbdfa1a19fa2"></script>
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
-<div id="gate" hidden><div class="gatebox">
+<div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
 <input id="gatepw" type="password" autocomplete="current-password" placeholder="輸入密碼" aria-label="輸入密碼">
@@ -7192,7 +7192,7 @@ apply();
 </script>
 <script>(function(){var H="118f639e5bcae857bcec5d1895713305577fed1aad8933ecd287d0598548bc89";if(!/^[0-9a-f]{64}$/.test(H))return;window.__gateHash=H;
 var g=document.getElementById("gate"),pw=document.getElementById("gatepw"),err=document.getElementById("gateerr");
-try{if(localStorage.getItem("giveaway-gate")===H)return;}catch(e){}
+try{if(localStorage.getItem("giveaway-gate")===H){g.hidden=true;return;}}catch(e){}
 g.hidden=false;document.body.style.overflow="hidden";setTimeout(function(){pw.focus();},50);
 function fail(m){err.textContent=m;}
 function tryUnlock(){if(window.__memberV1Ready)return;var v=pw.value;if(!v)return;
@@ -8348,7 +8348,7 @@ function ckSet(k,v){try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=3
  var cookie=ckGet("giveaway-gate");
  if(!saved&&cookie){saved=cookie;try{localStorage.setItem("giveaway-gate",cookie)}catch(e){}}
  if(saved&&!cookie)ckSet("giveaway-gate",saved);
- if(saved&&gate&&!gate.hidden){gate.hidden=true;document.body.style.overflow="";}
+ if(saved&&saved===window.__gateHash&&gate&&!gate.hidden){gate.hidden=true;document.body.style.overflow="";}
  var cn=ckGet("haokang-nickname");
  if(cn&&!nick()){try{localStorage.setItem("haokang-nickname",cn)}catch(e){}}
  if(nick()&&!cn)ckSet("haokang-nickname",nick());
@@ -8470,7 +8470,7 @@ function handleAttempt(){
  if(!nick){if(err)err.textContent=t("needNick");if(nickInp)nickInp.focus();return}
  if(!pw){if(err)err.textContent=t("needPw");if(pwInp)pwInp.focus();return}
  set("haokang-nickname",nick);
- if(ls("giveaway-gate")||ck("giveaway-gate")){registerDirect(nick);unlock();return}
+ if(window.__gateHash&&(ls("giveaway-gate")===window.__gateHash||ck("giveaway-gate")===window.__gateHash)){registerDirect(nick);unlock();return}
  if(busy)return;busy=true;
  if(err)err.textContent=t("checkingPw");
  function directIn(){
@@ -8638,7 +8638,7 @@ header .mapcol,.hero .mapcol{overflow:hidden!important;position:relative;z-index
 header h1,header .headsub,.hero h1,.hero .headsub,.headrow1>*:not(.headanim),.headrow2{position:relative;z-index:2}
 a.card .mapdecor{z-index:0!important}
 a.card>*:not(.mapdecor){position:relative;z-index:1}
-</style><style id="pw-eye">.pweye-wrap{position:relative}.pweye-wrap>input{padding-right:54px!important}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px!important;min-height:42px!important;height:42px;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#8C7B6E!important;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:10px}.pweye svg{width:24px;height:24px;pointer-events:none}.pweye:focus-visible{outline:3px solid rgba(255,138,61,.45)}</style><script id="pw-eye-js">(function(){var inp=document.getElementById("gatepw");if(!inp||document.getElementById("gateeye"))return;var wrap=document.createElement("div");wrap.className="pweye-wrap";inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);var b=document.createElement("button");b.type="button";b.id="gateeye";b.className="pweye";var eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';var off='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>';function lab(){var en=document.documentElement.lang==="en",show=inp.type==="password";var t=show?(en?"Show password":"顯示密碼"):(en?"Hide password":"隱藏密碼");b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",show?"false":"true");b.innerHTML=show?eye:off;}b.addEventListener("click",function(){inp.type=inp.type==="password"?"text":"password";lab();inp.focus();});wrap.appendChild(b);lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><style id="login-v2-css">.gatebox{position:relative}#gateclose{position:absolute!important;top:8px;right:8px;width:40px!important;min-height:40px!important;height:40px;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#8C7B6E!important;font-size:22px;line-height:1;cursor:pointer;border-radius:10px}#gateclose:focus-visible{outline:3px solid rgba(255,138,61,.45)}body.hk-locked main{filter:blur(7px);pointer-events:none;user-select:none}#hklock{position:fixed;inset:0;z-index:90;background:rgba(11,18,38,.28);display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer}#hklock[hidden]{display:none!important}#hklock .hkbar{background:#0B1226;color:#fff;font-weight:700;font-size:17px;padding:16px 22px;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.35);text-align:center;max-width:92vw}</style><script id="login-v2-js">(function(){var gate=document.getElementById("gate");if(!gate)return;var box=gate.querySelector(".gatebox");var pw=document.getElementById("gatepw");function en(){return document.documentElement.lang==="en"}function nickVal(){try{return localStorage.getItem("haokang-nickname")||""}catch(e){return""}}function ensureNick(){if(!pw)return null;var wrap=pw.parentNode&&pw.parentNode.className==="pweye-wrap"?pw.parentNode:null;var inp=document.getElementById("gatenick");if(!inp){inp=document.createElement("input");inp.id="gatenick";inp.maxLength=24;inp.autocomplete="nickname";inp.value=nickVal();var ref=wrap||pw;ref.parentNode.insertBefore(inp,ref);}else if(wrap&&inp.parentNode===wrap){wrap.parentNode.insertBefore(inp,wrap);}inp.placeholder=en()?"Enter a nickname":"輸入暱稱";inp.setAttribute("aria-label",inp.placeholder);return inp}var overlay=document.createElement("div");overlay.id="hklock";overlay.hidden=true;overlay.innerHTML='<div class="hkbar"></div>';document.body.appendChild(overlay);var closing=false;function labels(){var c=document.getElementById("gateclose");if(c){var t=en()?"Close":"關閉";c.setAttribute("aria-label",t);c.title=t;}var bar=overlay.querySelector(".hkbar");if(bar)bar.textContent=en()?"🔒 Locked — tap anywhere to log in":"🔒 已鎖定，點任一處登入";ensureNick();}function lock(){closing=true;gate.hidden=true;overlay.hidden=false;document.body.classList.add("hk-locked");document.body.style.overflow="hidden";labels();setTimeout(function(){closing=false},50);}function unlockUI(){overlay.hidden=true;document.body.classList.remove("hk-locked");if(gate.hidden)document.body.style.overflow="";}function showLogin(){ensureNick();overlay.hidden=true;gate.hidden=false;document.body.style.overflow="hidden";labels();var n=document.getElementById("gatenick");setTimeout(function(){(n&&!n.value?n:pw).focus()},60);}if(box&&!document.getElementById("gateclose")){var c=document.createElement("button");c.type="button";c.id="gateclose";c.textContent="✕";c.addEventListener("click",lock);box.appendChild(c);}overlay.addEventListener("click",showLogin);window.askNick=function(){showLogin()};function killNickBox(){var nb=document.getElementById("nickbox");if(nb){nb.remove();if(!nickVal())showLogin();}}if(window.MutationObserver){new MutationObserver(function(){killNickBox()}).observe(document.body,{childList:true});new MutationObserver(function(){labels()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});new MutationObserver(function(){if(gate.hidden&&!closing){var w=document.getElementById("memberWait");if(!w||w.hidden)unlockUI();}}).observe(gate,{attributes:true,attributeFilter:["hidden"]});}ensureNick();labels();setTimeout(function(){killNickBox();var w=document.getElementById("memberWait");if(gate.hidden&&!nickVal()&&(!w||w.hidden)&&overlay.hidden)showLogin();},800);})();</script><script id="site-mode-v1">
+</style><style id="pw-eye">.pweye-wrap{position:relative}.pweye-wrap>input{padding-right:54px!important}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px!important;min-height:42px!important;height:42px;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#8C7B6E!important;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:10px}.pweye svg{width:24px;height:24px;pointer-events:none}.pweye:focus-visible{outline:3px solid rgba(255,138,61,.45)}</style><script id="pw-eye-js">(function(){var inp=document.getElementById("gatepw");if(!inp||document.getElementById("gateeye"))return;var wrap=document.createElement("div");wrap.className="pweye-wrap";inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);var b=document.createElement("button");b.type="button";b.id="gateeye";b.className="pweye";var eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';var off='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>';function lab(){var en=document.documentElement.lang==="en",show=inp.type==="password";var t=show?(en?"Show password":"顯示密碼"):(en?"Hide password":"隱藏密碼");b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",show?"false":"true");b.innerHTML=show?eye:off;}b.addEventListener("click",function(){inp.type=inp.type==="password"?"text":"password";lab();inp.focus();});wrap.appendChild(b);lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><style id="login-v2-css">.gatebox{position:relative}#gateclose{position:absolute!important;top:8px;right:8px;width:40px!important;min-height:40px!important;height:40px;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#8C7B6E!important;font-size:22px;line-height:1;cursor:pointer;border-radius:10px}#gateclose:focus-visible{outline:3px solid rgba(255,138,61,.45)}body.hk-locked main{filter:blur(7px);pointer-events:none;user-select:none}#hklock{position:fixed;inset:0;z-index:90;background:rgba(11,18,38,.28);display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer}#hklock[hidden]{display:none!important}#hklock .hkbar{background:#0B1226;color:#fff;font-weight:700;font-size:17px;padding:16px 22px;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.35);text-align:center;max-width:92vw}</style><script id="login-v2-js">(function(){var gate=document.getElementById("gate");if(!gate)return;var box=gate.querySelector(".gatebox");var pw=document.getElementById("gatepw");function en(){return document.documentElement.lang==="en"}function nickVal(){try{return localStorage.getItem("haokang-nickname")||""}catch(e){return""}}function ensureNick(){if(!pw)return null;var wrap=pw.parentNode&&pw.parentNode.className==="pweye-wrap"?pw.parentNode:null;var inp=document.getElementById("gatenick");if(!inp){inp=document.createElement("input");inp.id="gatenick";inp.maxLength=24;inp.autocomplete="nickname";inp.value=nickVal();var ref=wrap||pw;ref.parentNode.insertBefore(inp,ref);}else if(wrap&&inp.parentNode===wrap){wrap.parentNode.insertBefore(inp,wrap);}inp.placeholder=en()?"Enter a nickname":"輸入暱稱";inp.setAttribute("aria-label",inp.placeholder);return inp}var overlay=document.createElement("div");overlay.id="hklock";overlay.hidden=true;overlay.innerHTML='<div class="hkbar"></div>';document.body.appendChild(overlay);var closing=false;function labels(){var c=document.getElementById("gateclose");if(c){var t=en()?"Close":"關閉";c.setAttribute("aria-label",t);c.title=t;}var bar=overlay.querySelector(".hkbar");if(bar)bar.textContent=en()?"🔒 Locked — tap anywhere to log in":"🔒 已鎖定，點任一處登入";ensureNick();}function lock(){closing=true;gate.hidden=true;overlay.hidden=false;document.body.classList.add("hk-locked");document.body.style.overflow="hidden";labels();setTimeout(function(){closing=false},50);}function unlockUI(){overlay.hidden=true;document.body.classList.remove("hk-locked");if(gate.hidden)document.body.style.overflow="";}function showLogin(){ensureNick();overlay.hidden=true;gate.hidden=false;document.body.style.overflow="hidden";labels();var n=document.getElementById("gatenick");setTimeout(function(){(n&&!n.value?n:pw).focus()},60);}if(box&&!document.getElementById("gateclose")){var c=document.createElement("button");c.type="button";c.id="gateclose";c.textContent="✕";c.addEventListener("click",lock);box.appendChild(c);}overlay.addEventListener("click",showLogin);window.askNick=function(){showLogin()};function killNickBox(){var nb=document.getElementById("nickbox");if(nb){nb.remove();if(!nickVal()&&window.__siteMode!=="open"&&window.__siteMode!=="maintenance")showLogin();}}if(window.MutationObserver){new MutationObserver(function(){killNickBox()}).observe(document.body,{childList:true});new MutationObserver(function(){labels()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});new MutationObserver(function(){if(gate.hidden&&!closing){var w=document.getElementById("memberWait");if(!w||w.hidden)unlockUI();}}).observe(gate,{attributes:true,attributeFilter:["hidden"]});}ensureNick();labels();setTimeout(function(){if(window.__siteMode==="open"||window.__siteMode==="maintenance")return;killNickBox();var w=document.getElementById("memberWait");if(gate.hidden&&!nickVal()&&(!w||w.hidden)&&overlay.hidden)showLogin();},800);})();</script><script id="site-mode-v1">
 /* site-mode-v1 三模式即時切換（公開三頁同邏輯）：Supabase RPC get_site_mode
    回傳 "test"（測試模式=密碼門現況）/ "open"（免密碼開放，任何人直接看、
    不跳暱稱密碼）/ "maintenance"（關網站維護中），也接受 {mode:"..."}。
@@ -8740,6 +8740,38 @@ if(window.MutationObserver){
  new MutationObserver(function(){
   if(mode==="maintenance")showMaintenance();
  }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}
+})();
+</script><script id="gate-guard-v1">
+/* gate-guard-v1 2026-12-20 fail-closed: test mode + no valid remembered
+   record => gate MUST show. Only site-mode open/maintenance, a giveaway-gate
+   record equal to the page hash, or an approved member id may hide it.
+   X-close lock overlay and member-wait screen are respected. */
+(function(){
+"use strict";
+function ls(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+function ck(k){var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}
+function remembered(){
+ var h=window.__gateHash||"";
+ if(h&&(ls("giveaway-gate")===h||ck("giveaway-gate")===h))return true;
+ return ls("haokang-member-status")==="approved"&&!!(ls("haokang-member-id")||ck("haokang-member-id"));
+}
+function enforce(){
+ if(window.__siteMode==="open"||window.__siteMode==="maintenance")return;
+ if(remembered())return;
+ var lock=document.getElementById("hklock");
+ if(lock&&!lock.hidden)return;
+ var wait=document.getElementById("memberWait");
+ if(wait&&!wait.hidden)return;
+ var g=document.getElementById("gate");
+ if(g&&g.hidden){g.hidden=false;document.body.style.overflow="hidden";}
+}
+enforce();
+[300,900,2000].forEach(function(ms){setTimeout(enforce,ms);});
+if(window.MutationObserver){
+ var g=document.getElementById("gate");
+ if(g)new MutationObserver(function(){setTimeout(enforce,0);})
+  .observe(g,{attributes:true,attributeFilter:["hidden"]});
 }
 })();
 </script></body></html>
