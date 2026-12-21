@@ -12564,4 +12564,788 @@ document.addEventListener("click",function(ev){
 },true);
 })();
 </script>
-</body></html>
+<style id="blackgold-v1">/* blackgold-v1 2026-12-21: 黑金金屬質感（照派車儀表板黑金版）
+   黑底 #060504＋金色金屬邊框光澤 rgba(212,175,55,*)＋標題金字漸層
+   #fff3c4→#e8c766→#a97e1f→#f5dc8f＋VIP 金卡。只改顏色/邊框/陰影，
+   不改版面、尺寸、功能：分享隨機10最高10筆、收合停原位、意見漂浮
+   按鈕、政府優先、免費/要消費/折扣分類、台德中英全部保留。
+   深色卡白字 #faf3e3、次要字 #d8c49a、金字 #ffe9a8，對比清楚。 */
+:root{
+  color-scheme:dark!important;
+  --ink:#faf3e3!important;--mut:#d8c49a!important;--line:rgba(212,175,55,.45)!important;
+  --cream:#060504!important;--cream2:#100c06!important;--card:#171106!important;
+  --red:#e8c766!important;--org:#f5c86b!important;--grn:#e8c766!important;
+  --sh:0 18px 36px -18px rgba(0,0,0,.95),0 0 22px -12px rgba(212,175,55,.45)!important;
+  --sh2:0 22px 42px -18px rgba(0,0,0,.95),0 0 28px -10px rgba(212,175,55,.55)!important;
+}
+html{background:#060504!important}
+body{
+  background:
+    radial-gradient(900px 480px at 85% -10%,rgba(212,175,55,.20),transparent 60%),
+    radial-gradient(760px 420px at -10% 22%,rgba(180,130,40,.12),transparent 60%),
+    radial-gradient(680px 520px at 110% 78%,rgba(245,200,107,.10),transparent 60%),
+    linear-gradient(180deg,#100c06 0%,#060504 55%,#030202 100%)!important;
+  background-attachment:fixed!important;color:#faf3e3!important;
+}
+::selection{background:#e8c766;color:#171106}
+*{scrollbar-color:#a97e1f #100c06}
+a{color:#ffd98a}
+:focus-visible{outline:2px solid #f5c86b!important;outline-offset:2px}
+
+/* ===== 標頭 / Hero：黑金金屬面板＋金字標題 ===== */
+header,.hero{
+  background:
+    radial-gradient(520px 220px at 88% -30%,rgba(232,199,102,.38),transparent 65%),
+    linear-gradient(115deg,#050403 0%,#241a09 52%,#3a2c10 100%)!important;
+  border:1px solid rgba(232,199,102,.65)!important;color:#faf3e3!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.45),inset 0 0 0 1px rgba(0,0,0,.45),
+    0 20px 38px -18px rgba(0,0,0,.95),0 0 28px -12px rgba(212,175,55,.55)!important;
+}
+header h1,.hero h1,h1{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 48%,#c9a13b 78%,#f5dc8f 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:0!important;text-shadow:none!important;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.75))!important;
+}
+header h1 .i18n,.hero h1 .i18n{color:transparent!important;-webkit-text-fill-color:transparent!important}
+.hero p,.heronote,.heroupd,.upd,.topinfo,.sub{color:#e8dcc0!important}
+.warnbadge{background:linear-gradient(180deg,#991b1b,#7f1d1d)!important;color:#fff!important;
+  border:1.5px solid rgba(232,199,102,.7)!important;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.headanim .walk-item,.walk-item{
+  background:linear-gradient(160deg,rgba(62,48,22,.9),rgba(18,14,7,.95))!important;
+  border:1.5px solid rgba(232,199,102,.65)!important;color:#ffe9a8!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,236,180,.5),0 3px 0 rgba(0,0,0,.4),0 8px 14px -6px rgba(0,0,0,.7)!important;
+}
+.map3d{filter:drop-shadow(2px 2px 0 rgba(69,26,3,.95)) drop-shadow(0 8px 10px rgba(0,0,0,.6))!important}
+
+/* ===== 統計磚：黑金玻璃、數字金字 ===== */
+.stat{
+  background:linear-gradient(115deg,transparent 30%,rgba(255,226,150,.10) 45%,transparent 60%),
+    linear-gradient(160deg,rgba(46,36,17,.92),rgba(14,11,6,.96))!important;
+  border:1px solid rgba(212,175,55,.55)!important;color:#faf3e3!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.35),0 14px 28px -16px rgba(0,0,0,.95)!important;
+  text-shadow:none!important;
+}
+.stat b{color:#ffe9a8!important}
+
+/* ===== 首頁台/德 VIP 金卡 ===== */
+a.card{
+  background:linear-gradient(115deg,transparent 28%,rgba(255,226,150,.12) 45%,transparent 62%),
+    linear-gradient(160deg,#2e2411 0%,#171106 55%,#0d0b08 100%)!important;
+  border:1.5px solid rgba(232,199,102,.75)!important;color:#faf3e3!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.5),inset 0 0 0 1px rgba(0,0,0,.5),
+    inset 0 -18px 26px rgba(0,0,0,.35),0 22px 40px -18px rgba(0,0,0,.95),
+    0 0 30px -12px rgba(212,175,55,.6)!important;
+}
+a.card::before{background:linear-gradient(90deg,#8a6a1f,#f5dc8f 30%,#c9a13b 55%,#fff3c4 80%,#8a6a1f)!important;
+  box-shadow:0 3px 8px rgba(0,0,0,.6)!important}
+a.card::after{background:radial-gradient(circle,rgba(232,199,102,.30),transparent 70%)!important}
+a.card b{color:#ffe9a8!important;text-shadow:0 2px 3px rgba(0,0,0,.7)}
+a.card:hover{box-shadow:inset 0 1px 0 rgba(255,236,180,.6),inset 0 0 0 1px rgba(0,0,0,.5),
+  0 30px 48px -18px rgba(0,0,0,.95),0 0 38px -10px rgba(212,175,55,.75)!important}
+.go{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;
+  color:#171106!important;border:1px solid rgba(255,243,196,.8)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.2),
+    0 8px 18px -8px rgba(0,0,0,.85),0 0 18px -8px rgba(212,175,55,.8)!important;
+  text-shadow:none!important;
+}
+
+/* ===== 區塊條 / 分類 / 政府優先 ===== */
+details.bigsec>summary,h2,.toolsdetails>summary{
+  background:radial-gradient(420px 180px at 92% -40%,rgba(232,199,102,.32),transparent 65%),
+    linear-gradient(100deg,#050403 0%,#2a2110 55%,#171106 100%)!important;
+  border:1.5px solid rgba(232,199,102,.65)!important;color:#ffe9a8!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.45),inset 0 -3px 0 rgba(0,0,0,.35),
+    0 14px 28px -14px rgba(0,0,0,.95),0 0 24px -12px rgba(212,175,55,.55)!important;
+  text-shadow:0 1.5px 3px rgba(0,0,0,.7)!important;
+}
+details.bigsec>summary .sumtitle,details.bigsec>summary .i18n,
+details.bigsec>summary .cnt,h2 .i18n{color:#ffe9a8!important}
+details.bigsec[open]>summary{
+  background:radial-gradient(420px 180px at 92% -40%,rgba(232,199,102,.42),transparent 65%),
+    linear-gradient(100deg,#171106 0%,#3a2c10 55%,#241a09 100%)!important;
+}
+details>summary::after{color:#f5c86b!important}
+details.cat,.tools,.filtertools{
+  background:linear-gradient(160deg,rgba(38,29,14,.88),rgba(13,10,5,.94))!important;
+  border:1px solid rgba(212,175,55,.45)!important;color:#faf3e3!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.25),0 16px 32px -18px rgba(0,0,0,.95)!important;
+}
+details.cat>summary{color:#faf3e3!important}
+details.cat>summary .sumtitle,details.cat>summary .i18n{color:#faf3e3!important}
+details.cat>summary .cnt,.cnt{color:#ffe9a8!important}
+details.cat.govcat>summary{
+  background:radial-gradient(360px 160px at 92% -40%,rgba(232,199,102,.45),transparent 65%),
+    linear-gradient(100deg,#241a09 0%,#4a3712 55%,#171106 100%)!important;
+  border:1.5px solid rgba(245,220,143,.85)!important;
+  border-left:6px solid #e8c766!important;color:#fff3c4!important;
+  box-shadow:inset 0 1px 0 rgba(255,243,196,.55),0 14px 28px -14px rgba(0,0,0,.95),
+    0 0 26px -10px rgba(212,175,55,.7)!important;
+}
+details.cat.govcat>summary .sumtitle,details.cat.govcat>summary .cnt,
+details.cat.govcat>summary .i18n{color:#fff3c4!important}
+.expbtn,.expand-pill{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;
+  color:#171106!important;border:1px solid rgba(255,243,196,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.2),
+    0 4px 10px -4px rgba(0,0,0,.8)!important;text-shadow:none!important;
+}
+.govtag{background:#0d0b08!important;color:#ffe9a8!important;
+  border:1.5px solid rgba(232,199,102,.8)!important}
+
+/* ===== 活動卡：VIP 金卡、深底白字 ===== */
+article.card,.card:not(a){
+  background:linear-gradient(115deg,transparent 30%,rgba(255,226,150,.08) 45%,transparent 60%),
+    linear-gradient(160deg,rgba(46,36,17,.90),rgba(14,11,6,.96))!important;
+  border:1.5px solid rgba(212,175,55,.60)!important;color:#faf3e3!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.38),inset 0 0 0 1px rgba(0,0,0,.45),
+    0 18px 36px -18px rgba(0,0,0,.95),0 0 22px -12px rgba(212,175,55,.45)!important;
+}
+.card h3{
+  background:linear-gradient(100deg,#050403 0%,#2a2110 60%,#171106 100%)!important;
+  border:1px solid rgba(232,199,102,.55)!important;color:#ffe9a8!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.4),inset 0 -2px 0 rgba(0,0,0,.35)!important;
+  text-shadow:0 1.5px 3px rgba(0,0,0,.7)!important;
+}
+.card h3 .i18n{color:#ffe9a8!important}
+.card p,.card li,.note{color:#faf3e3!important}
+.org,.disc,.hint,.empty,.unv,footer{color:#d8c49a!important}
+.area{color:#ffd98a!important}
+.official{color:#fca5a5!important}
+.people{color:#93c5fd!important}
+.thr{color:#fbbf24!important}
+.prize{color:#fff3c4!important}
+.daily{background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#171106!important;
+  border:1px solid rgba(255,243,196,.8)!important}
+.sellab{color:#d8c49a!important}
+.sel{accent-color:#e8c766}
+
+/* ===== 按鈕：金屬金主按鈕、黑金玻璃次按鈕 ===== */
+.btn{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 52%,#c9a13b 100%)!important;
+  color:#171106!important;border:1px solid rgba(255,243,196,.85)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(0,0,0,.22),
+    0 5px 0 #6b5312,0 14px 24px -10px rgba(0,0,0,.9),
+    0 0 20px -8px rgba(212,175,55,.75)!important;
+  text-shadow:none!important;
+}
+.btn:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 #6b5312,
+  0 6px 14px -8px rgba(0,0,0,.9)!important}
+.secshare{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;
+  color:#171106!important;border:1px solid rgba(255,243,196,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.2),
+    0 4px 0 #6b5312,0 12px 20px -10px rgba(0,0,0,.9)!important;text-shadow:none!important;
+}
+.sharebtn,.chip,.dchip,.fchip,.kwchip,.refreshbtn,.langbar button,.pgmore{
+  background:linear-gradient(160deg,rgba(52,40,18,.85),rgba(18,14,7,.92))!important;
+  border:1.5px solid rgba(212,175,55,.60)!important;color:#ffe9a8!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.35),0 8px 18px -12px rgba(0,0,0,.9)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.6)!important;
+}
+.sharebtn.cp{color:#faf3e3!important}
+.chip.on,.dchip.on,.fchip.on,.kwchip.on,.langbar button.on{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;
+  color:#171106!important;border-color:rgba(255,243,196,.9)!important;text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 0 #6b5312,0 12px 20px -10px rgba(0,0,0,.9)!important;
+}
+header .refreshbtn,.hero .refreshbtn{
+  background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#171106!important;
+  border:1px solid rgba(255,243,196,.85)!important;text-shadow:none!important;
+}
+.tooltitle{color:#ffe9a8!important}
+input,select,textarea{
+  background:#120e07!important;color:#ffffff!important;
+  border:1.5px solid rgba(212,175,55,.65)!important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.65),inset 0 -1px 0 rgba(255,236,180,.18)!important;
+  color-scheme:dark!important;
+}
+input::placeholder,textarea::placeholder{color:#cbb98f!important;opacity:1}
+option{background:#171106;color:#faf3e3}
+
+/* ===== 分享列 / 收合浮鈕 / 意見回覆漂浮按鈕 ===== */
+#sharebar,.hkbar,#floatcollapse,.section-collapse-footer{
+  background:linear-gradient(160deg,rgba(46,36,17,.96),rgba(10,8,3,.97))!important;
+  border:1.5px solid rgba(232,199,102,.70)!important;color:#ffe9a8!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.45),0 18px 36px -16px rgba(0,0,0,.95),
+    0 0 26px -12px rgba(212,175,55,.6)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.7)!important;
+}
+#sharebar button,.hkbar button{
+  background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#171106!important;
+  border:1px solid rgba(255,243,196,.85)!important;text-shadow:none!important;
+}
+#feedbackbtn{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;
+  color:#171106!important;border:1.5px solid rgba(255,243,196,.9)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.2),
+    0 5px 0 #6b5312,0 16px 28px -12px rgba(0,0,0,.95),
+    0 0 24px -8px rgba(212,175,55,.8)!important;text-shadow:none!important;opacity:1!important;
+}
+#feedbackpanel .fbbox,.fbbox,#extmodal .extbox,.extbox,.gatebox,.inner .box,
+#pgresults,.pgresults{
+  background:linear-gradient(160deg,#2e2411 0%,#14100a 60%,#0d0b08 100%)!important;
+  border:1.5px solid rgba(232,199,102,.75)!important;color:#faf3e3!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.45),0 26px 52px -20px rgba(0,0,0,.98),
+    0 0 34px -14px rgba(212,175,55,.65)!important;
+}
+.fbbox h2,.fbbox h3,.extbox h2,.extbox h3,.gatebox h2,.pghead,.pgtitle,#pgtitle{
+  background:none!important;border:0!important;box-shadow:none!important;
+  color:#ffe9a8!important;text-shadow:0 1.5px 3px rgba(0,0,0,.7)!important;
+}
+.fbbox p,.extbody,.gatebox p,.pghint,#pghint,.fbmeta,.fbcount{color:#e8dcc0!important}
+.fbsend,.gatebox button,.extbtns button{
+  background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#171106!important;
+  border:1px solid rgba(255,243,196,.85)!important;text-shadow:none!important;
+}
+.fbcancel{background:linear-gradient(160deg,rgba(52,40,18,.9),rgba(18,14,7,.95))!important;
+  color:#ffe9a8!important;border:1.5px solid rgba(212,175,55,.6)!important}
+#gate{background:radial-gradient(700px 420px at 85% -10%,rgba(212,175,55,.25),transparent 60%),
+  linear-gradient(180deg,#100c06,#030202)!important}
+#gateerr{color:#fca5a5!important}
+#sharetoast,#shareprompt{
+  background:linear-gradient(160deg,#2e2411,#0d0b08)!important;color:#ffe9a8!important;
+  border:1.5px solid rgba(232,199,102,.75)!important;
+  box-shadow:0 18px 36px -16px rgba(0,0,0,.95)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  .btn:hover,.secshare:hover,.go:hover,#feedbackbtn:hover{filter:brightness(1.07)}
+}
+
+/* blackgold-v1 patch: 高權重舊規則同等權重覆蓋（區塊條/首頁卡/導覽） */
+section.soonsec>details.bigsec>summary,section.bogosec>details.bigsec>summary,
+section.freesec>details.bigsec.mainbig>summary,section.condsec>details.bigsec.mainbig>summary,
+section.specsec>details.bigsec>summary,section.mainsec>details.bigsec.mainbig>summary,
+main details.toolsdetails>summary,.toolsdetails>summary{
+  background:radial-gradient(420px 180px at 92% -40%,rgba(232,199,102,.34),transparent 65%),
+    linear-gradient(100deg,#050403 0%,#2a2110 55%,#171106 100%)!important;
+  border:1.5px solid rgba(232,199,102,.65)!important;color:#ffe9a8!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.45),inset 0 -3px 0 rgba(0,0,0,.35),
+    0 8px 0 #030202,0 20px 34px -16px rgba(0,0,0,.95),0 0 24px -12px rgba(212,175,55,.55)!important;
+  text-shadow:0 1.5px 3px rgba(0,0,0,.7)!important;
+}
+section.specsec>details.bigsec>summary .sumtitle,
+section.mainsec>details.bigsec.mainbig>summary .sumtitle,
+main details.toolsdetails>summary .sumtitle,
+details.bigsec>summary .sumtitle{color:#ffe9a8!important;background:transparent!important;
+  text-shadow:0 1.5px 3px rgba(0,0,0,.7)!important}
+section.specsec>details.bigsec>summary .expbtn,
+section.mainsec>details.bigsec.mainbig>summary .expbtn,
+main details.toolsdetails>summary .expbtn,details.bigsec>summary .expbtn{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;
+  color:#171106!important;border:1px solid rgba(255,243,196,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 0 #6b5312,0 8px 16px -8px rgba(0,0,0,.85)!important;
+  text-shadow:none!important;
+}
+details.bigsec[open],details.toolsdetails[open]{
+  background:linear-gradient(160deg,rgba(38,29,14,.55),rgba(10,8,3,.75))!important;
+  border:1px solid rgba(212,175,55,.35)!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.18),0 18px 36px -20px rgba(0,0,0,.95)!important;
+}
+section .card h3,.soonsec .card h3,.bogosec .card h3,.freesec .card h3,.condsec .card h3{
+  background:linear-gradient(100deg,#050403 0%,#2a2110 60%,#171106 100%)!important;
+  border:1px solid rgba(232,199,102,.55)!important;color:#ffe9a8!important;
+}
+section details.cat,.bogosec details.cat,.freesec details.cat,.condsec details.cat,.soonsec details.cat{
+  background:linear-gradient(160deg,rgba(38,29,14,.88),rgba(13,10,5,.94))!important;
+  border:1px solid rgba(212,175,55,.45)!important;color:#faf3e3!important;
+}
+a.card[href="taiwan/"],a.card[href="deutschland/"]{
+  background:linear-gradient(115deg,transparent 28%,rgba(255,226,150,.12) 45%,transparent 62%),
+    linear-gradient(160deg,#2e2411 0%,#171106 55%,#0d0b08 100%)!important;
+  border:1.5px solid rgba(232,199,102,.75)!important;color:#faf3e3!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.5),inset 0 0 0 1px rgba(0,0,0,.5),
+    0 10px 0 #030202,0 26px 42px -18px rgba(0,0,0,.95),0 0 30px -12px rgba(212,175,55,.6)!important;
+}
+a.card[href="taiwan/"] .go,a.card[href="deutschland/"] .go,a.card .go{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;
+  color:#171106!important;border:1px solid rgba(255,243,196,.85)!important;text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 0 #6b5312,0 14px 24px -10px rgba(0,0,0,.9)!important;
+}
+.pagenav a{
+  background:linear-gradient(160deg,rgba(52,40,18,.9),rgba(18,14,7,.95))!important;
+  border:1.5px solid rgba(212,175,55,.65)!important;color:#ffe9a8!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.35),0 8px 18px -12px rgba(0,0,0,.9)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.6)!important;
+}
+/* blackgold-v1 patch2: 分享彈窗/分組條黑金 */
+#shareprompt{background:rgba(3,2,2,.72)!important}
+#shareprompt>div{background:linear-gradient(160deg,#2e2411 0%,#14100a 60%,#0d0b08 100%)!important;
+  color:#faf3e3!important;border:1.5px solid rgba(232,199,102,.75)!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.45),0 26px 52px -20px rgba(0,0,0,.98),
+  0 0 34px -14px rgba(212,175,55,.65)!important}
+#shareprompt>div>div{color:#ffe9a8!important}
+#shareprompt>div>div+div{color:#d8c49a!important}
+#shareprompt button[data-act="random"],#shareprompt button[data-act="use"]{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;color:#171106!important;
+  border:1px solid rgba(255,243,196,.85)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 0 #6b5312!important}
+#shareprompt button[data-act="own"],#shareprompt button[data-act="cancel"]{
+  background:linear-gradient(160deg,rgba(52,40,18,.92),rgba(18,14,7,.96))!important;color:#ffe9a8!important;
+  border:1.5px solid rgba(212,175,55,.65)!important}
+details.pggroup{background:linear-gradient(160deg,rgba(38,29,14,.75),rgba(13,10,5,.9))!important;
+  border:1px solid rgba(212,175,55,.4)!important;color:#faf3e3!important}
+details.pggroup>summary{color:#ffe9a8!important}
+.endcollapse{background:linear-gradient(160deg,rgba(46,36,17,.96),rgba(10,8,3,.97))!important;
+  border:1.5px solid rgba(232,199,102,.7)!important;color:#ffe9a8!important}
+/* blackgold-v1 patch3: 首頁卡金線/導覽 */
+a.card::before{height:6px!important;inset:0 0 auto 0!important;
+  background:linear-gradient(90deg,#8a6a1f,#f5dc8f 30%,#c9a13b 55%,#fff3c4 80%,#8a6a1f)!important}
+.headrow2 .pagenav a,.pagenav a{
+  background:linear-gradient(160deg,rgba(52,40,18,.92),rgba(18,14,7,.96))!important;
+  border:1.5px solid rgba(212,175,55,.65)!important;color:#ffe9a8!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.35),0 4px 0 #030202,0 10px 18px -12px rgba(0,0,0,.9)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.6)!important}
+.headrow2 .pagenav a.switchbtn{
+  background:linear-gradient(180deg,#fff3c4 0%,#e8c766 55%,#c9a13b 100%)!important;
+  color:#171106!important;border-color:rgba(255,243,196,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 0 #6b5312!important;text-shadow:none!important}
+/* blackgold-v1 patch4: 卡片小標籤黑金 */
+.area,.card[data-spend="free"] .area,.card[data-spend="paid"] .area{
+  background:linear-gradient(160deg,rgba(52,40,18,.92),rgba(18,14,7,.96))!important;
+  border:1px solid rgba(212,175,55,.6)!important;color:#ffd98a!important}
+.people{background:rgba(23,37,84,.65)!important;border:1px solid rgba(147,197,253,.5)!important;color:#bfdbfe!important}
+.sellab{background:linear-gradient(160deg,rgba(52,40,18,.92),rgba(18,14,7,.96))!important;
+  border:1px solid rgba(212,175,55,.6)!important;color:#ffe9a8!important}
+.sharebtn.cp,.sharerow .sharebtn.cp{
+  background:linear-gradient(160deg,rgba(52,40,18,.92),rgba(18,14,7,.96))!important;
+  border:1.5px solid rgba(212,175,55,.65)!important;color:#faf3e3!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.35),0 4px 0 #030202!important}
+.thr{background:rgba(69,45,6,.55)!important;border:1px solid rgba(251,191,36,.45)!important;color:#fde68a!important}
+</style><style id="blackgold-lively-v2">/* blackgold-lively-v2 2026-12-21: 黑底金邊基底保留，各大區塊不同飽和色點綴，
+   字色/底色全面拉開對比（深底白字/金字、淺底深色字）。只改顏色/邊框/陰影，
+   不改版面尺寸與功能：分享隨機10最高10筆、收合停原位、意見回覆、政府優先、
+   免費/要消費/折扣分類、台德中英全部保留。
+   配色：三日內截止=紅、買一送一折扣=橘、免費=藍、要消費=洋紅、政府=金、
+   留言200以下=青綠、篩選搜尋=紫；子目錄同族色深淺、卡片同族色邊框/標題。 */
+:root{color-scheme:dark!important;--ink:#ffffff!important;--mut:#e7e2d6!important;
+  --red:#ff5a4e!important;--org:#ff8a3d!important;--grn:#4ade80!important}
+html{background:#050505!important}
+body{color:#ffffff!important;background:
+  radial-gradient(760px 420px at 92% -6%,rgba(255,59,48,.20),transparent 62%),
+  radial-gradient(720px 460px at -12% 20%,rgba(37,99,235,.20),transparent 62%),
+  radial-gradient(700px 480px at 112% 62%,rgba(224,33,138,.16),transparent 62%),
+  radial-gradient(640px 420px at -8% 88%,rgba(13,148,136,.16),transparent 62%),
+  radial-gradient(900px 480px at 55% -12%,rgba(212,175,55,.18),transparent 60%),
+  linear-gradient(180deg,#0d0b08 0%,#050505 55%,#000000 100%)!important;
+  background-attachment:fixed!important}
+body p,body li,body div,body span,body label{color:inherit}
+a{color:#7dd3fc}
+::selection{background:#f5c86b!important;color:#171106!important}
+:focus-visible{outline:3px solid #7dd3fc!important;outline-offset:2px}
+
+/* ===== 標頭：黑金＋彩色光暈，金字標題、白字副標 ===== */
+body header,body .hero{color:#ffffff!important;background:
+  radial-gradient(460px 220px at 96% -30%,rgba(255,122,0,.34),transparent 65%),
+  radial-gradient(420px 220px at -6% 110%,rgba(37,99,235,.34),transparent 65%),
+  radial-gradient(520px 240px at 55% -40%,rgba(232,199,102,.36),transparent 65%),
+  linear-gradient(115deg,#050403 0%,#241a09 52%,#171106 100%)!important;
+  border:1.5px solid rgba(232,199,102,.75)!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.5),0 20px 38px -18px rgba(0,0,0,.95),
+    0 0 30px -10px rgba(212,175,55,.55)!important}
+body .hero p,body .heronote,body .heroupd,body .upd,body .topinfo,body .sub,
+body .headsub{color:#ffffff!important}
+body .warnbadge{background:linear-gradient(180deg,#dc2626,#991b1b)!important;color:#ffffff!important;
+  border:1.5px solid #fecaca!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important}
+body .refreshbtn,body header .refreshbtn,body .hero .refreshbtn{
+  background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#171106!important;
+  border:1px solid #fff3c4!important;text-shadow:none!important}
+body .langbar button,body .pagenav a,body .headrow2 .pagenav a{
+  background:linear-gradient(160deg,#1f2937,#0b1226)!important;color:#ffffff!important;
+  border:1.5px solid rgba(125,211,252,.75)!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important}
+body .langbar button.on{background:linear-gradient(180deg,#fff3c4,#e8c766)!important;
+  color:#171106!important;border-color:#fff3c4!important;text-shadow:none!important}
+body .headrow2 .pagenav a.switchbtn{background:linear-gradient(180deg,#f59e0b,#b45309)!important;
+  color:#ffffff!important;border-color:#fde68a!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+body .walk-item{color:#ffffff!important;border-width:1.5px!important}
+body .walk-item:nth-child(4n+1){background:linear-gradient(160deg,#7f1d1d,#450a0a)!important;border-color:#fca5a5!important}
+body .walk-item:nth-child(4n+2){background:linear-gradient(160deg,#1e40af,#172554)!important;border-color:#93c5fd!important}
+body .walk-item:nth-child(4n+3){background:linear-gradient(160deg,#9a3412,#431407)!important;border-color:#fdba74!important}
+body .walk-item:nth-child(4n+4){background:linear-gradient(160deg,#115e59,#042f2e)!important;border-color:#5eead4!important}
+body .stat{color:#ffffff!important;background:linear-gradient(160deg,#1c1917,#0c0a09)!important}
+body .stat:nth-child(4n+1){border:1.5px solid #f87171!important}.stat:nth-child(4n+1) b{color:#fecaca!important}
+body .stat:nth-child(4n+2){border:1.5px solid #60a5fa!important}.stat:nth-child(4n+2) b{color:#bfdbfe!important}
+body .stat:nth-child(4n+3){border:1.5px solid #fb923c!important}.stat:nth-child(4n+3) b{color:#fed7aa!important}
+body .stat:nth-child(4n+4){border:1.5px solid #2dd4bf!important}.stat:nth-child(4n+4) b{color:#99f6e4!important}
+
+/* ===== 首頁台/德卡：台灣紅藍、德國黑紅金 ===== */
+body a.card[href="taiwan/"]{color:#ffffff!important;border:2px solid #ff7a45!important;background:
+  radial-gradient(420px 240px at 100% 0%,rgba(37,99,235,.38),transparent 65%),
+  radial-gradient(420px 240px at 0% 100%,rgba(255,59,48,.30),transparent 65%),
+  linear-gradient(160deg,#1c1410,#0d0b08)!important}
+body a.card[href="taiwan/"]::before{background:linear-gradient(90deg,#dc2626,#ff8a3d 45%,#2563eb)!important}
+body a.card[href="taiwan/"] b{color:#ffffff!important}
+body a.card[href="taiwan/"] .go{background:linear-gradient(180deg,#ea580c,#c2410c)!important;
+  color:#ffffff!important;border:1.5px solid #fed7aa!important;text-shadow:0 1px 2px rgba(0,0,0,.45)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 #7c2d12,0 14px 24px -10px rgba(0,0,0,.9)!important}
+body a.card[href="deutschland/"]{color:#ffffff!important;border:2px solid #e8c766!important;background:
+  radial-gradient(420px 240px at 100% 0%,rgba(220,38,38,.32),transparent 65%),
+  radial-gradient(420px 240px at 0% 100%,rgba(245,200,107,.30),transparent 65%),
+  linear-gradient(160deg,#1c1810,#0d0b08)!important}
+body a.card[href="deutschland/"]::before{background:linear-gradient(90deg,#111111,#dc2626 50%,#f5c86b)!important}
+body a.card[href="deutschland/"] b{color:#ffe9a8!important}
+body a.card[href="deutschland/"] .go{background:linear-gradient(180deg,#fff3c4,#e8c766)!important;
+  color:#171106!important;border:1.5px solid #fff3c4!important;text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 0 #6b5312,0 14px 24px -10px rgba(0,0,0,.9)!important}
+
+/* ===== 大區塊條：飽和色底＋白字；展開鈕白底深字、分享鈕黑底金字 ===== */
+body details.bigsec>summary,body details.toolsdetails>summary,body main details.toolsdetails>summary{
+  color:#ffffff!important;text-shadow:0 1.5px 3px rgba(0,0,0,.55)!important}
+body details>summary .sumtitle,body details>summary .i18n,body details>summary .cnt,
+body details.bigsec>summary .sumtitle,body details.bigsec>summary .i18n,
+body details.bigsec>summary .cnt{color:#ffffff!important;background:transparent!important;
+  text-shadow:0 1.5px 3px rgba(0,0,0,.55)!important}
+body details>summary::after{color:#ffffff!important}
+body section.soonsec>details.bigsec>summary{background:linear-gradient(180deg,#ef4444,#b91c1c 72%,#7f1d1d)!important;
+  border:2px solid #fca5a5!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 0 #450a0a,
+  0 20px 34px -16px rgba(220,38,38,.65)!important}
+body section.bogosec>details.bigsec>summary{background:linear-gradient(180deg,#f97316,#c2410c 72%,#7c2d12)!important;
+  border:2px solid #fdba74!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 0 #431407,
+  0 20px 34px -16px rgba(234,88,12,.65)!important}
+body section.freesec>details.bigsec.mainbig>summary{background:linear-gradient(180deg,#2563eb,#1d4ed8 72%,#172554)!important;
+  border:2px solid #93c5fd!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 0 #0b1226,
+  0 20px 34px -16px rgba(37,99,235,.7)!important}
+body section.condsec>details.bigsec.mainbig>summary{background:linear-gradient(180deg,#e0218a,#be185d 72%,#500724)!important;
+  border:2px solid #f9a8d4!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 0 #2b0416,
+  0 20px 34px -16px rgba(219,39,119,.65)!important}
+body details.toolsdetails>summary,body main details.toolsdetails>summary{
+  background:linear-gradient(180deg,#7c3aed,#5b21b6 72%,#2e1065)!important;
+  border:2px solid #c4b5fd!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 0 #1e0a45,
+  0 20px 34px -16px rgba(124,58,237,.65)!important}
+body details.bigsec>summary .expbtn,body details.toolsdetails>summary .expbtn,
+body .expand-pill{background:#ffffff!important;border:1.5px solid #ffffff!important;
+  text-shadow:none!important;box-shadow:0 3px 0 rgba(0,0,0,.45),0 8px 16px -8px rgba(0,0,0,.85)!important}
+body section.soonsec>details.bigsec>summary .expbtn{color:#991b1b!important}
+body section.bogosec>details.bigsec>summary .expbtn{color:#9a3412!important}
+body section.freesec>details.bigsec>summary .expbtn{color:#1e40af!important}
+body section.condsec>details.bigsec>summary .expbtn{color:#9d174d!important}
+body details.toolsdetails>summary .expbtn{color:#5b21b6!important}
+body .secshare{background:linear-gradient(180deg,#292524,#0c0a09)!important;color:#ffe9a8!important;
+  border:1.5px solid #e8c766!important;text-shadow:0 1px 2px rgba(0,0,0,.7)!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.45),0 4px 0 #000000,0 12px 20px -10px rgba(0,0,0,.9)!important}
+body details.bigsec[open],body details.toolsdetails[open]{background:rgba(10,10,10,.72)!important;
+  border:1.5px solid rgba(232,199,102,.5)!important;color:#ffffff!important}
+body section.soonsec>details.bigsec[open]{border-color:rgba(248,113,113,.75)!important;background:rgba(69,10,10,.42)!important}
+body section.bogosec>details.bigsec[open]{border-color:rgba(251,146,60,.75)!important;background:rgba(67,20,7,.42)!important}
+body section.freesec>details.bigsec[open]{border-color:rgba(96,165,250,.75)!important;background:rgba(23,37,84,.42)!important}
+body section.condsec>details.bigsec[open]{border-color:rgba(244,114,182,.75)!important;background:rgba(80,7,36,.42)!important}
+body details.toolsdetails[open]{border-color:rgba(167,139,250,.8)!important;background:rgba(46,16,101,.42)!important}
+body .hint{color:#ffffff!important}
+
+/* ===== 子目錄：同族色深底＋白字，計數淺色字，展開鈕同族色白字 ===== */
+body details.cat{color:#ffffff!important;background:linear-gradient(160deg,#1c1917,#0c0a09)!important;
+  border:1.5px solid rgba(232,199,102,.55)!important}
+body details.cat>summary{color:#ffffff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)!important}
+body details.cat>summary .cnt{color:#ffe9a8!important}
+body section.soonsec details.cat{border-color:rgba(248,113,113,.7)!important;border-left:7px solid #ef4444!important;
+  background:linear-gradient(160deg,rgba(127,29,29,.55),rgba(12,10,9,.96))!important}
+body section.bogosec details.cat{border-color:rgba(251,146,60,.7)!important;border-left:7px solid #f97316!important;
+  background:linear-gradient(160deg,rgba(124,45,18,.55),rgba(12,10,9,.96))!important}
+body section.freesec details.cat{border-color:rgba(96,165,250,.7)!important;border-left:7px solid #2563eb!important;
+  background:linear-gradient(160deg,rgba(30,58,138,.55),rgba(12,10,9,.96))!important}
+body section.condsec details.cat{border-color:rgba(244,114,182,.7)!important;border-left:7px solid #e0218a!important;
+  background:linear-gradient(160deg,rgba(131,24,67,.55),rgba(12,10,9,.96))!important}
+body section.soonsec details.cat>summary .cnt{color:#fecaca!important}
+body section.bogosec details.cat>summary .cnt{color:#fed7aa!important}
+body section.freesec details.cat>summary .cnt{color:#bfdbfe!important}
+body section.condsec details.cat>summary .cnt{color:#fbcfe8!important}
+body details.cat>summary .expbtn{color:#ffffff!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 rgba(0,0,0,.5)!important}
+body section.soonsec details.cat>summary .expbtn{background:linear-gradient(180deg,#ef4444,#991b1b)!important;border:1.5px solid #fca5a5!important}
+body section.bogosec details.cat>summary .expbtn{background:linear-gradient(180deg,#f97316,#9a3412)!important;border:1.5px solid #fdba74!important}
+body section.freesec details.cat>summary .expbtn{background:linear-gradient(180deg,#2563eb,#1e3a8a)!important;border:1.5px solid #93c5fd!important}
+body section.condsec details.cat>summary .expbtn{background:linear-gradient(180deg,#e0218a,#9d174d)!important;border:1.5px solid #f9a8d4!important}
+/* 政府子目錄：金底深字（優先、好認） */
+body section.freesec details.cat.govcat,body section.condsec details.cat.govcat,
+body details.cat.govcat{border:2px solid #f5dc8f!important;border-left:7px solid #e8c766!important;
+  background:linear-gradient(160deg,rgba(146,96,10,.5),rgba(12,10,9,.96))!important}
+body section.freesec details.cat.govcat>summary,body section.condsec details.cat.govcat>summary,
+body details.cat.govcat>summary{background:linear-gradient(180deg,#fff3c4,#e8c766 60%,#c9a13b)!important;
+  border:1.5px solid #fff3c4!important;color:#241a09!important;text-shadow:none!important}
+body details.cat.govcat>summary .sumtitle,body details.cat.govcat>summary .i18n,
+body details.cat.govcat>summary .cnt{color:#241a09!important;text-shadow:none!important}
+body details.cat.govcat>summary::after{color:#241a09!important}
+body details.cat.govcat>summary .expbtn{background:#241a09!important;color:#ffe9a8!important;
+  border:1.5px solid #241a09!important;text-shadow:none!important}
+body details.cat.govcat>summary .secshare{background:#241a09!important;color:#ffe9a8!important;border-color:#241a09!important}
+/* 留言200以下：青綠 */
+body section.freesec .lowsec{background:rgba(4,47,46,.55)!important;border:2px solid #2dd4bf!important;
+  border-radius:16px!important;color:#ffffff!important}
+body section.freesec .lowsec details.cat{border-color:rgba(45,212,191,.8)!important;border-left:7px solid #0d9488!important;
+  background:linear-gradient(160deg,rgba(17,94,89,.6),rgba(12,10,9,.96))!important}
+body section.freesec .lowsec details.cat>summary .cnt{color:#99f6e4!important}
+body section.freesec .lowsec details.cat>summary .expbtn{background:linear-gradient(180deg,#0d9488,#115e59)!important;
+  border:1.5px solid #5eead4!important;color:#ffffff!important}
+
+/* ===== 活動卡：黑卡白字＋同族色邊框/標題條 ===== */
+body article.card,body .card:not(a){color:#ffffff!important;
+  background:linear-gradient(160deg,#1c1917,#0c0a09)!important;
+  border:1.5px solid rgba(232,199,102,.6)!important}
+body .card h3{color:#ffffff!important;text-shadow:0 1.5px 3px rgba(0,0,0,.6)!important;
+  background:linear-gradient(100deg,#292524,#171106)!important;border:1.5px solid rgba(232,199,102,.6)!important}
+body .card h3 .i18n{color:#ffffff!important}
+body section.soonsec .card{border-color:rgba(248,113,113,.75)!important;border-left:6px solid #ef4444!important}
+body section.bogosec .card{border-color:rgba(251,146,60,.75)!important;border-left:6px solid #f97316!important}
+body section.freesec .card{border-color:rgba(96,165,250,.75)!important;border-left:6px solid #2563eb!important}
+body section.condsec .card{border-color:rgba(244,114,182,.75)!important;border-left:6px solid #e0218a!important}
+body section.freesec .lowsec .card{border-color:rgba(45,212,191,.8)!important;border-left:6px solid #0d9488!important}
+body section.soonsec .card h3{background:linear-gradient(100deg,#991b1b,#450a0a)!important;border-color:#f87171!important}
+body section.bogosec .card h3{background:linear-gradient(100deg,#9a3412,#431407)!important;border-color:#fb923c!important}
+body section.freesec .card h3{background:linear-gradient(100deg,#1e40af,#172554)!important;border-color:#60a5fa!important}
+body section.condsec .card h3{background:linear-gradient(100deg,#9d174d,#500724)!important;border-color:#f472b6!important}
+body section.freesec .lowsec .card h3{background:linear-gradient(100deg,#115e59,#042f2e)!important;border-color:#2dd4bf!important}
+body .card p,body .card li,body .card div,body .note{color:#ffffff!important}
+body .org,body .disc{color:#e7e2d6!important}
+body .prize{color:#ffe9a8!important}
+body .area{background:#1e3a8a!important;border:1.5px solid #93c5fd!important;color:#ffffff!important}
+body section.soonsec .area{background:#7f1d1d!important;border-color:#fca5a5!important}
+body section.bogosec .area{background:#7c2d12!important;border-color:#fdba74!important}
+body section.condsec .area{background:#831843!important;border-color:#f9a8d4!important}
+body section.freesec .lowsec .area{background:#134e4a!important;border-color:#5eead4!important}
+body .official{background:#14532d!important;border:1.5px solid #4ade80!important;color:#dcfce7!important}
+body .people{background:#172554!important;border:1.5px solid #60a5fa!important;color:#dbeafe!important}
+body .thr{background:#4a044e!important;border:1.5px solid #e879f9!important;color:#fae8ff!important}
+body .daily{background:linear-gradient(180deg,#b45309,#92400e)!important;border:1.5px solid #fcd34d!important;
+  color:#ffffff!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+body section.soonsec .daily{background:linear-gradient(180deg,#dc2626,#991b1b)!important;border-color:#fca5a5!important}
+body section.bogosec .daily{background:linear-gradient(180deg,#ea580c,#9a3412)!important;border-color:#fdba74!important}
+body section.freesec .daily{background:linear-gradient(180deg,#2563eb,#1e40af)!important;border-color:#93c5fd!important}
+body section.condsec .daily{background:linear-gradient(180deg,#db2777,#9d174d)!important;border-color:#f9a8d4!important}
+body .govtag,body .daily.govtag{background:linear-gradient(180deg,#fff3c4,#e8c766)!important;
+  border:1.5px solid #fff3c4!important;color:#241a09!important;text-shadow:none!important}
+body .unv{color:#fca5a5!important}
+body .empty{color:#ffffff!important;background:rgba(28,25,23,.9)!important;
+  border:1.5px dashed rgba(232,199,102,.7)!important}
+/* 卡片按鈕：去參加=同族色、LINE=綠、複製=藍、選分享=黑金 */
+body .btn{color:#ffffff!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important;
+  background:linear-gradient(180deg,#d97706,#92400e)!important;border:1.5px solid #fcd34d!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 5px 0 rgba(0,0,0,.55),
+  0 14px 24px -10px rgba(0,0,0,.9)!important}
+body section.soonsec .btn{background:linear-gradient(180deg,#ef4444,#991b1b)!important;border-color:#fca5a5!important}
+body section.bogosec .btn{background:linear-gradient(180deg,#f97316,#9a3412)!important;border-color:#fdba74!important}
+body section.freesec .btn{background:linear-gradient(180deg,#2563eb,#1e40af)!important;border-color:#93c5fd!important}
+body section.condsec .btn{background:linear-gradient(180deg,#e0218a,#9d174d)!important;border-color:#f9a8d4!important}
+body section.freesec .lowsec .btn{background:linear-gradient(180deg,#0d9488,#115e59)!important;border-color:#5eead4!important}
+body .sharebtn{background:linear-gradient(180deg,#059669,#065f46)!important;color:#ffffff!important;
+  border:1.5px solid #6ee7b7!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 0 rgba(0,0,0,.5)!important}
+body .sharebtn.cp,body .sharerow .sharebtn.cp{background:linear-gradient(180deg,#2563eb,#1e3a8a)!important;
+  color:#ffffff!important;border:1.5px solid #93c5fd!important}
+body .sellab{background:#0c0a09!important;border:1.5px solid #e8c766!important;color:#ffe9a8!important}
+body .sel{accent-color:#f5c86b!important}
+
+/* ===== 篩選搜尋：紫區、白底深字輸入框、彩色 chips ===== */
+body .tools,body .filtertools{color:#ffffff!important;
+  background:linear-gradient(160deg,rgba(76,29,149,.55),rgba(12,10,9,.96))!important;
+  border:1.5px solid rgba(167,139,250,.8)!important}
+body .tooltitle{color:#ffffff!important}
+body input,body select,body textarea{background:#ffffff!important;color:#111827!important;
+  border:2px solid #a78bfa!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.18)!important;color-scheme:light!important}
+body input::placeholder,body textarea::placeholder{color:#4b5563!important;opacity:1!important}
+body option{background:#ffffff!important;color:#111827!important}
+body #q{border-color:#c4b5fd!important}
+body .chip,body .dchip,body .fchip,body .kwchip{background:#0c0a09!important;color:#ffffff!important;
+  border:1.5px solid #a78bfa!important;text-shadow:none!important}
+body .kwchip{border-color:#fb923c!important}body .fchip{border-color:#60a5fa!important}
+body .dchip{border-color:#f472b6!important}
+body .kwchip.on{background:linear-gradient(180deg,#f97316,#9a3412)!important;border-color:#fdba74!important;color:#ffffff!important}
+body .fchip.on{background:linear-gradient(180deg,#2563eb,#1e40af)!important;border-color:#93c5fd!important;color:#ffffff!important}
+body .dchip.on{background:linear-gradient(180deg,#e0218a,#9d174d)!important;border-color:#f9a8d4!important;color:#ffffff!important}
+body .chip.on{background:linear-gradient(180deg,#7c3aed,#5b21b6)!important;border-color:#c4b5fd!important;color:#ffffff!important}
+body #viewres{background:linear-gradient(180deg,#059669,#065f46)!important;border-color:#6ee7b7!important;color:#ffffff!important}
+body #clear{background:linear-gradient(180deg,#dc2626,#991b1b)!important;border-color:#fca5a5!important;color:#ffffff!important}
+body #result,body #noresult{color:#ffe9a8!important}
+body .pgresults,body #pgresults{color:#ffffff!important;background:rgba(23,37,84,.55)!important;
+  border:1.5px solid #60a5fa!important}
+body .pghead,body .pgtitle,body #pgtitle,body .pgtitle2{color:#ffffff!important;background:none!important;border:0!important;box-shadow:none!important}
+body .pghint,body #pghint,body .pgmeta,body .pgdate{color:#dbeafe!important}
+body details.pggroup{background:linear-gradient(160deg,rgba(30,58,138,.5),rgba(12,10,9,.96))!important;
+  border:1.5px solid rgba(96,165,250,.75)!important;color:#ffffff!important}
+body details.pggroup>summary,body .pgglabel{color:#ffffff!important}
+body .pgrow{color:#ffffff!important}
+body .pgmore{background:linear-gradient(180deg,#2563eb,#1e40af)!important;color:#ffffff!important;
+  border:1.5px solid #93c5fd!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+
+/* ===== 分享列 / 收合浮鈕 / 區尾收合 ===== */
+body #sharebar,body .hkbar{color:#ffffff!important;
+  background:linear-gradient(160deg,#292524,#0c0a09)!important;border:2px solid #e8c766!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.7)!important}
+body #barcnt,body .barcnt{color:#ffe9a8!important}
+body #sharebar button,body .hkbar button{color:#ffffff!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+body #bar-line{background:linear-gradient(180deg,#059669,#065f46)!important;border:1.5px solid #6ee7b7!important}
+body #bar-copy{background:linear-gradient(180deg,#2563eb,#1e3a8a)!important;border:1.5px solid #93c5fd!important}
+body #bar-clear{background:linear-gradient(180deg,#dc2626,#991b1b)!important;border:1.5px solid #fca5a5!important}
+body #floatcollapse{background:linear-gradient(180deg,#7c3aed,#5b21b6)!important;color:#ffffff!important;
+  border:2px solid #c4b5fd!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 5px 0 rgba(0,0,0,.55),0 16px 28px -12px rgba(0,0,0,.95)!important}
+body .endcollapse,body .section-collapse-footer{color:#ffffff!important;
+  background:linear-gradient(160deg,#292524,#0c0a09)!important;border:1.5px solid #e8c766!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65)!important}
+body section.soonsec .endcollapse{border-color:#f87171!important;background:linear-gradient(160deg,#7f1d1d,#0c0a09)!important}
+body section.bogosec .endcollapse{border-color:#fb923c!important;background:linear-gradient(160deg,#7c2d12,#0c0a09)!important}
+body section.freesec .endcollapse{border-color:#60a5fa!important;background:linear-gradient(160deg,#1e3a8a,#0c0a09)!important}
+body section.condsec .endcollapse{border-color:#f472b6!important;background:linear-gradient(160deg,#831843,#0c0a09)!important}
+
+/* ===== 意見回覆 / 分享彈窗 / 外連彈窗 ===== */
+body #feedbackbtn{background:linear-gradient(180deg,#f97316,#db2777)!important;color:#ffffff!important;
+  border:2px solid #fde68a!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important;opacity:1!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 5px 0 rgba(0,0,0,.55),
+  0 16px 28px -12px rgba(0,0,0,.95),0 0 24px -8px rgba(219,39,119,.8)!important}
+body #feedbackpanel .fbbox,body .fbbox,body #extmodal .extbox,body .extbox{
+  color:#ffffff!important;background:linear-gradient(160deg,#292524,#0c0a09)!important;
+  border:2px solid #e8c766!important}
+body .fbbox h2,body .fbbox h3,body .extbox h2,body .extbox h3{
+  color:#ffe9a8!important;background:none!important;border:0!important;box-shadow:none!important}
+body .fbbox p,body .extbody,body .fbmeta,body .fbcount,body .fbnick,body .fbmsg{color:#ffffff!important}
+body .fbsend{background:linear-gradient(180deg,#059669,#065f46)!important;color:#ffffff!important;
+  border:1.5px solid #6ee7b7!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+body .fbcancel{background:#0c0a09!important;color:#ffffff!important;border:1.5px solid #d6d3d1!important}
+body .extbtns button,body .extgo{background:linear-gradient(180deg,#059669,#065f46)!important;color:#ffffff!important;
+  border:1.5px solid #6ee7b7!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+body .extbtns button.extcancel,body .extcancel{background:#0c0a09!important;color:#ffffff!important;
+  border:1.5px solid #d6d3d1!important}
+body #sharetoast{background:linear-gradient(160deg,#1e40af,#172554)!important;color:#ffffff!important;
+  border:1.5px solid #93c5fd!important}
+body #shareprompt>div{color:#ffffff!important;background:linear-gradient(160deg,#292524,#0c0a09)!important;
+  border:2px solid #e8c766!important}
+body #shareprompt>div>div{color:#ffe9a8!important}
+body #shareprompt>div>div+div{color:#ffffff!important}
+body #shareprompt button[data-act="random"],body #shareprompt button[data-act="use"]{
+  background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#171106!important;border:1.5px solid #fff3c4!important}
+body #shareprompt button[data-act="own"]{background:linear-gradient(180deg,#2563eb,#1e3a8a)!important;
+  color:#ffffff!important;border:1.5px solid #93c5fd!important}
+body #shareprompt button[data-act="cancel"]{background:#0c0a09!important;color:#ffffff!important;
+  border:1.5px solid #d6d3d1!important}
+
+/* ===== 密碼門 / 暱稱 / 會員等待 / 鎖定 / 維護 ===== */
+body #gate{background:radial-gradient(640px 400px at 90% -8%,rgba(255,122,0,.3),transparent 62%),
+  radial-gradient(640px 400px at -10% 105%,rgba(37,99,235,.32),transparent 62%),
+  linear-gradient(180deg,#0d0b08,#000000)!important}
+body .gatebox,body #nickbox .inner,body #memberWait .box,body .inner .box{
+  color:#ffffff!important;background:linear-gradient(160deg,#292524,#0c0a09)!important;
+  border:2px solid #e8c766!important}
+body .gatebox h2,body #nickbox h2,body #memberWait h2{color:#ffe9a8!important;
+  background:none!important;border:0!important;box-shadow:none!important}
+body .gatebox p,body #nickbox p,body #memberWait p{color:#ffffff!important}
+body #gatebtn,body #nickgo,body .gatebox button{
+  background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#171106!important;
+  border:1.5px solid #fff3c4!important;text-shadow:none!important}
+body #memberRecheck{background:linear-gradient(180deg,#2563eb,#1e3a8a)!important;color:#ffffff!important;
+  border:1.5px solid #93c5fd!important}
+body #memberUsePw{background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#171106!important;
+  border:1.5px solid #fff3c4!important}
+body #gateerr,body #nickerr{color:#fca5a5!important}
+body #gateclose{color:#ffffff!important;background:transparent!important}
+body .pweye{color:#374151!important;background:transparent!important}
+body #hklock .hkbar{background:linear-gradient(160deg,#1e40af,#172554)!important;color:#ffffff!important;
+  border:2px solid #93c5fd!important}
+body #hkmaint{background:#0b1226!important;color:#ffffff!important}
+body #nickgreet,body #memberNote{color:#ffffff!important}
+
+/* ===== 頁尾 ===== */
+body footer{color:#ffffff!important}
+body footer a,body .footlinks a{color:#ffe9a8!important}
+body .footlinks a{background:#0c0a09!important;border:1.5px solid rgba(232,199,102,.75)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65)!important}
+@media(prefers-reduced-motion:no-preference){
+  body .btn:hover,body .secshare:hover,body #feedbackbtn:hover{filter:brightness(1.1)}
+}
+
+/* blackgold-lively-v2 patch1: 高權重舊規則覆蓋（實測稽核後修正） */
+body section.soonsec>details.bigsec>summary,body section.bogosec>details.bigsec>summary,
+body section.freesec>details.bigsec.mainbig>summary,body section.condsec>details.bigsec.mainbig>summary,
+body main details.toolsdetails>summary{color:#ffffff!important}
+body .card .sharerow .sharebtn,body .card .sharerow .sharebtn.wa,
+body .card .sharerow .sharebtn[data-ch="line"]{
+  background:linear-gradient(180deg,#059669,#065f46)!important;color:#ffffff!important;
+  border:1.5px solid #6ee7b7!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+body .card .sharerow .sharebtn.cp,body .card .sharerow .sharebtn[data-ch="copy"]{
+  background:linear-gradient(180deg,#2563eb,#1e3a8a)!important;color:#ffffff!important;
+  border:1.5px solid #93c5fd!important}
+body section .card .daily.govtag,body .card .daily.govtag{
+  background:linear-gradient(180deg,#fff3c4,#e8c766)!important;color:#241a09!important;
+  border:1.5px solid #fff3c4!important;text-shadow:none!important}
+body .tools button.chip,body .filtertools button.chip{background:#0c0a09!important;color:#ffffff!important;
+  border:1.5px solid #a78bfa!important;text-shadow:none!important}
+body .tools button.chip.kwchip{border-color:#fb923c!important}
+body .tools button.chip.fchip{border-color:#60a5fa!important}
+body .tools button.chip.dchip{border-color:#f472b6!important}
+body .tools button.chip.kwchip.on{background:linear-gradient(180deg,#ea580c,#9a3412)!important;border-color:#fdba74!important;color:#ffffff!important}
+body .tools button.chip.fchip.on{background:linear-gradient(180deg,#2563eb,#1e40af)!important;border-color:#93c5fd!important;color:#ffffff!important}
+body .tools button.chip.dchip.on{background:linear-gradient(180deg,#db2777,#9d174d)!important;border-color:#f9a8d4!important;color:#ffffff!important}
+body .tools button.chip.on{background:linear-gradient(180deg,#7c3aed,#5b21b6)!important;border-color:#c4b5fd!important;color:#ffffff!important}
+body .tools button#viewres{background:linear-gradient(180deg,#059669,#065f46)!important;border-color:#6ee7b7!important;color:#ffffff!important}
+body .tools button#clear{background:linear-gradient(180deg,#dc2626,#991b1b)!important;border-color:#fca5a5!important;color:#ffffff!important}
+body #feedbackbtn{background:linear-gradient(180deg,#c2410c,#9d174d)!important}
+body .tools input#q,body .tools select{background:#ffffff!important;color:#111827!important}
+
+/* blackgold-lively-v2 patch2: 子目錄標題同族色底（政府金/留言青綠另有專屬規則） */
+body section.soonsec details.cat>summary{background:linear-gradient(100deg,rgba(153,27,27,.88),rgba(69,10,10,.92))!important}
+body section.bogosec details.cat>summary{background:linear-gradient(100deg,rgba(154,52,18,.88),rgba(67,20,7,.92))!important}
+body section.freesec details.cat>summary{background:linear-gradient(100deg,rgba(30,64,175,.88),rgba(23,37,84,.92))!important}
+body section.condsec details.cat>summary{background:linear-gradient(100deg,rgba(157,23,77,.88),rgba(80,7,36,.92))!important}
+body section.freesec .lowsec details.cat>summary{background:linear-gradient(100deg,rgba(17,94,89,.92),rgba(4,47,46,.94))!important}
+body section.freesec details.cat.govcat>summary,body section.condsec details.cat.govcat>summary{
+  background:linear-gradient(180deg,#fff3c4,#e8c766 60%,#c9a13b)!important;color:#241a09!important}
+
+/* blackgold-lively-v2 patch3: 白字對比再拉開（大區條/去參加/LINE 頂色加深） */
+body section.soonsec>details.bigsec>summary{background:linear-gradient(180deg,#dc2626,#991b1b 72%,#7f1d1d)!important}
+body section.bogosec>details.bigsec>summary{background:linear-gradient(180deg,#c2410c,#9a3412 72%,#7c2d12)!important}
+body section.condsec>details.bigsec.mainbig>summary{background:linear-gradient(180deg,#db2777,#be185d 72%,#500724)!important}
+body section.soonsec .btn{background:linear-gradient(180deg,#dc2626,#991b1b)!important}
+body section.bogosec .btn{background:linear-gradient(180deg,#c2410c,#9a3412)!important}
+body section.condsec .btn{background:linear-gradient(180deg,#db2777,#9d174d)!important}
+body section.bogosec details.cat>summary .expbtn{background:linear-gradient(180deg,#c2410c,#9a3412)!important}
+body section.soonsec details.cat>summary .expbtn{background:linear-gradient(180deg,#dc2626,#991b1b)!important}
+body section.condsec details.cat>summary .expbtn{background:linear-gradient(180deg,#db2777,#9d174d)!important}
+body .card .sharerow .sharebtn,body .card .sharerow .sharebtn.wa,
+body .card .sharerow .sharebtn[data-ch="line"]{background:linear-gradient(180deg,#047857,#065f46)!important}
+body #bar-line,body .fbsend,body .extbtns button,body .tools button#viewres{
+  background:linear-gradient(180deg,#047857,#065f46)!important}
+
+/* blackgold-lively-v2 patch4: 搜尋結果列深底白字、政府計數/展開鈕金底深字 */
+body .pgresults,body #pgresults{background:linear-gradient(160deg,rgba(30,58,138,.65),rgba(12,10,9,.97))!important;
+  border:2px solid #60a5fa!important;color:#ffffff!important}
+body .pghead,body .pgtitle2{color:#ffffff!important}
+body .pghint{color:#dbeafe!important}
+body button.pgrow,body .pgrow{background:linear-gradient(160deg,#1e293b,#0f172a)!important;
+  border:1.5px solid #60a5fa!important;color:#ffffff!important}
+body .pgrow .pgdate{color:#93c5fd!important}
+body .pgrow .pgtitle2{color:#ffffff!important}
+body .pgrow .pgmeta{color:#bfdbfe!important}
+body details.pggroup{background:linear-gradient(160deg,rgba(30,58,138,.5),rgba(12,10,9,.96))!important;
+  border:1.5px solid rgba(96,165,250,.8)!important;color:#ffffff!important}
+body details.pggroup>summary,body .pgglabel{color:#ffffff!important}
+body .pgflash{background:#713f12!important;outline:4px solid #f5c86b!important;color:#ffffff!important}
+body section.freesec details.cat.govcat>summary .cnt,
+body section.condsec details.cat.govcat>summary .cnt,
+body section.freesec details.cat.govcat>summary .sumtitle,
+body section.condsec details.cat.govcat>summary .sumtitle,
+body section.freesec details.cat.govcat>summary .i18n,
+body section.condsec details.cat.govcat>summary .i18n{color:#241a09!important;text-shadow:none!important}
+body section.freesec details.cat.govcat>summary .expbtn,
+body section.condsec details.cat.govcat>summary .expbtn{
+  background:#241a09!important;color:#ffe9a8!important;border:1.5px solid #241a09!important;text-shadow:none!important}
+</style><style id="blackgold-frame-v3">/* blackgold-frame-v3 2026-12-21: 外框改深黑底+金邊，不再與區塊同色系（紅框包紅/橘框包橘/藍框包藍太相近）。
+   區塊本體紅/橘/藍/洋紅/紫保留，白字不變。只改外框/邊框/陰影，不改功能。 */
+body main>section.specsec,body main>section.mainsec,body section.specsec,body section.mainsec{
+  background:linear-gradient(160deg,#1c1408 0%,#0a0703 55%,#030202 100%)!important;
+  border:2px solid #c9a13b!important;border-radius:22px!important;
+  padding:8px!important;box-sizing:border-box!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.45),inset 0 0 0 1px rgba(0,0,0,.65),
+    0 10px 0 rgba(0,0,0,.55),0 22px 36px -18px rgba(0,0,0,.95),
+    0 0 26px -12px rgba(212,175,55,.55)!important}
+body details.bigsec,body details.toolsdetails{box-sizing:border-box!important}
+body details.bigsec[open],body details.toolsdetails[open]{
+  background:linear-gradient(160deg,rgba(28,20,8,.92),rgba(6,5,4,.96))!important;
+  border:2px solid #c9a13b!important;border-radius:20px!important;
+  box-shadow:inset 0 1px 0 rgba(255,236,180,.35),0 18px 36px -20px rgba(0,0,0,.95)!important}
+body section.soonsec>details.bigsec>summary,body section.bogosec>details.bigsec>summary,
+body section.freesec>details.bigsec.mainbig>summary,body section.condsec>details.bigsec.mainbig>summary,
+body details.bigsec>summary,body details.toolsdetails>summary,body main details.toolsdetails>summary{
+  border:2px solid #e8c766!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.35),
+    0 6px 0 #1a1206,0 20px 34px -16px rgba(0,0,0,.92),
+    0 0 22px -10px rgba(212,175,55,.6)!important}
+</style></body></html>
