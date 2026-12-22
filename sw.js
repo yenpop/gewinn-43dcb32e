@@ -13,7 +13,7 @@ async function iconPng(size){
   return new Response(b,{headers:{"Content-Type":"image/png"}});
 }
 /* 我來找好康 SW: network-first, never stale-gate */
-const C="haokang-v8";
+const C="haokang-v9";
 self.addEventListener("install",e=>{self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
@@ -21,8 +21,10 @@ self.addEventListener("fetch",e=>{
   const _p=new URL(e.request.url).pathname;
   const _m=_p.match(/icon-(192|512)\.png$/)||_p.match(/apple-touch-icon\.png$/);
   if(_m){e.respondWith(iconPng(_m[1]?parseInt(_m[1]):180));return;}
+  /* 快取鍵忽略 ?v= 等查詢參數：同一頁帶不同版本參數只存一份，不膨脹 */
+  const _u=new URL(e.request.url);_u.search="";const _key=_u.toString();
   e.respondWith(fetch(e.request).then(r=>{
-    if(r.ok&&new URL(e.request.url).origin===location.origin){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));}
+    if(r.ok&&_u.origin===location.origin){const cp=r.clone();caches.open(C).then(c=>c.put(_key,cp));}
     return r;
-  }).catch(()=>caches.match(e.request)));
+  }).catch(()=>caches.match(_key)));
 });
