@@ -17208,11 +17208,15 @@ function ckSet(k,v){try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=3
 #memberWait button{width:100%;min-height:48px;border-radius:999px;border:2px solid #1E3A8A;background:#fff;color:#1E3A8A;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
 </style>
 <script id="member-v1">
-/* member-v1 two-password gate: password A verified by backend RPC check_direct_pass
-   (admin can change it) + nickname = direct in; if that RPC is missing/unreachable,
-   fall back to the old page hash so existing password A still works.
-   Password B (RPC check_approval_pass) + nickname = application, admin approves.
-   No passwordless apply. Remembered devices are never kicked out. */
+/* member-v1 two-password gate (2026-12-24 register_member):
+   nickname + password go to DB function register_member, which verifies the
+   password server-side and decides approved (password A, direct in) or
+   pending (password B, admin approves). Wrong password writes nothing.
+   The page never inserts into members directly and never stores the password.
+   Transitional fallback ONLY if register_member is missing (404, SQL not run
+   yet): old check_direct_pass / page-hash / check_approval_pass flow.
+   After the SQL runs, anon direct insert is revoked so the fallback cannot
+   write. Remembered devices are never kicked out. */
 (function(){
 "use strict";
 window.__memberV1Ready=1;
@@ -17241,7 +17245,7 @@ var T={
 function t(k){return en()?T[k].en:T[k].zh}
 function deviceId(){var d=ls("haokang-device-id")||ck("haokang-device-id");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+"-"+Math.random().toString(36).slice(2);set("haokang-device-id",d)}return d}
 function headers(){return{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"}}
-function insertMember(nick,type,status){
+function legacyInsertMember(nick,type,status){/* pre-SQL fallback only; revoked in DB after register fix */
  var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);return v.toString(16)});
  return fetch(SB+"/rest/v1/members",{method:"POST",headers:Object.assign(headers(),{"Prefer":"return=minimal"}),
   body:JSON.stringify({id:id,nickname:nick,pass_type:type,status:status,device_id:deviceId()})})
@@ -17257,6 +17261,10 @@ function rpc(name,body){
 function rpcStatus(id){
  return rpc("get_member_status",{member_id:id})
   .then(function(v){return typeof v==="string"?v:(v&&v.status)||""});
+}
+function registerMemberRpc(nick,pw){
+ return rpc("register_member",{nickname:nick,pass:pw,device_id:deviceId()})
+  .then(function(v){var r=Array.isArray(v)?v[0]:v;return (r&&r.id&&r.status)?r:null});
 }
 function unlock(){var g=document.getElementById("gate");if(g)g.hidden=true;document.body.style.overflow="";var w=document.getElementById("memberWait");if(w)w.hidden=true}
 function showWait(kind){
@@ -17284,17 +17292,21 @@ function checkStatus(manual){
  }).catch(function(){/* RPC not ready / offline: degrade silently, password gate still works */});
 }
 function pendingDirectRetry(){
- var raw=ls("haokang-member-pending-direct");if(!raw)return;
- try{var o=JSON.parse(raw);insertMember(o.nickname,"direct","approved").then(function(id){
-   if(id){set("haokang-member-id",id);set("haokang-member-status","approved")}
-   try{localStorage.removeItem("haokang-member-pending-direct")}catch(e){}
- }).catch(function(){})}catch(e){}
+ /* Old versions queued a passwordless direct insert here. Never do that:
+    no password is stored in the browser, so just drop the stale queue entry.
+    The device already passed the gate and is not kicked out. */
+ try{localStorage.removeItem("haokang-member-pending-direct")}catch(e){}
 }
-function registerDirect(nick){
- if(ls("haokang-member-status")==="approved"&&ls("haokang-member-id"))return;
- insertMember(nick,"direct","approved").then(function(id){
-   if(id)set("haokang-member-id",id);set("haokang-member-status","approved");
- }).catch(function(){set("haokang-member-pending-direct",JSON.stringify({nickname:nick}))});
+function registerDirect(nick,pw){
+ if(ls("haokang-member-status")==="approved"&&(ls("haokang-member-id")||ck("haokang-member-id")))return;
+ if(!pw)return; /* remembered gate device without member row: let it in, no passwordless insert */
+ registerMemberRpc(nick,pw).then(function(r){
+   if(r&&r.status==="approved"){set("haokang-member-id",r.id);set("haokang-member-status","approved")}
+ }).catch(function(e){
+   if(e&&e.status===404){legacyInsertMember(nick,"direct","approved").then(function(id){
+     if(id)set("haokang-member-id",id);set("haokang-member-status","approved");
+   }).catch(function(){})}
+ });
 }
 var busy=false,lastAttempt=0;
 function handleAttempt(){
@@ -17308,55 +17320,70 @@ function handleAttempt(){
  if(!nick){if(err)err.textContent=t("needNick");if(nickInp)nickInp.focus();return}
  if(!pw){if(err)err.textContent=t("needPw");if(pwInp)pwInp.focus();return}
  set("haokang-nickname",nick);
- if(window.__gateHash&&(ls("giveaway-gate")===window.__gateHash||ck("giveaway-gate")===window.__gateHash)){registerDirect(nick);unlock();return}
+ if(window.__gateHash&&(ls("giveaway-gate")===window.__gateHash||ck("giveaway-gate")===window.__gateHash)){unlock();return}
  if(busy)return;busy=true;
  if(err)err.textContent=t("checkingPw");
- function directIn(){
+ function doneApproved(id){
    busy=false;
    set("giveaway-gate",window.__gateHash||"direct-ok");
-   registerDirect(nick);unlock();
+   if(id)set("haokang-member-id",id);
+   set("haokang-member-status","approved");
+   unlock();
  }
- function approvalFlow(){
-   rpc("check_approval_pass",{pass:pw}).then(function(ok){
-     if(ok!==true){busy=false;if(err)err.textContent=t("wrong");if(pwInp)pwInp.select();return}
-     var doInsert=function(){
-       insertMember(nick,"approval","pending").then(function(id){
-         busy=false;
-         if(!id){if(gate)gate.hidden=false;if(err)err.textContent=t("fail");return}
-         set("haokang-member-id",id);
-         set("haokang-member-status","pending");
-         if(gate)gate.hidden=true;showWait("sent");
-       }).catch(function(){busy=false;set("haokang-member-status","");if(gate)gate.hidden=false;if(err)err.textContent=t("fail")});
-     };
-     var oldId=ls("haokang-member-id")||ck("haokang-member-id");
-     if(ls("haokang-member-status")==="pending"&&oldId){
-       rpcStatus(oldId).then(function(st){
-         if(st==="approved"){busy=false;set("haokang-member-status","approved");unlock()}
-         else if(st==="pending"){busy=false;if(gate)gate.hidden=true;showWait("pending")}
-         else if(st==="removed"){busy=false;set("haokang-member-status","removed");if(gate)gate.hidden=true;showWait("removed")}
-         else doInsert();
-       }).catch(function(){doInsert()});
-       return}
-     doInsert();
-   }).catch(function(){busy=false;if(err)err.textContent=t("fail")});
+ function donePending(id){
+   busy=false;
+   if(id)set("haokang-member-id",id);
+   set("haokang-member-status","pending");
+   if(gate)gate.hidden=true;showWait("sent");
  }
- function hashFallback(){
-   /* check_direct_pass unavailable (RPC not created yet / offline / unexpected reply):
-      old page hash still lets password A in; otherwise try password B, whose own
-      network failure shows the "couldn't send" message, never a false "wrong password"
-      or a fake success. */
-   var H=window.__gateHash||"";
-   if(!H||!(window.crypto&&crypto.subtle&&window.TextEncoder)){approvalFlow();return}
-   crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw)).then(function(buf){
-     var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
-     if(hex===H)directIn();else approvalFlow();
-   }).catch(function(){approvalFlow()});
+ function doneWrong(){busy=false;if(err)err.textContent=t("wrong");if(pwInp)pwInp.select()}
+ function doneFail(){busy=false;set("haokang-member-status","");if(gate)gate.hidden=false;if(err)err.textContent=t("fail")}
+ function legacyFlow(){
+   /* register_member missing (404): SQL fix not run yet. Old flow, removed
+      automatically once the DB revokes direct insert. */
+   function approvalFlow(){
+     rpc("check_approval_pass",{pass:pw}).then(function(ok){
+       if(ok!==true){doneWrong();return}
+       legacyInsertMember(nick,"approval","pending").then(function(id){
+         if(!id){doneFail();return}
+         donePending(id);
+       }).catch(function(){doneFail()});
+     }).catch(function(){doneFail()});
+   }
+   function hashFallback(){
+     var H=window.__gateHash||"";
+     if(!H||!(window.crypto&&crypto.subtle&&window.TextEncoder)){approvalFlow();return}
+     crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw)).then(function(buf){
+       var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+       if(hex===H){registerDirect(nick,pw);doneApproved(ls("haokang-member-id"))}else approvalFlow();
+     }).catch(function(){approvalFlow()});
+   }
+   rpc("check_direct_pass",{pass:pw}).then(function(ok){
+     if(ok===true){registerDirect(nick,pw);doneApproved(ls("haokang-member-id"))}
+     else if(ok===false)approvalFlow();
+     else hashFallback();
+   }).catch(function(){hashFallback()});
  }
- rpc("check_direct_pass",{pass:pw}).then(function(ok){
-   if(ok===true)directIn();
-   else if(ok===false)approvalFlow();
-   else hashFallback();
- }).catch(function(){hashFallback()});
+ function doRegister(){
+   registerMemberRpc(nick,pw).then(function(r){
+     if(!r){doneWrong();return}
+     if(r.status==="approved")doneApproved(r.id);
+     else if(r.status==="pending")donePending(r.id);
+     else doneWrong();
+   }).catch(function(e){
+     if(e&&e.status===404)legacyFlow();else doneFail();
+   });
+ }
+ var oldId=ls("haokang-member-id")||ck("haokang-member-id");
+ if(ls("haokang-member-status")==="pending"&&oldId){
+   rpcStatus(oldId).then(function(st){
+     if(st==="approved"){doneApproved(oldId)}
+     else if(st==="pending"){busy=false;if(gate)gate.hidden=true;showWait("pending")}
+     else if(st==="removed"){busy=false;set("haokang-member-status","removed");if(gate)gate.hidden=true;showWait("removed")}
+     else doRegister();
+   }).catch(function(){doRegister()});
+   return}
+ doRegister();
 }
 function refreshNote(){var n=document.getElementById("memberNote");if(n)n.textContent=t("note")}
 function init(){
