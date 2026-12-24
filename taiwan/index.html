@@ -17194,9 +17194,14 @@ var PG_SYN=[["手機","iphone","蘋果手機","三星","galaxy","pixel"],["誠�
 ["osnabrueck","奧斯納布魯克"],["留言200以下","留言少","好中","低留言"],
 ["三日內截止","快截止","今天截止"],["折扣專區","買一送一・折扣區"],["天天抽專區","天天抽"]];
 var PG_SYN_N=PG_SYN.map(function(g){return g.map(pgNorm);});
+/* 大類詞才展開到品牌（咖啡->星巴克、超商->全家）；品牌名只找本身，
+   不反向灌進整個大類。真同義詞組（臉書/facebook、誠品/成品）維持雙向。 */
+var PG_DIR_HEADS={"手機":1,"耳機":1,"筆電":1,"平板":1,"遊戲":1,"機票":1,"旅遊":1,"點數":1,"銀行":1,"政府":1,"超商":1,"百貨":1,"電商":1,"咖啡":1,"手搖飲":1,"速食":1,"超市":1,"藥妝":1,"住宿":1,"門票":1,"吃喝":1,"買東西":1,"家居3c":1,"交通旅遊":1,"銀行電信":1,"娛樂其他":1};
+var PG_DIR_ALIAS={"便利商店":1,"飲料店":1,"購物中心":1};
 function pgTokenTerms(tok){var terms=[tok];
- PG_SYN_N.forEach(function(g){var hit=g.some(function(t){
-   return t===tok||(tok.length>=3&&t.length>tok.length&&t.indexOf(tok)>=0);});
+ PG_SYN_N.forEach(function(g){
+  var hit=PG_DIR_HEADS[g[0]] ? (tok===g[0]||(PG_DIR_ALIAS[tok]&&g.indexOf(tok)>=0))
+   : g.some(function(t){return t===tok||(tok.length>=3&&t.length>tok.length&&t.indexOf(tok)>=0);});
   if(hit)g.forEach(function(t){if(terms.indexOf(t)<0)terms.push(t);});});
  return terms;}
 function pgCardText(c){if(_pgTextCache){var v=_pgTextCache.get(c);if(v!=null)return v;
