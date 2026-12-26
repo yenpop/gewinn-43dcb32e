@@ -2011,6 +2011,78 @@ function run(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 setTimeout(run,1000);setTimeout(run,2500);
+})();</script><style id="tabs-dedupe-css">
+#hk-tabs{position:sticky;top:44px;z-index:6;background:#FAF7F0;padding:8px 0;display:flex;gap:8px;flex-wrap:wrap}
+#hk-tabs button{min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid #9CA3AF;background:#FFFFFF;color:#1F2937;font-size:16px;font-weight:800;cursor:pointer}
+#hk-tabs button.on{background:#C81E1E;color:#FFFFFF;border-color:#C81E1E}
+details.cardmore{border:0!important;margin:4px 0!important;padding:0!important;background:transparent!important}
+details.cardmore>summary{font-size:15px!important;font-weight:800;color:#1D4ED8!important;min-height:44px;display:flex;align-items:center;cursor:pointer}
+</style>
+<script id="tabs-dedupe-v1">(function(){
+if(window.__hkTabs)return;window.__hkTabs=1;
+function en(){return (document.documentElement.lang||"").toLowerCase().indexOf("en")===0}
+function dedupeAndSlim(){
+ var seen={};
+ document.querySelectorAll("article.card").forEach(function(c){
+  if(c.closest("#cplan-top20"))return;
+  var k=c.dataset.key||c.textContent.slice(0,80);
+  if(seen[k]){c.remove();return;}
+  seen[k]=1;
+  if(c.querySelector("details.cardmore"))return;
+  var more=document.createElement("details");more.className="cardmore";
+  var sum=document.createElement("summary");sum.textContent=en()?"Details":"看詳情";more.appendChild(sum);
+  var moved=0;
+  Array.prototype.slice.call(c.children).forEach(function(el){
+   if(el.classList&&(el.classList.contains("org")||el.classList.contains("people")||el.classList.contains("thr")||el.classList.contains("note")||el.classList.contains("disc"))){more.appendChild(el);moved++;}
+   else if(el.tagName==="DIV"&&/怎麼買|怎麼做|開獎/.test(el.textContent||"")){more.appendChild(el);moved++;}
+  });
+  if(moved){var row=c.querySelector(".sharerow");if(row)c.insertBefore(more,row);else c.appendChild(more);}
+ });
+ /* 去重後重算各區件數，避免標題數字騙人 */
+ document.querySelectorAll("details.bigsec,details.cat,details.dategrp,details.storegrp").forEach(function(d){
+  var n=d.querySelectorAll("article.card").length;
+  var sum=d.querySelector(":scope > summary");if(!sum)return;
+  sum.childNodes.forEach(function(node){
+   if(node.nodeType===3&&/（\d+）/.test(node.textContent))node.textContent=node.textContent.replace(/（\d+）/,"（"+n+"）");
+  });
+  var cnt=sum.querySelector(".cnt");if(cnt&&/\d+/.test(cnt.textContent))cnt.textContent=cnt.textContent.replace(/\d+/,n);
+ });
+}
+function match(c,tab){
+ if(tab==="all")return true;
+ var t=c.textContent||"";
+ if(tab==="soon"){var dl=(c.dataset.deadline||"").slice(0,10);if(!dl||dl==="2027-01-31")return false;var today=new Date();today.setHours(0,0,0,0);var n=Math.round((new Date(dl+"T00:00:00")-today)/86400000);return n>=0&&n<=3;}
+ if(tab==="bogo")return /買一送一|買1送1/.test(t);
+ if(tab==="discount")return /折扣|第二件|買2送1|滿額|優惠券/.test(t);
+ if(tab==="free")return c.dataset.spend==="free";
+ if(tab==="gov")return c.dataset.gov==="1"||/政府/.test(t.slice(0,200));
+ return true;
+}
+function applyTab(tab){
+ document.querySelectorAll("article.card").forEach(function(c){
+  if(c.closest("#cplan-top20"))return;
+  c.style.display=match(c,tab)?"":"none";
+ });
+ document.querySelectorAll("details.bigsec,details.cat").forEach(function(d){
+  var any=Array.prototype.some.call(d.querySelectorAll("article.card"),function(c){return c.style.display!=="none"});
+  d.style.display=any?"":"none";if(any&&tab!=="all")d.open=true;
+ });
+}
+function build(){
+ dedupeAndSlim();
+ if(document.getElementById("hk-tabs"))return;
+ var bar=document.createElement("nav");bar.id="hk-tabs";bar.setAttribute("aria-label",en()?"Quick tabs":"快速頁籤");
+ [["all",en()?"All":"全部"],["soon",en()?"Ending in 3 days":"3天內截止"],["bogo",en()?"Buy 1 get 1":"買一送一"],["discount",en()?"Discounts":"折扣"],["free",en()?"Free":"免費"],["gov",en()?"Government":"政府"]].forEach(function(x,i){
+  var b=document.createElement("button");b.type="button";b.textContent=x[1];b.dataset.tab=x[0];if(i===0)b.className="on";
+  b.addEventListener("click",function(){bar.querySelectorAll("button").forEach(function(y){y.classList.remove("on")});b.classList.add("on");applyTab(x[0]);});
+  bar.appendChild(b);
+ });
+ var top=document.getElementById("cplan-top20");
+ if(top&&top.parentNode)top.parentNode.insertBefore(bar,top.nextSibling);
+ else{var main=document.querySelector("main");if(main)main.insertBefore(bar,main.firstChild);}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+setTimeout(build,1200);setTimeout(dedupeAndSlim,3000);
 })();</script>
 
 
