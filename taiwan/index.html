@@ -126,7 +126,7 @@ a.card b{grid-column:1;grid-row:1;align-self:end}
 a.card .go{grid-column:1;grid-row:2;align-self:start}
 @media(max-width:560px){a.card .map3d{height:88px!important}}
 </style>
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-26-v3-cloud-main-supermarket-a"><!-- 2026-12-26-v3-cloud-main-supermarket-a 來源=雲端主版 --></head><body>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-26-v4-cloud-main-vertical-top10"><!-- 2026-12-26-v4-cloud-main-vertical-top10 來源=雲端主版 --></head><body>
 <div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -1808,9 +1808,9 @@ document.querySelectorAll("details.bigsec").forEach(function(sec){
    if(c.querySelector(".bogobadge"))return;
    var dl=(c.dataset.deadline||"").slice(0,10);if(!dl)return;
    var n=days(dl),b=document.createElement("span");b.className="bogobadge";
-   b.style.background=n<0?"#6B7280":(n<=1?"#DC2626":(n<=3?"#EA580C":"#1E3A8A"));
+   var approx=(dl==="2027-01-31");b.style.background=(approx||n<0)?"#6B7280":(n===0?"#DC2626":(n<=3?"#EA580C":"#6B7280"));
    var p=dl.split("-");
-   b.innerHTML="<span>"+(en()?"Ends":"到期")+"</span><span>"+(+p[1])+"/"+(+p[2])+"</span>";
+   b.innerHTML="<span>"+(approx?(en()?"Approx.":"約到期"):(en()?"Ends":"到期"))+"</span><span>"+(approx?"約":"")+(+p[1])+"/"+(+p[2])+"</span>";
    c.appendChild(b);
   });
   cat.querySelectorAll(":scope > .pggroup, :scope > .pgmore").forEach(function(e){e.remove();});
@@ -1846,9 +1846,9 @@ document.querySelectorAll("details.bigsec").forEach(function(sec){
 }runBogo();setTimeout(runBogo,1200);setTimeout(runBogo,3000);})();</script><style id="c-plan-css">.cprice{margin:8px 0;padding:8px 10px;border-radius:12px;background:#FFF1F2;color:#881337;font-weight:800;line-height:1.5;overflow-wrap:anywhere;box-sizing:border-box;max-width:100%}.ctag{display:inline-block;background:#fff;border-radius:999px;padding:1px 8px;margin:2px;font-size:13px}.ctag.need{background:#9D1239;color:#fff}#cplan-top20{max-width:1240px;margin:10px auto;padding:12px;box-sizing:border-box;background:#FFF1F2;border:2px solid #9D1239;border-radius:16px}#cplan-top20 h2{margin:0 0 6px;font-size:22px}#cplan-top20 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#cplan-top20 .card{min-width:0;max-width:100%;box-sizing:border-box;margin:0!important;overflow-wrap:anywhere}@media(min-width:768px){#cplan-top20 .grid{grid-template-columns:1fr 1fr}}.ds-search{position:sticky;top:8px;z-index:30}</style>
 <script id="c-plan-v1">(function(){
 if(window.__cPlanV1)return;window.__cPlanV1=1;
-var MARKET=[["大研德國頂級魚油",780,"東森購物60粒780"],["Move Free益節薑黃",998,"Uber Eats 30錠998"],["冠軍監修濾掛式咖啡",262,"蝦皮直營10入262"],["冠軍監修醇香果調濾掛式咖啡",262,"蝦皮直營10入262"],["高露潔全效",200,"Uber Eats 110g約200"],["刷樂全效溫和護理漱口水",85,"小北百貨500ml×2入169"],["桂格營養全穀奶",199,"佳格官網600g單罐199"]];
+var MARKET=[["DARLIE好來清新綠茶漱口水(無酒精配方)", 197.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["SNUGGLE熊寶貝抗臭除菌芳香豆-乾爽皂香", 198.0, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["毛寶小蘇打植萃香氛家事皂-蜜蘋寶寶香", 74.0, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["白蘭酵素除菌洗碗精補充包-茶樹蘆薈", 69, "飛比彙整中位數（5筆比對）", "2026-12-26"], ["雀巢焙茶咖啡拿鐵", 140.5, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["萬家香薄鹽有機醬油", 209, "飛比彙整中位數（7筆比對）", "2026-12-26"], ["刷樂全效溫和護理漱口水-清爽綠茶", 168.5, "飛比彙整中位數（11筆比對）", "2026-12-26"], ["高露潔全效牙齦專護牙膏", 115, "飛比彙整中位數（1筆比對）", "2026-12-26"], ["高露潔全效抗敏護齦牙膏", 119.5, "飛比彙整中位數（6筆比對）", "2026-12-26"], ["DARLIE好來清新薄荷漱口水", 139, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["古寶無患子強健固髮髮翳洗髮精華露(中性及油性髮質適用)", 187.0, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["刷樂雙防護深層潔淨牙膏", 89, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["夏士蓮植萃潤膚皂-潤膚薰衣草香", 85, "飛比彙整中位數（1筆比對）", "2026-12-26"], ["德恩奈抗敏感三效牙膏", 165, "飛比彙整中位數（7筆比對）", "2026-12-26"], ["德恩奈深層潔淨漱口水", 219, "飛比彙整中位數（5筆比對）", "2026-12-26"], ["萌髮科研凍齡蓬鬆洗髮精EX-修護柔順", 309, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["熊寶貝SNUGGLE天然溫和護衣芳香豆補充包-法國玫瑰X茉莉", 129.0, "飛比彙整中位數（6筆比對）", "2026-12-26"], ["白蘭酵素去味洗碗精補充包-檸檬薄荷", 69.0, "飛比彙整中位數（6筆比對）", "2026-12-26"], ["天生好米履歷鷺巡一等白米", 214.0, "飛比彙整中位數（10筆比對）", "2026-12-26"], ["蕾妮亞極吸好眠草本抑菌褲型衛生棉M-L", 99.0, "飛比彙整中位數（4筆比對）", "2026-12-26"], ["蕾妮亞極吸好眠晚安褲褲型衛生棉XL", 99, "飛比彙整中位數（5筆比對）", "2026-12-26"], ["蘇菲清新涼感超薄護墊-薄荷清涼17.5cm", 70.0, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["蘇菲超熟睡內褲型衛生棉-極薄玩色褲捲捲輕巧攜L號", 59, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["蘇菲超熟睡內褲型衛生棉-極薄玩色褲捲捲輕巧攜XL號", 59, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["澡享BODY愛抗菌沐浴乳900g-綠茶茶樹", 265.0, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["高露潔抗敏感牙膏120g-強護琺瑯質", 154.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["Himalaya喜馬拉雅草本牙膏150g-多款任選", 99, "飛比彙整中位數（3筆比對）", "2026-12-26"], ["曼秀雷敦Acnes抗痘沐浴乳600ml", 154.5, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["澳寶胺基酸沐浴露800g-多款任選", 149.0, "飛比彙整中位數（8筆比對）", "2026-12-26"], ["森田藥粧茶樹淨化深層卸妝棉55片", 99, "飛比彙整中位數（11筆比對）", "2026-12-26"], ["高露潔抗敏感牙膏120g-潔淨亮白", 154.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["愛康透芯涼感棉護墊20片15.5cm-款式隨機", 117.5, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["盛香珍法國酥100g-濃厚靜岡抹茶", 79, "飛比彙整中位數（11筆比對）", "2026-12-26"], ["澡享BODY愛抗菌沐浴乳900g-月桃梔子花", 265.0, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["Farcent香水胺基酸沐浴露780g-微醺小蒼蘭", 209.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["Himalaya喜馬拉雅草本牙膏80g-清新", 72.5, "飛比彙整中位數（4筆比對）", "2026-12-26"], ["康乃馨貼馨褲褲型衛生棉2片-多款任選", 59.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["森田藥粧茶樹淨痘調理洗顏乳120g", 94, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["KAYTRA草本美膚皂125g-檀香澄亮", 49, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["Red Seal紅印牙膏100g-冷光鑽白", 192, "飛比彙整中位數（10筆比對）", "2026-12-26"], ["Farcent香水胺基酸沐浴露-冷杉麝香780g", 188.0, "飛比彙整中位數（10筆比對）", "2026-12-26"], ["KAYTRA草本美膚皂125g-阿育吠陀清爽平衡", 49, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["Red Seal紅印牙膏100g-擊漬淨白", 192, "飛比彙整中位數（10筆比對）", "2026-12-26"], ["璞珞經典濾掛咖啡6入-花香甜橘", 129, "飛比彙整中位數（3筆比對）", "2026-12-26"], ["我的心機 ．身體去角質霜250ml-綠茶淨化", 100.0, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["霓淨思澳洲茶樹控油淨痘面膜8入", 99, "飛比彙整中位數（3筆比對）", "2026-12-26"], ["高露潔全效淨化口氣牙膏", 115, "飛比彙整中位數（1筆比對）", "2026-12-26"], ["DARLIE好來清新薄荷漱口水(無酒精配方)", 139, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["DARLIE好來超氟多效護理牙膏", 132, "飛比彙整中位數（1筆比對）", "2026-12-26"], ["DARLIE好來超氟抗敏護理牙膏", 132, "飛比彙整中位數（1筆比對）", "2026-12-26"], ["DARLIE好來酷爽青檸漱口水(無酒精配方)", 130.5, "飛比彙整中位數（10筆比對）", "2026-12-26"], ["康乃馨貼馨褲褲型衛生棉L-XL號", 59, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["康乃馨貼馨褲褲型衛生棉M-L號", 54.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["康乃馨超薄蝶型衛生棉一般型", 55, "飛比彙整中位數（1筆比對）", "2026-12-26"], ["UCC冠軍監修咖啡豆-甘醇橙香", 218, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["UCC冠軍監修蜜柑堅果咖啡豆", 218.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["UCC冠軍監修濾掛式咖啡-甘醇橙香", 262, "飛比彙整中位數（10筆比對）", "2026-12-26"], ["UCC冠軍監修濾掛式咖啡-蜜柑堅果", 262, "飛比彙整中位數（10筆比對）", "2026-12-26"], ["西雅圖白咖啡二合一", 205.5, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["靠得住茶樹舒涼護墊26片17.5cm", 99.0, "飛比彙整中位數（6筆比對）", "2026-12-26"], ["靠得住茶樹沁涼護墊18片17.5cm", 99.0, "飛比彙整中位數（6筆比對）", "2026-12-26"], ["靠得住茶樹舒涼護墊18片17.5cm-木質香", 99.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["靠得住茶樹舒涼護墊18片17.5cm", 99.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["靠得住茶樹舒涼護墊26片14.5cm", 89.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["我的心機茶樹桃拓酚淨荳黑面膜6入", 299.0, "飛比彙整中位數（2筆比對）", "2026-12-26"], ["Biore卸粧兩用洗面乳120ml", 109.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["AG極緻奢養卸妝膏90g", 499, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["未來美專業院線PDRN新生面膜3片", 198.0, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["小蜜媞修護唇膏10g", 97.5, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["霓淨思無針水光維他命B保濕面膜5入", 139, "飛比彙整中位數（9筆比對）", "2026-12-26"], ["靠得住沁涼護墊26片17.5cm", 99.0, "飛比彙整中位數（6筆比對）", "2026-12-26"], ["SEXYLOOK玻尿酸保濕面膜5入-鎖水", 299, "飛比彙整中位數（12筆比對）", "2026-12-26"], ["SEXYLOOK積雪草+牛奶外泌體保濕面膜4片", 299, "飛比彙整中位數（7筆比對）", "2026-12-26"], ["大研德國頂級魚油", 780, "東森購物60粒780", "2026-12-26"], ["Move Free益節薑黃", 998, "Uber Eats 30錠998", "2026-12-26"]];
 function en(){return (document.documentElement.lang||"").toLowerCase().indexOf("en")===0}
-function price(card){var t=card.textContent||"";var m=t.match(/2\s*[件包袋瓶支盒罐杯]\s*([\d,]+)\s*元/);var o=t.match(/原價\s*([\d,]+)\s*元/);if(!m&&!(o&&/買一送一|買1送1/.test(t)))return null;var total=m?+m[1].replace(/,/g,""): +o[1].replace(/,/g,"");var orig=o?+o[1].replace(/,/g,""):total;if(!(total>0&&orig>0))return null;var avg=Math.round(total/2*10)/10;var hit=null;MARKET.forEach(function(x){if(t.indexOf(x[0])>=0)hit=x});var base=hit?hit[1]:orig;var off=Math.round((1-avg/base)*100);return{orig:orig,avg:avg,market:hit?hit[1]:null,src:hit?hit[2]:"",off:off}}
+function price(card){var t=card.textContent||"";var m=t.match(/2\s*[件包袋瓶支盒罐杯]\s*([\d,]+)\s*元/);var o=t.match(/原價\s*([\d,]+)\s*元/);if(!m&&!(o&&/買一送一|買1送1/.test(t)))return null;var total=m?+m[1].replace(/,/g,""): +o[1].replace(/,/g,"");var orig=o?+o[1].replace(/,/g,""):total;if(!(total>0&&orig>0))return null;var avg=Math.round(total/2*10)/10;var hit=null;MARKET.forEach(function(x){if(t.indexOf(x[0])>=0)hit=x});var base=hit?hit[1]:orig;var off=Math.round((1-avg/base)*100);return{orig:orig,avg:avg,market:hit?hit[1]:null,src:hit?hit[2]:"",mdate:hit?hit[3]:"",off:off,save:hit?Math.round((hit[1]-avg)*10)/10:0}}
 function srcLabel(card){var t=card.textContent||"";if(/門市價卡|門市現場|現場回報|現場抽查/.test(t))return en()?"In-store report":"門市現場回報";if(/型錄|DM|讀圖/.test(t))return en()?"Catalogue OCR":"型錄讀圖";if(card.dataset.verified==="1"||/官方查證|官網/.test(t))return en()?"Official site verified":"官網查證";return en()?"Unverified":"未查證"}
 function run(){
  var scored=[];
@@ -1857,17 +1857,36 @@ function run(){
   var t=card.textContent||"";if(!/買一送一|買1送1|折扣|第二件|買2送1/.test(t))return;
   var pi=price(card);var d=document.createElement("div");d.className="cprice";d.setAttribute("data-cplan","price-strip");
   var needs="";if(/憑卡|福利卡|會員卡|聯名卡|刷卡|憑證件/.test(t))needs+='<span class="ctag need">'+(en()?"Card required":"憑卡")+'</span>';if(/APP|app|票匣|領券/.test(t))needs+='<span class="ctag need">APP</span>';
-  d.innerHTML=(pi?((en()?"Original ":"原價 ")+pi.orig+(en()?" · After discount each ":"元・折後一件 ")+pi.avg+(en()?" · Market ":"元・外面市價 ")+(pi.market!=null?pi.market+(en()?"":"元")+"（"+pi.src+"）":(en()?"not found":"未查到"))+(en()?" · Cheaper ":"・便宜 ")+Math.max(pi.off,0)+"%"+(pi.off<0?(en()?" · above market":"・比市價貴・灌水"):"")):(en()?"Market price not found":"市價未查到"))+'<span class="ctag">'+srcLabel(card)+'</span>'+needs;
+  d.innerHTML=(pi?('<span class="cp-avg">'+(en()?"Each ":"折後一件 ")+pi.avg+(en()?"":"元")+'</span> <span class="cp-orig">'+(en()?"was ":"原價 ")+pi.orig+(en()?"":"元")+'</span> <span class="cp-market">'+(en()?"Elsewhere ":"外面賣 ")+(pi.market!=null?pi.market+(en()?"":"元")+"（"+pi.src+(pi.mdate?"・查證 "+pi.mdate:"")+"）":(en()?"not found":"查無"))+'</span>'+(pi.market!=null?'<span class="cp-off">'+(en()?"Cheaper ":"便宜 ")+Math.max(pi.off,0)+'%</span>'+(pi.off<0?'<span class="cp-warn">'+(en()?"above market":"比市價貴")+'</span>':""):"")):(en()?"Market price not found":"市價查無"))+'<span class="ctag">'+srcLabel(card)+'</span>'+needs;
   var h=card.querySelector("h3");if(h&&h.parentNode)h.parentNode.insertBefore(d,h.nextSibling);else card.appendChild(d);
   if(pi)scored.push({card:card,pi:pi});
  });
- /* 真折扣前20獨立區：clone 卡片（原卡留店家目錄/分類不動），有市價優先 */
- if(scored.length&&!document.getElementById("cplan-top20")){
-  scored.sort(function(x,y){var xm=x.pi.market!=null,ym=y.pi.market!=null;if(xm!==ym)return xm?-1:1;return y.pi.off-x.pi.off});
-  var sec=document.createElement("section");sec.id="cplan-top20";sec.setAttribute("data-cplan","true-discount-top20");
-  sec.innerHTML="<h2>"+(en()?"Top 20 true discounts":"真折扣前20")+"（"+Math.min(20,scored.length)+(en()?" items":"件")+"）</h2><p>"+(en()?"Ranked by cheaper % vs market price; not found is stated, never invented.":"折後一件比外面市價便宜幾成排前面；沒查到市價明寫未查到、不編。")+"</p>";
+ /* 今天最划算前10直式大卡（2026-12-26 chen one意見定版）：不橫滑、一屏2件+第3件露一半、
+    大數字1-10、前3紅色省最多；排序公式公開，查無市價不進榜。
+    日常消耗判定依據：每月會用完的品類關鍵字（衛生紙/牙膏/漱口水/洗髮沐浴/洗衣/衛生棉護墊/咖啡/醬油等調味/洗碗/垃圾袋），命中才給10分並在卡上標明。 */
+ var DAILY=/衛生紙|牙膏|漱口水|洗髮|沐浴|洗衣|衛生棉|護墊|晚安褲|咖啡|醬油|洗碗|垃圾袋|面紙|濕紙巾|牙刷|肥皂|香皂|洗手|清潔|除臭|芳香豆/;
+ function daysLeft(card){var dl=(card.dataset.deadline||"").slice(0,10);if(!dl||dl==="2027-01-31")return null;var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(dl+"T00:00:00")-t)/86400000);}
+ var ranked=scored.filter(function(x){return x.pi.market!=null&&x.pi.off>0});
+ ranked.forEach(function(x){
+  var dl=daysLeft(x.card);var daily=DAILY.test(x.card.textContent||"");
+  x.score=Math.round((Math.min(x.pi.off,100)*0.4+Math.min(Math.max(x.pi.save,0),300)/300*30+(dl!=null&&dl>=0&&dl<=3?20:(dl!=null&&dl>=0&&dl<=7?10:0))+(daily?10:0))*10)/10;
+  x.daily=daily;x.dl=dl;
+ });
+ ranked.sort(function(a,b){return b.score-a.score||b.pi.save-a.pi.save});
+ var seenT={};ranked=ranked.filter(function(x){var t=((x.card.querySelector('h3')||{}).textContent||'').replace(/\s+/g,'');if(seenT[t])return false;seenT[t]=1;return true;});
+ if(ranked.length&&!document.getElementById("cplan-top20")){
+  var sec=document.createElement("section");sec.id="cplan-top20";sec.setAttribute("data-cplan","vertical-top10");
+  sec.innerHTML="<h2>"+(en()?"Today's best 10":"今天最划算前10")+"（"+Math.min(10,ranked.length)+(en()?" items":"件")+"）</h2><p class='formula'>"+(en()?"Score = cheaper% x40% + amount saved x30% + ending in 3 days 20 + daily consumable 10. No market price found = not ranked, never invented.":"排序公式公開：便宜%佔40分＋省下金額佔30分＋3天內到期20分＋日常消耗10分。查無市價不進榜、不編數字。日常消耗＝衛生紙、牙膏、洗沐、洗衣、衛生棉護墊、咖啡、醬油等每月會用完的品類。")+"</p>";
   var grid=document.createElement("div");grid.className="grid";
-  scored.slice(0,20).forEach(function(x){var c=x.card.cloneNode(true);c.removeAttribute("id");grid.appendChild(c)});
+  ranked.slice(0,10).forEach(function(x,i){
+   var c=x.card.cloneNode(true);c.removeAttribute("id");c.classList.add("topcard");c.classList.remove("pg-hide");c.hidden=false;c.style.display="";
+   var rank=document.createElement("span");rank.className="ranknum";rank.textContent=(i+1);c.insertBefore(rank,c.firstChild);
+   if(i<3){var tag=document.createElement("span");tag.className="savetag";tag.textContent=en()?"Saves most":"省最多";c.insertBefore(tag,rank.nextSibling);}
+   var circ=document.createElement("span");circ.className="offcircle";circ.innerHTML="<span>"+(en()?"cheaper":"便宜")+"</span><b>"+x.pi.off+"%</b>";c.appendChild(circ);
+   var meta=document.createElement("p");meta.className="scoremeta";meta.textContent=(en()?"Score ":"分數 ")+x.score+(en()?" · saves ":"・省 ")+x.pi.save+(en()?"":"元")+(x.daily?(en()?" · daily consumable":"・日常消耗"):"")+(x.dl!=null&&x.dl>=0&&x.dl<=3?(en()?" · ending soon":"・快到期"):"")+((x.card.dataset.deadline)?(en()?" · ends ":"・截止 ")+x.card.dataset.deadline.slice(5).replace("-","/"):"");
+   var cp=c.querySelector(".cprice");if(cp&&cp.parentNode)cp.parentNode.insertBefore(meta,cp.nextSibling);else c.appendChild(meta);
+   grid.appendChild(c);
+  });
   sec.appendChild(grid);
   var main=document.querySelector("main");var ds=document.getElementById("daily-simple");
   if(ds&&ds.parentNode)ds.parentNode.insertBefore(sec,ds.nextSibling);else if(main&&main.parentNode)main.parentNode.insertBefore(sec,main);
@@ -1904,7 +1923,7 @@ details>summary{background:#FFFFFF!important;color:var(--hk-ink)!important;displ
 details>summary .sumtitle{flex:1 1 auto!important;min-width:0!important;color:var(--hk-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.35!important;overflow-wrap:anywhere}
 details>summary .cnt{color:var(--hk-muted)!important;flex:none}
 details>summary .catico{display:none!important}
-.expbtn,.expandbtn,.expand-pill{background:#F3F4F6!important;color:var(--hk-ink)!important;border:1px solid #D1D5DB!important;box-shadow:none!important;flex:none!important;font-size:13px!important;padding:5px 10px!important;min-height:34px!important}
+.expbtn,.expandbtn,.expand-pill{background:#F3F4F6!important;color:var(--hk-ink)!important;border:1px solid #D1D5DB!important;box-shadow:none!important;flex:none!important;font-size:13px!important;padding:5px 10px!important;min-height:44px!important}
 .secshare{background:#FFFFFF!important;color:var(--hk-red)!important;border:1.5px solid var(--hk-red)!important;box-shadow:none!important;flex:none!important;font-size:12.5px!important;font-weight:700!important;padding:5px 9px!important;min-height:34px!important;border-radius:999px!important}
 article.card,.card{background:#FFFFFF!important;color:var(--hk-ink)!important;border:0!important;border-top:1px solid var(--hk-line)!important;border-radius:0!important;box-shadow:none!important;padding:14px 2px!important;margin:0!important}
 .card h3{border:0!important;padding:0!important;margin:6px 0!important;color:var(--hk-ink)!important;font-size:18px!important;line-height:1.4!important}
@@ -1916,13 +1935,13 @@ article.card,.card{background:#FFFFFF!important;color:var(--hk-ink)!important;bo
 .cprice{background:var(--hk-redbg)!important;color:#881337!important;border:1px solid #FECDD3!important}
 .ctag{background:#FFFFFF!important;color:#881337!important;border:1px solid #FCA5A5!important}
 .btn{background:var(--hk-red)!important;color:#FFFFFF!important;box-shadow:none!important;border:0!important}
-.sharebtn{background:#FFFFFF!important;color:var(--hk-ink)!important;border:1.5px solid #9CA3AF!important;box-shadow:none!important;font-size:13px!important;padding:6px 10px!important;min-height:36px!important}
+.sharebtn{background:#FFFFFF!important;color:var(--hk-ink)!important;border:1.5px solid #9CA3AF!important;box-shadow:none!important;font-size:14px!important;padding:10px 12px!important;min-height:44px!important}
 .sellab{color:var(--hk-ink)!important}
-#hk-stores{background:#fff;border:1px solid #E3DDD0;border-radius:12px;padding:10px 12px;margin:10px 0}#hk-stores h2{border:0;background:#fff;color:#1F2937;padding:4px 0;margin:0;font-size:19px}.hk-store{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:#fff;color:#1F2937;border:0;border-top:1px solid #E3DDD0;padding:11px 2px;font-size:16px;min-height:44px;cursor:pointer}.hk-store b{color:#C81E1E}
+#hk-stores{background:#fff;border:1px solid #E3DDD0;border-radius:12px;padding:10px 12px;margin:10px 0}#hk-stores h2{border:0;background:#fff;color:#1F2937;padding:4px 0;margin:0;font-size:19px}#hk-stores .hk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hk-store{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:#fff;color:#1F2937;border:1.5px solid #9CA3AF;border-radius:10px;padding:10px 8px;font-size:16px;font-weight:800;min-height:64px;cursor:pointer}.hk-store small{font-size:12.5px;color:#4B5563;font-weight:600;line-height:1.35}.hk-store b{color:#C81E1E}
 #cplan-top20{background:#FFFFFF!important;border:1px solid var(--hk-line)!important;border-radius:12px!important;padding:10px 12px!important;margin:10px 0!important;color:var(--hk-ink)!important}
 #cplan-top20 h2{background:#FFFFFF!important;border:0!important;color:var(--hk-ink)!important;padding:4px 0!important;margin:0!important}
-#cplan-top20 .grid{display:flex!important;gap:10px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;padding:6px 2px 10px!important}
-#cplan-top20 article.card{flex:0 0 262px!important;scroll-snap-align:start;border:1px solid var(--hk-line)!important;border-radius:12px!important;padding:12px!important}
+#cplan-top20 .grid{display:block!important;padding:2px 0!important}
+#cplan-top20 article.card{position:relative;border:1px solid var(--hk-line)!important;border-radius:12px!important;padding:14px 76px 14px 14px!important;margin:10px 0!important}
 #daily-simple .ds-box{background:#FFFFFF!important;color:var(--hk-ink)!important;border:1px solid var(--hk-line)!important;box-shadow:none!important}
 #daily-simple .ds-num,#daily-simple .ds-cat{color:var(--hk-ink)!important}
 .section-collapse-footer{background:#F3F4F6!important;color:var(--hk-ink)!important;border:1px solid #D1D5DB!important}
@@ -1951,9 +1970,28 @@ html body .ds-cat{background:#FFFFFF!important;color:#1F2937!important;border:1.
 html body .chip,html body .kwchip,html body .fchip,html body .dchip{background:#FFFFFF!important;color:#1F2937!important;background-image:none!important}
 html body .chip.on{background:#C81E1E!important;color:#FFFFFF!important}
 html body #feedbackbtn{background:#FFFFFF!important;color:#1F2937!important;background-image:none!important}
-html body #daily-simple .ds-num{background:#FFFFFF!important;background-image:none!important;color:#C81E1E!important;border:1px solid #E3DDD0!important}html body #daily-simple .ds-num span{color:#4B5563!important}html body .headanim{display:none!important}
+html body #daily-simple .ds-num{background:#FFFFFF!important;background-image:none!important;color:#C81E1E!important;border:1px solid #E3DDD0!important}html body #daily-simple .ds-num b{color:#C81E1E!important}html body #daily-simple .ds-num span{color:#374151!important}html body .headanim{display:none!important}
 @media(max-width:640px){html body details>summary{flex-wrap:wrap!important}html body details>summary .sumtitle{flex:1 1 140px!important}html body details{padding:6px 8px!important}html body details details{margin:6px 0!important}html body details>summary .sumtitle{min-width:96px!important;font-size:16.5px!important}}
-@media(max-width:640px){details>summary .sumtitle{font-size:17px!important}.secshare{font-size:11.5px!important;padding:4px 7px!important}.expbtn{font-size:12px!important;padding:4px 7px!important}#cplan-top20 article.card{flex-basis:238px!important}.tools{top:44px}}
+@media(max-width:640px){details>summary .sumtitle{font-size:17px!important}.secshare{font-size:12.5px!important;padding:8px 10px!important}.expbtn{font-size:13px!important;padding:8px 10px!important}#cplan-top20 article.topcard{min-height:calc((100svh - 210px)/2.5)}.tools{top:44px}}
+#cplan-top20 .formula{color:#374151!important;font-size:14.5px;line-height:1.6;margin:4px 0 8px}
+#cplan-top20 .ranknum{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#1F2937;color:#FFFFFF;font-size:22px;font-weight:900;margin-right:8px;vertical-align:middle}
+#cplan-top20 .savetag{display:inline-block;background:#C81E1E;color:#FFFFFF;font-weight:900;font-size:15px;border-radius:999px;padding:5px 12px;vertical-align:middle}
+#cplan-top20 .offcircle{position:absolute;top:12px;right:12px;width:64px;height:64px;border-radius:50%;background:#C81E1E;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:12px;font-weight:800}
+#cplan-top20 .offcircle b{font-size:19px}
+#cplan-top20 article.topcard h3{font-size:18px!important;line-height:1.35!important;padding-right:8px;margin:4px 0!important}#cplan-top20 article.topcard{padding:10px 76px 10px 12px!important}#cplan-top20 article.topcard .btn{padding:8px 14px!important;margin:4px 0!important}#cplan-top20 .cprice{padding:6px 8px!important;margin:4px 0!important}
+#cplan-top20 article.topcard .disc,#cplan-top20 article.topcard .org,#cplan-top20 article.topcard .people,#cplan-top20 article.topcard .thr,#cplan-top20 article.topcard .area,#cplan-top20 article.topcard .prize,#cplan-top20 article.topcard .note,#cplan-top20 article.topcard .sharerow{display:none!important}
+#cplan-top20 article.topcard{content-visibility:visible!important}
+#cplan-top20 .scoremeta{color:#374151!important;font-size:14px;font-weight:700;margin:6px 0}
+.cp-avg{font-size:26px;font-weight:900;color:#C81E1E!important}
+.cp-orig{font-size:14px;color:#4B5563!important;text-decoration:line-through}
+.cp-market{font-size:16px;color:#1F2937!important;font-weight:700}
+.cp-off{background:#C81E1E;color:#FFFFFF!important;border-radius:999px;padding:2px 10px;font-weight:900}
+.cp-warn{color:#991B1B!important;font-weight:900}
+.chip,.kwchip,.fchip,.dchip,.ds-cat{min-height:44px!important}
+html body .secshare,html body .expbtn{min-height:44px!important;max-width:100%!important;white-space:normal!important;flex:0 1 auto!important}html body details>summary{flex-wrap:wrap!important}
+#cplan-top20 article.topcard{contain-intrinsic-size:auto!important}
+#cplan-top20 article.topcard>div:not(.cprice){display:none!important}#cplan-top20 .cp-off{display:none!important}
+.langbar button{min-height:44px!important}
 </style>
 <script id="supermarket-a-js">(function(){
 function run(){
@@ -1966,8 +2004,8 @@ function run(){
  if(!document.getElementById("hk-stores")){
   var by={};document.querySelectorAll("article.card").forEach(function(c){var o=c.dataset.organizer||"";if(!o)return;var d=c.dataset.deadline||"";(by[o]=by[o]||{n:0,near:""});by[o].n++;if(d&&(!by[o].near||d<by[o].near))by[o].near=d;});
   var stores=Object.keys(by).filter(function(o){return by[o].n>=20}).sort(function(a,b){return by[b].n-by[a].n});
-  if(stores.length){var sec=document.createElement("section");sec.id="hk-stores";sec.innerHTML="<h2>店家目錄（點店名看全部）</h2>";
-   stores.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="hk-store";b.innerHTML="<span></span><span><b>"+by[o].n+"件</b> 最近截止 "+(by[o].near?by[o].near.slice(5).replace("-","/"):"")+"</span>";b.firstChild.textContent=o;b.addEventListener("click",function(){var q=document.getElementById("q");if(q){q.value=o;q.dispatchEvent(new Event("input",{bubbles:true}));q.scrollIntoView({behavior:"smooth",block:"start"});}});sec.appendChild(b);});
+  if(stores.length){var sec=document.createElement("section");sec.id="hk-stores";sec.innerHTML="<h2>店家目錄（點店名看全部）</h2><p class='hint'>完整度標示（2026-12-26）：抓不到的明說，不假裝齊全。</p><div class='hk-grid'></div>";
+   stores.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="hk-store";var COMP={"康是美":"抓到137/355續抓","屈臣氏":"後段被擋續抓","日藥本舖":"1件，待補","萬家福":"44件未核價","樂家康":"門市限定待補","美廉社":"APP寄杯待核","全聯福利中心":"官網+門市回報","寶雅 POYA":"440件"};b.innerHTML="<span></span><small><b>"+by[o].n+"件</b> 最近截止 "+(by[o].near?by[o].near.slice(5).replace("-","/"):"")+(COMP[o]?"<br>"+COMP[o]:"")+"</small>";b.firstChild.textContent=o;b.addEventListener("click",function(){var q=document.getElementById("q");if(q){q.value=o;q.dispatchEvent(new Event("input",{bubbles:true}));q.scrollIntoView({behavior:"smooth",block:"start"});}});sec.querySelector(".hk-grid").appendChild(b);});
    var top=document.getElementById("cplan-top20");if(top&&top.parentNode)top.parentNode.insertBefore(sec,top.nextSibling);}
  }
 }
@@ -1977,7 +2015,7 @@ setTimeout(run,1000);setTimeout(run,2500);
 
 
 <script id="hk-split-v1">
-/* hk-split-v1 2026-12-26-v3-cloud-main-supermarket-a: shell + static JSON shards (split to avoid 413).
+/* hk-split-v1 2026-12-26-v4-cloud-main-vertical-top10: shell + static JSON shards (split to avoid 413).
    Fetches shards, injects skeleton+cards+enDict, then runs deferred content
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
