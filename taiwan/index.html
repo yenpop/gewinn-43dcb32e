@@ -21537,7 +21537,7 @@ if(header){
  var rr=top?top.querySelector('.refreshrow'):null;
  if(upd)header.appendChild(upd);
  if(upd)upd.after(badge());
- if(/\/taiwan\//.test(path))header.appendChild(nav([['../','🏠 回首頁'],['../deutschland/','🇩🇪 去德國']]));
+ if(/\/taiwan\//.test(path))header.appendChild(nav([['../','🏠 回首頁']]));
  else if(/\/deutschland\//.test(path))header.appendChild(nav([['../','🏠 <span class="i18n" data-zh="回首頁" data-en="Home">回首頁</span>'],['../taiwan/','🇹🇼 <span class="i18n" data-zh="去台灣" data-en="Go to Taiwan">去台灣</span>']]));
  if(rr)header.appendChild(rr);
  if(top)top.remove();
