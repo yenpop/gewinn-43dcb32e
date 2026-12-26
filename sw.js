@@ -13,7 +13,7 @@ async function iconPng(size){
   return new Response(b,{headers:{"Content-Type":"image/png"}});
 }
 /* 我來找好康 SW: network-first, never stale-gate */
-const C="haokang-v9";
+const C="haokang-v10-20261227";
 self.addEventListener("install",e=>{self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
