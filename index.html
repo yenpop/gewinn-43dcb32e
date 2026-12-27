@@ -347,8 +347,19 @@ article.card{padding:8px 12px 6px}
 .card .price .tag{font-size:12px;padding:1px 6px}
 .card .price .pct{display:none}
 }
+
+/* 2026-12-27批2: 分享自己選勾選框(平常隱藏不擠版面,按我自己選才出現)/圖來源/對帳 */
+.sellab{display:none!important}
+body.hk-pick .sellab{display:inline-flex!important;align-items:center;gap:3px;flex:none;min-height:44px;padding:0 8px;border:2px solid #047857;border-radius:999px;background:#ecfdf5;color:#065f46;font-weight:900;font-size:14px;cursor:pointer}
+body.hk-pick .sellab input{width:22px;height:22px;flex:none}
+body.hk-pick .card:has(.sel:checked){outline:3px solid #047857;outline-offset:-3px}
+.imgsrc{display:block;font-size:11px;color:#64748b;text-align:center;line-height:1.3}
+.countnote{font-size:14px;color:#475569;line-height:1.7;margin:10px 2px 0}
+.catbtn.cat-gov{grid-column:1/-1}
+.catbtn b{white-space:normal!important;overflow-wrap:anywhere}
+body.hk-pick .cardrow .meta{display:none!important}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-104553-66e11c97 --></head><body>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-110148-07e4465a --></head><body>
 <div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -392,7 +403,7 @@ var _bl=document.getElementById("bar-line");if(_bl)_bl.addEventListener("click",
 var _bw=document.getElementById("bar-wa");if(_bw)_bw.addEventListener("click",function(){barShare("wa");});
 var _bc=document.getElementById("bar-copy");if(_bc)_bc.addEventListener("click",function(){var t=shareCap(selectedTexts());if(t.length)copyText(t.join("\n\n---\n\n"),this);});
 var _bx=document.getElementById("bar-clear");if(_bx)_bx.addEventListener("click",function(){
- document.querySelectorAll(".sel:checked").forEach(function(cb){cb.checked=false;});updateBar();});
+ document.querySelectorAll(".sel:checked").forEach(function(cb){cb.checked=false;});document.body.classList.remove("hk-pick");updateBar();});
 /* 分享本區（所有區塊同一套）：按下去不預設選取，先跳提示「每次最高分享10筆，
    請選取；若沒有選取，系統隨機抽10筆。」可自己勾選（最多10，超過擋下提示），
    或按隨機抽10（每按一次不同10筆）。台灣LINE、德國LINE+WhatsApp（分享列決定）。 */
@@ -424,10 +435,11 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
   if(ev.target===ov)act="cancel";
   if(!act)return;
   ov.remove();
-  if(act==="cancel")return;
+  if(act==="cancel"){if(!selKeyCount())document.body.classList.remove("hk-pick");return;}
   if(act==="use"){updateBar();shareToast(en?("Sharing your "+already+" selected item(s) - pick how to share below."):("已選 "+already+" 筆，在下面選分享方式。"));return;}
   if(act==="own"){var d=box===document?null:(box.tagName==="DETAILS"?box:box.closest("details"));if(d)d.open=true;
-   shareToast(en?"Tick the items you want (up to 10), then pick how to share below.":"請勾選要分享的活動（最多10筆），選好在下面選分享方式。");
+   document.body.classList.add("hk-pick");
+   shareToast(en?"Tick the items you want (up to 10; tap Show more for later items), then pick how to share below.":"請勾選要分享的活動（最多10筆，後面的按「再看更多」），選好在下面選分享方式。");
    if(box!==document&&box.scrollIntoView)box.scrollIntoView({block:"start"});return;}
   if(act==="random"){
    var batch=null,tries=0;
@@ -504,7 +516,7 @@ var home=document.getElementById("home"),layer2=document.getElementById("layer2"
     noresult=document.getElementById("noresult"),result=document.getElementById("result");
 var MAIN=["全聯","寶雅","屈臣氏","康是美","7-ELEVEN","全家","美廉社","萬家福","樂家康","其他"];
 var PASTEL={"全聯":"#EFF6FF","寶雅":"#FDF2F8","屈臣氏":"#F0FDFA","康是美":"#FFF7ED","7-ELEVEN":"#ECFDF5","全家":"#F0FDF4","美廉社":"#FEF2F2","萬家福":"#EFF6FF","樂家康":"#F7FEE7","其他":"#F1F5F9"};
-var CATNAME={bogo:"買一送一",discount:"折扣優惠",free:"免費抽獎",gov:"政府活動"};
+var CATNAME={bogo:"買一送一",discount:"折扣優惠",free:"免費抽獎",paid:"要消費活動",gov:"政府活動"};
 var route={kind:"home"},sortMode="pct",pcat="",filterBogo=false,shown=20,navDepth=0;
 var extra={tag:"",dtype:"",cat:"",spend:""};
 var qtop=document.getElementById("qtop"),q=document.getElementById("q");
@@ -514,6 +526,7 @@ function inCat(c,cat){
   if(cat==="bogo")return isBogo(c);
   if(cat==="discount")return isDisc(c)&&!isBogo(c);
   if(cat==="free")return c.dataset.spend==="free"&&!isDisc(c);
+  if(cat==="paid")return c.dataset.spend==="paid"&&!isDisc(c);
   if(cat==="gov")return c.dataset.gov==="1";
   return false;
 }
@@ -623,7 +636,7 @@ function parseHash(){
     if(parts[2]==="store"&&MAIN.indexOf(parts[3])>=0){route={kind:"catstore",cat:parts[1],store:parts[3]};if(parts[1]==="bogo"){filterBogo=true;syncCaps();}}
     else route={kind:"catgroup",cat:parts[1]};
     return;}
-  if(parts[0]==="cat"&&(parts[1]==="free"||parts[1]==="gov")){
+  if(parts[0]==="cat"&&(parts[1]==="free"||parts[1]==="paid"||parts[1]==="gov")){
     route={kind:"catlist",cat:parts[1]};sortMode="deadline";syncCaps();return;}
   if(parts[0]==="search"){route={kind:"search",kw:parts.slice(1).join("/")};return;}
   route={kind:"home"};
@@ -1201,7 +1214,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["taiwan/data/20261227-104553-66e11c97/data-cards-0.json", "taiwan/data/20261227-104553-66e11c97/data-cards-1.json", "taiwan/data/20261227-104553-66e11c97/data-cards-10.json", "taiwan/data/20261227-104553-66e11c97/data-cards-2.json", "taiwan/data/20261227-104553-66e11c97/data-cards-3.json", "taiwan/data/20261227-104553-66e11c97/data-cards-4.json", "taiwan/data/20261227-104553-66e11c97/data-cards-5.json", "taiwan/data/20261227-104553-66e11c97/data-cards-6.json", "taiwan/data/20261227-104553-66e11c97/data-cards-7.json", "taiwan/data/20261227-104553-66e11c97/data-cards-8.json", "taiwan/data/20261227-104553-66e11c97/data-cards-9.json", "taiwan/data/20261227-104553-66e11c97/data-meta.json"];
+var SHARDS=["taiwan/data/20261227-110148-07e4465a/data-cards-0.json", "taiwan/data/20261227-110148-07e4465a/data-cards-1.json", "taiwan/data/20261227-110148-07e4465a/data-cards-10.json", "taiwan/data/20261227-110148-07e4465a/data-cards-2.json", "taiwan/data/20261227-110148-07e4465a/data-cards-3.json", "taiwan/data/20261227-110148-07e4465a/data-cards-4.json", "taiwan/data/20261227-110148-07e4465a/data-cards-5.json", "taiwan/data/20261227-110148-07e4465a/data-cards-6.json", "taiwan/data/20261227-110148-07e4465a/data-cards-7.json", "taiwan/data/20261227-110148-07e4465a/data-cards-8.json", "taiwan/data/20261227-110148-07e4465a/data-cards-9.json", "taiwan/data/20261227-110148-07e4465a/data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
