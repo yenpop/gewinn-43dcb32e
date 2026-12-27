@@ -384,8 +384,32 @@ body{padding-bottom:200px}
 main{padding-bottom:180px}
 footer{padding-bottom:180px}
 }
+/* 2026-12-27拍板6項 */
+.card .price .pavg{font-size:16px;font-weight:900;color:#9F1239;background:#FFF1F2;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.card .price .pavg b{font-size:24px;color:#E11D48}
+.card .price .ptot{font-size:15.5px;font-weight:900;color:#0f172a;white-space:nowrap}
+#pager button{min-height:56px;padding:0 32px;font-size:18px;border-radius:28px}
+.groupbtn b{white-space:normal!important;overflow-wrap:anywhere;line-height:1.25}
+#pager .pginfo{font-size:17px}
+#fab{bottom:14px}
+@media(max-width:640px){
+.card .price{flex-wrap:nowrap;overflow:hidden;column-gap:3px}
+.card .price .pavg{font-size:13px;padding:1px 5px}
+.card .price .pavg b{font-size:19px}
+.card .price .ptot{font-size:12.5px}
+.card .price .tag{font-size:11.5px;padding:1px 5px}
+#top6 .card .price .pavg{font-size:12.5px}
+#top6 .card .price .pavg b{font-size:17px}
+#top6 .card .price .ptot{font-size:12px}
+#pool.storetop .card .price .pavg b{font-size:17px}
+#pool.storetop .card .price .ptot{font-size:12px}
+#pool.storetop .cheaper,#pool.storetop .card .price .pct{display:inline!important;font-size:12.5px;font-weight:900;color:#059669;white-space:nowrap}
+#pool.storetop .card .price .tag{display:none!important}
+#pager button{min-height:56px;padding:0 26px;font-size:17px}
+body{padding-bottom:230px}main{padding-bottom:210px}footer{padding-bottom:210px}
+}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-121932-f4858b5e --></head><body>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-125657-1211e596 --></head><body>
 <div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -538,8 +562,8 @@ var cards=[].slice.call(pool.querySelectorAll("article.card"));
 var pager=document.createElement("div");pager.id="pager";pager.hidden=true;
 pager.innerHTML='<button type="button" id="pgprev">← 上一頁</button><span class="pginfo"></span><button type="button" id="pgnext">下一頁 →</button>';
 pool.after(pager);
-pager.querySelector("#pgprev").addEventListener("click",function(){if(page>1){page--;applyList(true);}});
-pager.querySelector("#pgnext").addEventListener("click",function(){page++;applyList(true);});
+pager.querySelector("#pgprev").addEventListener("click",function(){if(page>1){page--;applyList(false);window.scrollTo(0,0);}});
+pager.querySelector("#pgnext").addEventListener("click",function(){page++;applyList(false);window.scrollTo(0,0);});
 var home=document.getElementById("home"),layer2=document.getElementById("layer2"),
     top6=document.getElementById("top6"),groupbox=document.getElementById("groupbox"),
     title=document.getElementById("layer2title"),countEl=document.getElementById("layer2count"),
@@ -562,7 +586,7 @@ function inCat(c,cat){
   return false;
 }
 function baseList(){
-  if(route.kind==="storecat")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c)&&(!route.pcat||c.dataset.pcat===route.pcat);});
+  if(route.kind==="storecat")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c)&&(!route.pcat||c.dataset.pcat===route.pcat||c.dataset.subcat===route.pcat);});
   if(route.kind==="catstore"&&route.cat==="bogo")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c);});
   if(route.kind==="catstore")return cards.filter(function(c){return inCat(c,route.cat)&&c.dataset.store2===route.store;});
   if(route.kind==="catlist")return cards.filter(function(c){return inCat(c,route.cat);});
@@ -651,7 +675,14 @@ function renderStoreHome(){
   groupbox.innerHTML='<div class="storehomehead" style="grid-column:1/-1">選分類看（每頁20筆）</div>';
   var cells=[["","全部優惠",all.length]];
   cats.forEach(function(cat){var n=all.filter(function(c){return c.dataset.pcat===cat;}).length;
-    if(n>0)cells.push([cat,cat,n]);});
+    if(n<=0)return;
+    /* 拍板: 康是美/屈臣氏「其他」與寶雅「美妝保養」細拆子分類, 子加總=原分類 */
+    var split=(cat==="其他"&&(store==="康是美"||store==="屈臣氏"))||(cat==="美妝保養"&&store==="寶雅");
+    if(split){var subs={};all.forEach(function(c){if(c.dataset.pcat===cat&&c.dataset.subcat)subs[c.dataset.subcat]=(subs[c.dataset.subcat]||0)+1;});
+      var keys=Object.keys(subs).sort(function(a,b){return subs[b]-subs[a];});
+      var sum=keys.reduce(function(s2,k){return s2+subs[k];},0);
+      if(keys.length>1&&sum===n){keys.forEach(function(k){cells.push([k,cat+"・"+k,subs[k]]);});return;}}
+    cells.push([cat,cat,n]);});
   cells.forEach(function(cell){
     var b=document.createElement("button");b.type="button";b.className="groupbtn";
     b.style.background=PASTEL[store]||"#F1F5F9";
@@ -789,6 +820,7 @@ if(clearBtn)clearBtn.addEventListener("click",function(){
 /* 採購清單 localStorage (保留 v5 key, 舊清單不消失) */
 var KEY="haokang-list-v5",list=[];
 try{list=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(list))list=[];}catch(e){list=[];}
+list=list.filter(function(x){return x&&typeof x==="object"&&x.name;});
 var fab=document.getElementById("fab"),drawer=document.getElementById("drawer"),
     itemsBox=document.getElementById("listItems");
 function escHtml(t){return String(t).replace(/[&<>\"']/g,function(ch){
@@ -820,7 +852,7 @@ function backfillList(){
 }
 function renderList(){
   if(!itemsBox)return;
-  if(!list.length){itemsBox.innerHTML='<p class="empty">還沒選商品。在商品卡按「＋ 清單」就會加進來。</p>';return;}
+  if(!list.length){itemsBox.innerHTML='<div class="listtotal">預估待買總額 $0</div><p class="empty">還沒選商品。在商品卡按「＋ 清單」就會加進來。</p>';return;}
   backfillList();
   /* 預估待買總額: 只算未勾已買; 已買另列不混入。金額整數元.5進位。 */
   var sum=0,doneSum=0,uncounted=0;
@@ -839,7 +871,7 @@ function renderList(){
       var priceHtml=(isFinite(t)&&t>0)
         ?' <b>$'+Math.round(t)+(x.count?'（'+escHtml(x.count)+'件）':'')+"</b>"
         :(x.price?' <b>平均 $'+escHtml(x.price)+'</b>（未計入總額）'
-                 :' <span>價格未公布（未計入總額）</span>');
+                 :' <span>價格未公布或已下架（未計入總額，可刪除）</span>');
       return '<div class="listrow"><label><input type="checkbox" data-i="'+i+'"'+(x.done?" checked":"")+
         '><span class="'+(x.done?"done":"")+'">'+escHtml(x.name)+priceHtml+"</span></label>"+
         '<button type="button" class="listdel" data-i="'+i+'" aria-label="刪除這一項">刪除</button></div>';}).join("");
@@ -1309,7 +1341,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["taiwan/data/20261227-121932-f4858b5e/data-cards-0.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-1.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-10.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-2.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-3.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-4.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-5.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-6.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-7.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-8.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-9.json", "taiwan/data/20261227-121932-f4858b5e/data-meta.json"];
+var SHARDS=["taiwan/data/20261227-125657-1211e596/data-cards-0.json", "taiwan/data/20261227-125657-1211e596/data-cards-1.json", "taiwan/data/20261227-125657-1211e596/data-cards-10.json", "taiwan/data/20261227-125657-1211e596/data-cards-11.json", "taiwan/data/20261227-125657-1211e596/data-cards-2.json", "taiwan/data/20261227-125657-1211e596/data-cards-3.json", "taiwan/data/20261227-125657-1211e596/data-cards-4.json", "taiwan/data/20261227-125657-1211e596/data-cards-5.json", "taiwan/data/20261227-125657-1211e596/data-cards-6.json", "taiwan/data/20261227-125657-1211e596/data-cards-7.json", "taiwan/data/20261227-125657-1211e596/data-cards-8.json", "taiwan/data/20261227-125657-1211e596/data-cards-9.json", "taiwan/data/20261227-125657-1211e596/data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
