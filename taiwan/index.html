@@ -181,7 +181,66 @@ main{padding-bottom:150px}
 .storerow,.capsrow{scrollbar-width:none}.storerow::-webkit-scrollbar,.capsrow::-webkit-scrollbar{display:none}
 .cardrow .meta{white-space:nowrap}
 .cardrow{gap:6px}.cardrow .addlist{padding:0 12px}.cardrow a.btn{padding:8px 12px;white-space:nowrap}
+/* 2026-12-27 電腦版3 Bug修復：詳情全寬/截止不換行/3欄不互拉 */
+.pool,#top6{align-items:start}
+.cardrow>.meta{white-space:nowrap;flex:0 1 auto}
+.cardmore-body{order:5;flex:1 1 100%;width:calc(100% + 84px);max-width:calc(100% + 84px);margin-left:-84px;min-width:0;box-sizing:border-box}
+.cardmain>.cardmore-body{display:block;width:calc(100% + 84px);max-width:calc(100% + 84px);margin:4px 0 4px -84px;box-sizing:border-box}
+.cardmore-body a.btn.cta-in-detail{display:none}
+/* 2026-12-27 手機390一畫面4筆精簡卡 */
+@media(max-width:640px){
+article.card{padding:10px 12px 8px}
+.cardflex{gap:10px}
+.card h3{font-size:15px;line-height:1.3;margin-bottom:2px}
+.card .price{margin:0;gap:4px;flex-wrap:nowrap;overflow:hidden;align-items:center}
+.card .price b{font-size:20px}
+.card .price .mkt{display:none}
+.card .price .pct{font-size:14px}
+.cardrow{margin-top:2px;flex-wrap:nowrap}
+.cardmain>.cardmore-body{width:calc(100% + 82px);max-width:calc(100% + 82px);margin-left:-82px}
+.layer2head{gap:6px;flex-wrap:nowrap}
+#layer2count{display:none}
+#feedbackbtn{width:44px;height:44px;padding:0;font-size:0;border-radius:50%;bottom:66px!important}
+#feedbackbtn::after{content:"💬";font-size:18px}
+.backbtn{min-height:44px;padding:0 12px;font-size:15px}
+#layer2title{font-size:20px}
+.layer2head .secshare{min-height:38px;padding:0 10px;font-size:13px;margin-left:auto}
+.capsrow .cap{min-height:38px;padding:0 13px;font-size:14.5px}
+#feedbackbtn{right:12px!important;left:auto!important}
+.cardrow>.meta{font-size:13.5px}
+details.cardmore>summary{min-height:44px;padding:0 2px}
+.cardrow .addlist{justify-self:end;min-height:44px;padding:0 14px;white-space:nowrap}
+.cardrow>a.btn{display:none}
+.cardmore-body{width:calc(100% + 82px);max-width:calc(100% + 82px);margin-left:-82px}
+.cardmore-body a.btn.cta-in-detail{display:inline-flex;min-height:44px;margin:8px 0;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.pool{gap:10px}
+#top6{gap:10px}
+.layer2head{padding:4px 0 2px}
+.capsrow{padding:2px 2px 6px}
+#fab{bottom:12px;right:12px;min-height:48px;padding:0 16px}
+#feedbackbtn{bottom:70px!important;right:12px}
+body{padding-bottom:150px}
+}
+/* 2026-12-27 左欄:72圖+通路小標籤;卡面不放連結按鈕,連結只在詳情內 */
+.cardleft{flex:0 0 72px;width:72px;display:flex;flex-direction:column;gap:4px}
+.chantag{display:block;width:72px;box-sizing:border-box;text-align:center;font-size:11.5px;font-weight:800;line-height:1.5;padding:1px 0;border-radius:999px;white-space:nowrap;pointer-events:none}
+.chantag.ch-online{background:#EDE9FE;color:#6D28D9}
+.chantag.ch-store{background:#FEF3C7;color:#92400E}
+.chantag.ch-neutral{background:#F1F5F9;color:#475569}
+.cardrow>a.btn{display:none!important}
+.cardmore-body a.btn.cta-in-detail{display:inline-flex;min-height:44px;margin:8px 0;padding:8px 16px;border-radius:999px;white-space:nowrap}
 @media(max-width:640px){#top6{grid-template-columns:minmax(0,1fr)}.catgrid{grid-template-columns:1fr 1fr}.layer2head{top:60px}#layer2title{font-size:20px}}
+/* 2026-12-27 4小修: 頂部留白/浮鈕分開/官方文字連結 */
+html{scroll-padding-top:88px}
+main{padding-top:20px}
+.homeblock{scroll-margin-top:88px;padding-top:16px}
+.storerow{padding-top:8px}
+.storerow .storebtn{line-height:1.35}
+.cardmore-body a.official-link{display:inline-block;margin:8px 0;font-size:15px;font-weight:800;color:#1D4ED8;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){
+#feedbackbtn{left:12px!important;right:auto!important;bottom:14px!important}
+#fab{right:12px;bottom:12px}
+}
 </style>
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --></head><body>
 <div id="gate"><div class="gatebox">
@@ -281,6 +340,13 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
 (function(){
 "use strict";
 if(window.__hkV7)return;window.__hkV7=1;
+/* 詳情展開移到按鈕列正下方橫跨整卡（display:contents+order在Chrome失效，改DOM搬移） */
+document.addEventListener("toggle",function(e){
+  var d=e.target;if(!d.classList||!d.classList.contains("cardmore"))return;
+  var row=d.closest(".cardrow"),main=d.closest(".cardmain");if(!row||!main)return;
+  var body=d.querySelector(".cardmore-body")||main.querySelector(":scope>.cardmore-body");if(!body)return;
+  if(d.open){row.after(body);}else{d.appendChild(body);}
+},true);
 var pool=document.getElementById("pool");if(!pool)return;
 var cards=[].slice.call(pool.querySelectorAll("article.card"));
 var home=document.getElementById("home"),layer2=document.getElementById("layer2"),
@@ -970,7 +1036,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["data-cards-0.json", "data-cards-1.json", "data-cards-10.json", "data-cards-11.json", "data-cards-2.json", "data-cards-3.json", "data-cards-4.json", "data-cards-5.json", "data-cards-6.json", "data-cards-7.json", "data-cards-8.json", "data-cards-9.json", "data-meta.json"];
+var SHARDS=["data-cards-0.json", "data-cards-1.json", "data-cards-10.json", "data-cards-11.json", "data-cards-12.json", "data-cards-2.json", "data-cards-3.json", "data-cards-4.json", "data-cards-5.json", "data-cards-6.json", "data-cards-7.json", "data-cards-8.json", "data-cards-9.json", "data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
