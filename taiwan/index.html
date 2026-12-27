@@ -358,8 +358,24 @@ body.hk-pick .card:has(.sel:checked){outline:3px solid #047857;outline-offset:-3
 .catbtn.cat-gov{grid-column:1/-1}
 .catbtn b{white-space:normal!important;overflow-wrap:anywhere}
 body.hk-pick .cardrow .meta{display:none!important}
+/* 2026-12-27實測修: 底部留足空間浮鈕/分享條不蓋卡片; 手機Top6補便宜% */
+body{padding-bottom:210px}
+main{padding-bottom:190px}
+footer{padding-bottom:190px}
+body.hasbar{padding-bottom:280px}
+body.hasbar main{padding-bottom:260px}
+@media(max-width:640px){
+#top6 .card .price .pct{display:inline!important;font-size:12px;white-space:nowrap}
+#top6 .card .price b{font-size:17px}
+#top6 .card .price .pavg{font-size:12px}
+#top6 .card .price{column-gap:2px}
+#top6 .card .price .tag{display:none}
+body{padding-bottom:200px}
+main{padding-bottom:180px}
+footer{padding-bottom:180px}
+}
 </style>
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-110148-07e4465a --></head><body>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-120322-a0c532fa --></head><body>
 <div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -538,7 +554,12 @@ function baseList(){
   if(route.kind==="search"){
     var kw=(route.kw||"").trim().toLowerCase();
     return cards.filter(function(c){
-      if(kw&&c.textContent.toLowerCase().indexOf(kw)<0)return false;
+      var hay=c.textContent.toLowerCase();
+      /* 咖啡搜尋排除咖啡因養髮液/咖啡館針織帽; 牛奶排除牛奶灌溉米(直接搜全名仍找得到) */
+      if(kw.indexOf("咖啡因")<0)hay=hay.replace(/咖啡因/g,"");
+      if(kw.indexOf("咖啡館")<0)hay=hay.replace(/咖啡館/g,"");
+      if(kw.indexOf("牛奶灌溉")<0)hay=hay.replace(/牛奶灌溉米/g,"");
+      if(kw&&hay.indexOf(kw)<0)return false;
       if(extra.tag&&(" "+c.dataset.tags+" ").indexOf(" "+extra.tag+" ")<0)return false;
       if(extra.dtype&&c.dataset.discount!==extra.dtype)return false;
       if(extra.cat&&c.dataset.cat!==extra.cat)return false;
@@ -609,6 +630,8 @@ function renderHome(){
 }
 function render(){
   parseHash();
+  /* 切回首頁/換店清搜尋框殘字(搜尋頁本身保留) */
+  if(route.kind!=="search"){if(qtop)qtop.value="";if(q)q.value="";}
   if(route.kind==="home"){renderHome();return;}
   home.hidden=true;layer2.hidden=false;
   // return top6 cards to pool first
@@ -725,15 +748,31 @@ function syncAddBtns(){
     var on=!!names[b.dataset.store+"|"+b.dataset.name];
     b.classList.toggle("added",on);b.textContent=on?"已加入 ✓":"＋ 清單";});
 }
+function backfillList(){
+  /* 舊存清單缺總價: 從最新卡片資料補讀(data-total/data-count), 補到就存回 */
+  var byKey={},byName={};
+  document.querySelectorAll(".addlist").forEach(function(b){
+    if(b.dataset.total){byKey[b.dataset.store+"|"+b.dataset.name]=b;byName[b.dataset.name]=b;}});
+  var changed=false;
+  list.forEach(function(x){
+    var t=parseFloat(x.total);
+    if(!(isFinite(t)&&t>0)){
+      var b=byKey[x.store+"|"+x.name]||byName[x.name];
+      if(b){x.total=b.dataset.total;x.count=b.dataset.count||x.count||"";changed=true;}
+    }});
+  if(changed){try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){}}
+}
 function renderList(){
   if(!itemsBox)return;
   if(!list.length){itemsBox.innerHTML='<p class="empty">還沒選商品。在商品卡按「＋ 清單」就會加進來。</p>';return;}
-  /* 2026-12-27第1批: 預估應付總額用應付總額口徑(data-total, 與卡片大字一致);
-     無總額資料(價格未公布/舊清單只有平均價)不計入總額並明標, 不亂加。金額整數元.5進位。 */
-  var sum=0,uncounted=0;
+  backfillList();
+  /* 預估待買總額: 只算未勾已買; 已買另列不混入。金額整數元.5進位。 */
+  var sum=0,doneSum=0,uncounted=0;
   list.forEach(function(x){var t=parseFloat(x.total);
-    if(isFinite(t)&&t>0)sum+=t;else uncounted++;});
-  var totalHtml='<div class="listtotal">預估應付總額 $'+Math.round(sum)+
+    if(isFinite(t)&&t>0){if(x.done)doneSum+=t;else sum+=t;}
+    else if(!x.done)uncounted++;});
+  var totalHtml='<div class="listtotal">預估待買總額 $'+Math.round(sum)+
+    (doneSum?'<small>已買 $'+Math.round(doneSum)+'（已從待買總額扣除）</small>':'')+
     (uncounted?'<small>另有 '+uncounted+' 項價格未公布，未計入總額</small>':'')+"</div>";
   var groups={},order=[];
   list.forEach(function(x,i){if(!groups[x.store]){groups[x.store]=[];order.push(x.store);}
@@ -1214,7 +1253,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["data/20261227-110148-07e4465a/data-cards-0.json", "data/20261227-110148-07e4465a/data-cards-1.json", "data/20261227-110148-07e4465a/data-cards-10.json", "data/20261227-110148-07e4465a/data-cards-2.json", "data/20261227-110148-07e4465a/data-cards-3.json", "data/20261227-110148-07e4465a/data-cards-4.json", "data/20261227-110148-07e4465a/data-cards-5.json", "data/20261227-110148-07e4465a/data-cards-6.json", "data/20261227-110148-07e4465a/data-cards-7.json", "data/20261227-110148-07e4465a/data-cards-8.json", "data/20261227-110148-07e4465a/data-cards-9.json", "data/20261227-110148-07e4465a/data-meta.json"];
+var SHARDS=["data/20261227-120322-a0c532fa/data-cards-0.json", "data/20261227-120322-a0c532fa/data-cards-1.json", "data/20261227-120322-a0c532fa/data-cards-10.json", "data/20261227-120322-a0c532fa/data-cards-2.json", "data/20261227-120322-a0c532fa/data-cards-3.json", "data/20261227-120322-a0c532fa/data-cards-4.json", "data/20261227-120322-a0c532fa/data-cards-5.json", "data/20261227-120322-a0c532fa/data-cards-6.json", "data/20261227-120322-a0c532fa/data-cards-7.json", "data/20261227-120322-a0c532fa/data-cards-8.json", "data/20261227-120322-a0c532fa/data-cards-9.json", "data/20261227-120322-a0c532fa/data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
