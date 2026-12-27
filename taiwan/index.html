@@ -330,8 +330,25 @@ article.card{padding:8px 12px 6px}
 .card h3{font-size:14.5px;line-height:1.25}
 .card .price b{font-size:19px}
 }
+/* 2026-12-27 第1批: 應付總額+平均一件 / 採購清單總額+單筆刪除 */
+.card .price .pcnt{font-size:14px;font-weight:800;color:#475569;white-space:nowrap}
+.card .price .pavg{font-size:14px;font-weight:900;color:#9F1239;white-space:nowrap;background:#FFF1F2;border-radius:8px;padding:2px 6px}
+#drawer .listtotal{font-size:18px;font-weight:900;color:#9F1239;background:#FFF1F2;border-radius:12px;padding:10px 12px;margin:0 0 8px}
+#drawer .listtotal small{display:block;font-size:13.5px;color:#475569;font-weight:700}
+#drawer .listrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid #EEF2F6}
+#drawer .listrow label{flex:1;min-width:0}
+#drawer .listdel{flex:none;min-height:44px;padding:0 14px;border:2px solid #E11D48;background:#fff;color:#BE123C;border-radius:22px;font-size:14.5px;font-weight:900;cursor:pointer;font-family:inherit}
+@media(max-width:640px){
+/* 手機價格行壓回1行保一畫面4筆: 總額+件數+平均一件+標籤; 便宜%手機藏(詳情計算行有, 電腦版顯示) */
+.card .price{flex-wrap:nowrap;overflow:hidden;column-gap:3px}
+.card .price b{font-size:18px}
+.card .price .pcnt{font-size:12.5px}
+.card .price .pavg{font-size:12.5px;padding:0;background:none}
+.card .price .tag{font-size:12px;padding:1px 6px}
+.card .price .pct{display:none}
+}
 </style>
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-103114-f82f5ec6 --></head><body>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-104553-66e11c97 --></head><body>
 <div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -698,23 +715,37 @@ function syncAddBtns(){
 function renderList(){
   if(!itemsBox)return;
   if(!list.length){itemsBox.innerHTML='<p class="empty">還沒選商品。在商品卡按「＋ 清單」就會加進來。</p>';return;}
+  /* 2026-12-27第1批: 預估應付總額用應付總額口徑(data-total, 與卡片大字一致);
+     無總額資料(價格未公布/舊清單只有平均價)不計入總額並明標, 不亂加。金額整數元.5進位。 */
+  var sum=0,uncounted=0;
+  list.forEach(function(x){var t=parseFloat(x.total);
+    if(isFinite(t)&&t>0)sum+=t;else uncounted++;});
+  var totalHtml='<div class="listtotal">預估應付總額 $'+Math.round(sum)+
+    (uncounted?'<small>另有 '+uncounted+' 項價格未公布，未計入總額</small>':'')+"</div>";
   var groups={},order=[];
   list.forEach(function(x,i){if(!groups[x.store]){groups[x.store]=[];order.push(x.store);}
     groups[x.store].push([x,i]);});
-  itemsBox.innerHTML=order.map(function(s){
+  itemsBox.innerHTML=totalHtml+order.map(function(s){
     return "<h3>"+escHtml(s)+"</h3>"+groups[s].map(function(pair){
-      var x=pair[0],i=pair[1];
-      return '<label><input type="checkbox" data-i="'+i+'"'+(x.done?" checked":"")+
-        '><span class="'+(x.done?"done":"")+'">'+escHtml(x.name)+
-        (x.price?' <b>$'+escHtml(x.price)+"</b>":"")+"</span></label>";}).join("");
+      var x=pair[0],i=pair[1],t=parseFloat(x.total);
+      var priceHtml=(isFinite(t)&&t>0)
+        ?' <b>$'+Math.round(t)+(x.count?'（'+escHtml(x.count)+'件）':'')+"</b>"
+        :(x.price?' <b>平均 $'+escHtml(x.price)+'</b>（未計入總額）'
+                 :' <span>價格未公布（未計入總額）</span>');
+      return '<div class="listrow"><label><input type="checkbox" data-i="'+i+'"'+(x.done?" checked":"")+
+        '><span class="'+(x.done?"done":"")+'">'+escHtml(x.name)+priceHtml+"</span></label>"+
+        '<button type="button" class="listdel" data-i="'+i+'" aria-label="刪除這一項">刪除</button></div>';}).join("");
   }).join("");
   itemsBox.querySelectorAll("input[type=checkbox]").forEach(function(cb){
     cb.addEventListener("change",function(){list[+cb.dataset.i].done=cb.checked;saveList();});});
+  itemsBox.querySelectorAll(".listdel").forEach(function(btn){
+    btn.addEventListener("click",function(){list.splice(+btn.dataset.i,1);saveList();});});
 }
 document.addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest(".addlist"):null;if(!b)return;
   var exists=list.some(function(x){return x.store===b.dataset.store&&x.name===b.dataset.name;});
-  if(!exists){list.push({name:b.dataset.name,store:b.dataset.store,price:b.dataset.price||"",done:false});saveList();}
+  if(!exists){list.push({name:b.dataset.name,store:b.dataset.store,
+    price:b.dataset.total||"",total:b.dataset.total||"",count:b.dataset.count||"",done:false});saveList();}
 });
 if(fab&&drawer)fab.addEventListener("click",function(){drawer.hidden=!drawer.hidden;renderList();});
 var closeBtn=document.getElementById("drawerClose");
@@ -1170,7 +1201,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["data/20261227-103114-f82f5ec6/data-cards-0.json", "data/20261227-103114-f82f5ec6/data-cards-1.json", "data/20261227-103114-f82f5ec6/data-cards-2.json", "data/20261227-103114-f82f5ec6/data-cards-3.json", "data/20261227-103114-f82f5ec6/data-cards-4.json", "data/20261227-103114-f82f5ec6/data-cards-5.json", "data/20261227-103114-f82f5ec6/data-cards-6.json", "data/20261227-103114-f82f5ec6/data-cards-7.json", "data/20261227-103114-f82f5ec6/data-cards-8.json", "data/20261227-103114-f82f5ec6/data-cards-9.json", "data/20261227-103114-f82f5ec6/data-meta.json"];
+var SHARDS=["data/20261227-104553-66e11c97/data-cards-0.json", "data/20261227-104553-66e11c97/data-cards-1.json", "data/20261227-104553-66e11c97/data-cards-10.json", "data/20261227-104553-66e11c97/data-cards-2.json", "data/20261227-104553-66e11c97/data-cards-3.json", "data/20261227-104553-66e11c97/data-cards-4.json", "data/20261227-104553-66e11c97/data-cards-5.json", "data/20261227-104553-66e11c97/data-cards-6.json", "data/20261227-104553-66e11c97/data-cards-7.json", "data/20261227-104553-66e11c97/data-cards-8.json", "data/20261227-104553-66e11c97/data-cards-9.json", "data/20261227-104553-66e11c97/data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
