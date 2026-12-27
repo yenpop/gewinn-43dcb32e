@@ -269,6 +269,67 @@ main{padding-top:20px}
 @media(min-width:641px){
 #feedbackbtn{left:12px!important;right:auto!important;bottom:12px!important;top:auto!important}
 }
+/* 2026-12-27 緊急修復: 排序列/檔數/意見鈕進頁尾/底部留白 */
+.capsrow{flex-wrap:nowrap;overflow-x:auto}
+.caplabel{writing-mode:horizontal-tb;white-space:nowrap;flex:0 0 auto}
+.capsrow .cap{flex:0 0 auto;white-space:nowrap}
+.cardrow>.meta{white-space:nowrap}
+main{padding-bottom:96px}
+footer{padding-bottom:96px}
+footer #feedbackbtn{position:static!important;width:auto!important;height:auto!important;min-height:44px;padding:8px 18px!important;font-size:15px!important;border-radius:999px;margin:10px auto;display:block}
+footer #feedbackbtn::after{content:none!important}
+@media(max-width:640px){
+#layer2count{display:inline!important}
+.layer2head{flex-wrap:wrap}
+#feedbackpanel .fbbox{width:94vw;max-height:86vh;overflow-y:auto;margin-bottom:12px;box-sizing:border-box}
+}
+
+/* 2026-12-27 真機7Bug: 換行不橫滑/搜尋滿寬/零重疊/分享不變形 */
+.storerow,.capsrow{flex-wrap:wrap!important;overflow-x:visible!important}
+.caplabel{white-space:nowrap!important;writing-mode:horizontal-tb!important}
+.layer2head .secshare{white-space:nowrap!important;flex:none!important;min-height:44px;padding:0 14px;font-size:14px;margin-left:auto}
+.cardrow{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.cardrow>.meta{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.cardrow .detailbtn{flex:none;white-space:nowrap;padding:0 2px}
+.cardrow .addlist{flex:none;white-space:nowrap;margin-left:0}
+@media(max-width:640px){
+header.topbar{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"brand refresh" "search search";gap:6px 8px;padding:8px 12px 10px;align-items:center}
+header.topbar .brand{grid-area:brand;font-size:18px}
+header.topbar .refreshbtn{grid-area:refresh;width:44px;height:40px;padding:0;font-size:0;border-radius:50%}
+header.topbar .refreshbtn::after{content:"↻";font-size:20px;font-weight:900}
+header.topbar input[type=search]{grid-area:search;width:100%;box-sizing:border-box;height:44px;font-size:16px}
+.layer2head{top:104px}
+html{scroll-padding-top:112px}
+.storerow{gap:6px;padding:2px 0 4px}
+.storerow .storebtn{flex:1 1 29%;min-height:50px;padding:6px 8px;font-size:15px;align-items:center;text-align:center}
+.storerow .storebtn small{font-size:12.5px}
+.capsrow{gap:6px;padding:3px 0 5px}
+.capsrow .cap{min-height:38px;padding:0 9px;font-size:13.5px}
+.caplabel{font-size:12.5px}
+.cardrow{gap:8px}
+.cardrow>.meta{font-size:13.5px}
+.cardrow .detailbtn{font-size:14.5px;min-height:44px}
+.cardrow .addlist{min-height:44px;padding:0 12px;font-size:14.5px}
+.layer2head{gap:6px}
+#layer2title{font-size:19px}
+.backbtn{padding:0 12px;font-size:14.5px}
+}
+
+@media(max-width:640px){
+main{padding-top:10px}
+header.topbar{padding:6px 12px 8px;gap:5px 8px}
+header.topbar .refreshbtn{height:36px}
+header.topbar input[type=search]{height:42px}
+.layer2head{top:94px;padding:2px 0}
+.capsrow{gap:5px;padding:2px 0 4px}
+.capsrow .cap{min-height:36px;padding:0 7px;font-size:13px}
+#sortcaps .cap{padding:0 6px;font-size:12.5px}
+.capdiv{display:none}
+.caplabel{font-size:12px}
+article.card{padding:8px 12px 6px}
+.card h3{font-size:14.5px;line-height:1.25}
+.card .price b{font-size:19px}
+}
 </style>
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --></head><body>
 <div id="gate"><div class="gatebox">
@@ -278,7 +339,7 @@ main{padding-top:20px}
 <input id="gatepw" type="password" autocomplete="current-password" placeholder="輸入密碼" aria-label="輸入密碼">
 <button type="button" id="gatebtn">進入</button>
 <p id="gateerr" role="alert"></p></div></div>
-<header class="topbar"><span class="brand">我來找好康</span><input id="qtop" type="search" autocomplete="off" placeholder="搜尋咖啡、牙膏…" aria-label="搜尋好康"><button type="button" class="refreshbtn" onclick="(function(){var u=new URL(location.href);u.searchParams.set('v',Date.now());location.href=u.toString();})()">↻ 重新整理</button></header>
+<header class="topbar"><span class="brand">我來找好康</span><input id="qtop" type="search" autocomplete="off" placeholder="搜尋咖啡、牙膏…" aria-label="搜尋好康"><button type="button" class="refreshbtn" aria-label="重新整理" onclick="(function(){var u=new URL(location.href);u.searchParams.set('v',Date.now());location.href=u.toString();})()">↻ 重新整理</button></header>
 <main><div id="hk-shell-status"><p class="empty">🔒 登入後載入活動資料… / Log in to load the activities…</p></div></main>
 <div id="sharebar" hidden><span>已選 <span id="barcnt">0</span> 筆</span><button type="button" id="bar-line">LINE 分享</button><button type="button" id="bar-copy" class="cp">複製文字</button><button type="button" id="bar-clear" class="cl">清除</button></div>
 <button type="button" id="topbtn" hidden aria-label="回頂部">↑</button>
@@ -322,7 +383,8 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
  e.preventDefault();e.stopPropagation();
  var en=document.documentElement.lang==="en",seen={},cards=[];
  var scope=b.dataset.scope==="all";
- var box=scope?document:b.closest("[data-sec]");if(!box)return;
+ var box=scope?document:b.closest("[data-sec]");
+ if(!box)box=document.getElementById("layer2")||document;
  box.querySelectorAll(scope?".mainsec .card":".card").forEach(function(c){
   if(c.hidden)return;
   if(!seen[c.dataset.key]){seen[c.dataset.key]=1;cards.push(c);}});
@@ -414,6 +476,8 @@ window.addEventListener("popstate",function(){
   if(detailSuppressPop){detailSuppressPop=false;return;}
   if(!detailOverlay.hidden)closeDetail(true);
 });
+(function(){var tries=0;var iv=setInterval(function(){tries++;var b=document.getElementById("feedbackbtn");var f=document.querySelector("footer");
+if(b&&f){f.appendChild(b);clearInterval(iv);}else if(tries>40)clearInterval(iv);},250);})();
 var pool=document.getElementById("pool");if(!pool)return;
 var cards=[].slice.call(pool.querySelectorAll("article.card"));
 var home=document.getElementById("home"),layer2=document.getElementById("layer2"),
@@ -438,6 +502,7 @@ function inCat(c,cat){
 }
 function baseList(){
   if(route.kind==="store")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c);});
+  if(route.kind==="catstore"&&route.cat==="bogo")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c);});
   if(route.kind==="catstore")return cards.filter(function(c){return inCat(c,route.cat)&&c.dataset.store2===route.store;});
   if(route.kind==="catlist")return cards.filter(function(c){return inCat(c,route.cat);});
   if(route.kind==="search"){
@@ -538,7 +603,7 @@ function parseHash(){
   if(!parts.length){route={kind:"home"};return;}
   if(parts[0]==="store"&&MAIN.indexOf(parts[1])>=0){route={kind:"store",store:parts[1]};return;}
   if(parts[0]==="cat"&&(parts[1]==="bogo"||parts[1]==="discount")){
-    if(parts[2]==="store"&&MAIN.indexOf(parts[3])>=0){route={kind:"catstore",cat:parts[1],store:parts[3]};}
+    if(parts[2]==="store"&&MAIN.indexOf(parts[3])>=0){route={kind:"catstore",cat:parts[1],store:parts[3]};if(parts[1]==="bogo"){filterBogo=true;syncCaps();}}
     else route={kind:"catgroup",cat:parts[1]};
     return;}
   if(parts[0]==="cat"&&(parts[1]==="free"||parts[1]==="gov")){
@@ -574,7 +639,7 @@ document.querySelectorAll("#sortcaps .cap").forEach(function(b){
     shown=20;syncCaps();applyList(true);});});
 document.querySelectorAll("#pcatcaps .cap").forEach(function(b){
   b.addEventListener("click",function(){
-    pcat=b.dataset.pcat||"";shown=20;syncCaps();applyList(true);});});
+    var v=b.dataset.pcat||"";pcat=(v&&pcat===v)?"":v;shown=20;syncCaps();applyList(true);});});
 if(morebtn)morebtn.addEventListener("click",function(){shown+=20;applyList(true);});
 var topbtn=document.getElementById("topbtn");
 if(topbtn){window.addEventListener("scroll",function(){topbtn.hidden=window.scrollY<600;},{passive:true});
