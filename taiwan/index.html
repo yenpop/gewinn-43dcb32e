@@ -241,6 +241,34 @@ main{padding-top:20px}
 #feedbackbtn{left:12px!important;right:auto!important;bottom:14px!important}
 #fab{right:12px;bottom:12px}
 }
+/* 2026-12-27 最後一波: 排序/篩選分開, 詳情視窗瘦身, 電腦浮鈕貼左下 */
+.caplabel{flex:0 0 auto;align-self:center;font-size:13px;font-weight:900;color:#64748B;white-space:nowrap}
+.capdiv{flex:0 0 auto;align-self:center;width:2px;height:28px;background:#CBD5E1;border-radius:2px;margin:0 2px}
+.capsrow .cap.filtercap{border-style:dashed}
+.capsrow .cap.filtercap.on{background:#059669;border-color:#059669;color:#fff}
+.detailbtn{min-height:44px;padding:0 6px;border:0;background:none;font-size:15px;font-weight:800;color:#1D4ED8;cursor:pointer;font-family:inherit;white-space:nowrap}
+.cardmore-body[hidden]{display:none!important}
+#detailoverlay{position:fixed;inset:0;z-index:10020;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:18px}
+#detailoverlay[hidden]{display:none!important}
+.detailpanel{background:#fff;border-radius:20px;width:min(520px,94vw);max-height:86vh;overflow:auto;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(15,23,42,.35);position:relative}
+.detailpanel h3{margin:0 36px 10px 0;font-size:18px;line-height:1.4}
+.detailclose{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:#EEF2F6;font-size:20px;font-weight:900;cursor:pointer;color:#0f172a}
+.detailpanel .cardmore-body{width:auto!important;max-width:none!important;margin:0!important}
+.dline{font-size:16px;line-height:1.55;padding:7px 0;border-top:1px solid #EEF2F6}
+.dline.doline{font-weight:900;color:#9F1239}
+.dline.dremind{color:#475569;font-size:15px}
+.dbtns{display:flex;gap:8px;margin-top:12px}
+.dbtn{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;border:2px solid #1E3A8A;background:#fff;color:#1E3A8A;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;text-decoration:none;white-space:nowrap;padding:0 6px}
+.dbtn-official{background:#1E3A8A;color:#fff}
+@media(max-width:640px){
+#detailoverlay{align-items:flex-end;padding:0}
+.detailpanel{width:100vw;max-height:82vh;border-radius:22px 22px 0 0;animation:hkSheetUp .22s ease-out}
+@keyframes hkSheetUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+}
+@media(max-width:640px){.capsrow{gap:6px}.capsrow .cap{padding:0 7px;font-size:13.5px}.caplabel{font-size:12px}.capdiv{margin:0}}
+@media(min-width:641px){
+#feedbackbtn{left:12px!important;right:auto!important;bottom:12px!important;top:auto!important}
+}
 </style>
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --></head><body>
 <div id="gate"><div class="gatebox">
@@ -340,13 +368,52 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
 (function(){
 "use strict";
 if(window.__hkV7)return;window.__hkV7=1;
-/* 詳情展開移到按鈕列正下方橫跨整卡（display:contents+order在Chrome失效，改DOM搬移） */
-document.addEventListener("toggle",function(e){
-  var d=e.target;if(!d.classList||!d.classList.contains("cardmore"))return;
-  var row=d.closest(".cardrow"),main=d.closest(".cardmain");if(!row||!main)return;
-  var body=d.querySelector(".cardmore-body")||main.querySelector(":scope>.cardmore-body");if(!body)return;
-  if(d.open){row.after(body);}else{d.appendChild(body);}
+/* 詳情視窗: 電腦置中/手機底部滑出; 關閉鈕/點外面/Esc/返回鍵可關 */
+var detailOverlay=document.createElement("div");detailOverlay.id="detailoverlay";detailOverlay.hidden=true;
+detailOverlay.innerHTML='<div class="detailpanel" role="dialog" aria-modal="true"><button type="button" class="detailclose" aria-label="關閉詳情">✕</button><h3 class="detailtitle"></h3><div class="detailbody"></div></div>';
+document.body.appendChild(detailOverlay);
+var detailOrigin=null,detailPushed=false,detailSuppressPop=false;
+function closeDetail(fromPop){
+  if(detailOverlay.hidden)return;
+  var body=detailOverlay.querySelector(".cardmore-body");
+  if(body&&detailOrigin){body.hidden=true;detailOrigin.appendChild(body);}
+  detailOverlay.hidden=true;document.body.style.overflow="";
+  detailOrigin=null;
+  if(detailPushed&&!fromPop){detailSuppressPop=true;history.back();}
+  detailPushed=false;
+}
+function openDetail(card){
+  var body=card.querySelector(".cardmore-body");if(!body)return;
+  detailOrigin=body.parentNode;
+  var h=card.querySelector("h3");
+  detailOverlay.querySelector(".detailtitle").textContent=h?h.textContent.trim():"詳情";
+  detailOverlay.querySelector(".detailbody").appendChild(body);
+  body.hidden=false;detailOverlay.hidden=false;document.body.style.overflow="hidden";
+  try{history.pushState({hkDetail:1},"",location.href);detailPushed=true;}catch(e){detailPushed=false;}
+  detailOverlay.querySelector(".detailclose").focus();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".detailbtn"):null;
+  if(b){var c=b.closest(".card");if(c)openDetail(c);return;}
+  if(e.target===detailOverlay)closeDetail(false);
+  if(e.target.closest&&e.target.closest(".detailclose"))closeDetail(false);
+  var sb=e.target.closest?e.target.closest("#detailoverlay .sharebtn"):null;
+  if(sb&&detailOrigin){
+    var card=detailOrigin.closest(".card");
+    if(card){e.stopPropagation();e.preventDefault();
+      var text=card.dataset.shareZh||"";
+      if(sb.dataset.ch==="copy"){
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text);
+        var o=sb.textContent;sb.textContent="已複製";setTimeout(function(){sb.textContent=o;},1500);
+      }else window.open("https://line.me/R/msg/text/?"+encodeURIComponent(text),"_blank","noopener");
+    }
+  }
 },true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail(false);});
+window.addEventListener("popstate",function(){
+  if(detailSuppressPop){detailSuppressPop=false;return;}
+  if(!detailOverlay.hidden)closeDetail(true);
+});
 var pool=document.getElementById("pool");if(!pool)return;
 var cards=[].slice.call(pool.querySelectorAll("article.card"));
 var home=document.getElementById("home"),layer2=document.getElementById("layer2"),
@@ -482,9 +549,11 @@ function parseHash(){
 }
 function go(hash){navDepth++;if(location.hash===hash){render();}else location.hash=hash;}
 function syncCaps(){
-  document.querySelectorAll("#sortcaps .cap").forEach(function(b){
-    var on=(b.dataset.sort===sortMode)||(b.dataset.sort==="bogo"&&filterBogo);
-    b.classList.toggle("on",on);});
+  document.querySelectorAll("#sortcaps .cap[data-sort]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.sort===sortMode);});
+  document.querySelectorAll("#sortcaps .cap[data-filter]").forEach(function(b){
+    var on=b.dataset.filter==="bogo"&&filterBogo;
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");});
   document.querySelectorAll("#pcatcaps .cap").forEach(function(b){
     b.classList.toggle("on",(b.dataset.pcat||"")===pcat);});
 }
@@ -500,8 +569,8 @@ document.querySelectorAll(".catbtn[data-cat]").forEach(function(b){
   b.addEventListener("click",function(){go("#/cat/"+b.dataset.cat);});});
 document.querySelectorAll("#sortcaps .cap").forEach(function(b){
   b.addEventListener("click",function(){
-    if(b.dataset.sort==="bogo"){filterBogo=!filterBogo;}
-    else sortMode=b.dataset.sort;
+    if(b.dataset.filter==="bogo"){filterBogo=!filterBogo;}
+    else if(b.dataset.sort)sortMode=b.dataset.sort;
     shown=20;syncCaps();applyList(true);});});
 document.querySelectorAll("#pcatcaps .cap").forEach(function(b){
   b.addEventListener("click",function(){
@@ -1036,7 +1105,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["data-cards-0.json", "data-cards-1.json", "data-cards-10.json", "data-cards-11.json", "data-cards-12.json", "data-cards-2.json", "data-cards-3.json", "data-cards-4.json", "data-cards-5.json", "data-cards-6.json", "data-cards-7.json", "data-cards-8.json", "data-cards-9.json", "data-meta.json"];
+var SHARDS=["data-cards-0.json", "data-cards-1.json", "data-cards-2.json", "data-cards-3.json", "data-cards-4.json", "data-cards-5.json", "data-cards-6.json", "data-cards-7.json", "data-cards-8.json", "data-cards-9.json", "data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
