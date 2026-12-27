@@ -369,13 +369,23 @@ body.hasbar main{padding-bottom:260px}
 #top6 .card .price b{font-size:17px}
 #top6 .card .price .pavg{font-size:12px}
 #top6 .card .price{column-gap:2px}
+@media(max-width:640px){#pool.storetop .cheaper{display:inline!important;font-size:13px}#pool.storetop .card .price{font-size:15px;column-gap:2px}#pool.storetop .tag{display:none!important}}
+/* 日期完整顯示不截斷: meta不縮不省略, 詳情/清單讓寬 */
+.cardrow>.meta{flex:0 0 auto!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+#pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 6px}
+#pager[hidden]{display:none!important}
+#pager button{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid #1E3A8A;background:#fff;color:#1E3A8A;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap}
+#pager button:disabled{opacity:.4;cursor:default}
+#pager .pginfo{font-size:16px;font-weight:900;color:#334155;white-space:nowrap}
+.storehomehead{font-size:19px;font-weight:900;margin:14px 2px 8px}
+@media(max-width:640px){.groupgrid{grid-template-columns:1fr 1fr}.cardrow{gap:5px}.cardrow .detailbtn{padding:0 1px;font-size:14px}.cardrow .addlist{padding:0 10px;font-size:14px}.cardrow>.meta{font-size:13px}}
 #top6 .card .price .tag{display:none}
 body{padding-bottom:200px}
 main{padding-bottom:180px}
 footer{padding-bottom:180px}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-120322-a0c532fa --></head><body>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261227-121932-f4858b5e --></head><body>
 <div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -525,6 +535,11 @@ window.addEventListener("popstate",function(){
 if(b&&f){f.appendChild(b);clearInterval(iv);}else if(tries>40)clearInterval(iv);},250);})();
 var pool=document.getElementById("pool");if(!pool)return;
 var cards=[].slice.call(pool.querySelectorAll("article.card"));
+var pager=document.createElement("div");pager.id="pager";pager.hidden=true;
+pager.innerHTML='<button type="button" id="pgprev">← 上一頁</button><span class="pginfo"></span><button type="button" id="pgnext">下一頁 →</button>';
+pool.after(pager);
+pager.querySelector("#pgprev").addEventListener("click",function(){if(page>1){page--;applyList(true);}});
+pager.querySelector("#pgnext").addEventListener("click",function(){page++;applyList(true);});
 var home=document.getElementById("home"),layer2=document.getElementById("layer2"),
     top6=document.getElementById("top6"),groupbox=document.getElementById("groupbox"),
     title=document.getElementById("layer2title"),countEl=document.getElementById("layer2count"),
@@ -533,7 +548,7 @@ var home=document.getElementById("home"),layer2=document.getElementById("layer2"
 var MAIN=["全聯","寶雅","屈臣氏","康是美","7-ELEVEN","全家","美廉社","萬家福","樂家康","其他"];
 var PASTEL={"全聯":"#EFF6FF","寶雅":"#FDF2F8","屈臣氏":"#F0FDFA","康是美":"#FFF7ED","7-ELEVEN":"#ECFDF5","全家":"#F0FDF4","美廉社":"#FEF2F2","萬家福":"#EFF6FF","樂家康":"#F7FEE7","其他":"#F1F5F9"};
 var CATNAME={bogo:"買一送一",discount:"折扣優惠",free:"免費抽獎",paid:"要消費活動",gov:"政府活動"};
-var route={kind:"home"},sortMode="pct",pcat="",filterBogo=false,shown=20,navDepth=0;
+var route={kind:"home"},sortMode="pct",pcat="",filterBogo=false,shown=20,navDepth=0,page=1;var PAGE_N=20;
 var extra={tag:"",dtype:"",cat:"",spend:""};
 var qtop=document.getElementById("qtop"),q=document.getElementById("q");
 function isBogo(c){return c.dataset.discount==="買一送一";}
@@ -547,7 +562,7 @@ function inCat(c,cat){
   return false;
 }
 function baseList(){
-  if(route.kind==="store")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c);});
+  if(route.kind==="storecat")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c)&&(!route.pcat||c.dataset.pcat===route.pcat);});
   if(route.kind==="catstore"&&route.cat==="bogo")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c);});
   if(route.kind==="catstore")return cards.filter(function(c){return inCat(c,route.cat)&&c.dataset.store2===route.store;});
   if(route.kind==="catlist")return cards.filter(function(c){return inCat(c,route.cat);});
@@ -590,14 +605,20 @@ function applyList(keepScroll){
   if(filterBogo)list=list.filter(isBogo);
   if(pcat)list=list.filter(function(c){return c.dataset.pcat===pcat;});
   list=sortCards(list);
+  var pages=Math.max(1,Math.ceil(list.length/PAGE_N));
+  if(page>pages)page=pages;if(page<1)page=1;
   var inSet=new Set(list);
-  list.forEach(function(c,i){c.hidden=false;c.classList.toggle("pg-hide",i>=shown);pool.appendChild(c);});
+  list.forEach(function(c,i){c.hidden=false;
+    c.classList.toggle("pg-hide",i<(page-1)*PAGE_N||i>=page*PAGE_N);pool.appendChild(c);});
   cards.forEach(function(c){if(!inSet.has(c)){c.hidden=true;c.classList.remove("pg-hide");}});
   if(noresult)noresult.hidden=list.length>0;
-  if(morebtn){morebtn.hidden=list.length<=shown;
-    morebtn.textContent="再看更多（剩 "+Math.max(0,list.length-shown)+" 筆）";}
+  if(morebtn)morebtn.hidden=true;
+  pager.hidden=pages<=1;
+  pager.querySelector(".pginfo").textContent="第 "+page+" / "+pages+" 頁";
+  pager.querySelector("#pgprev").disabled=page<=1;
+  pager.querySelector("#pgnext").disabled=page>=pages;
   if(countEl)countEl.textContent=list.length+" 檔";
-  if(result)result.textContent="找到 "+list.length+" 筆"+(list.length>shown?"（先顯示 "+shown+" 筆）":"");
+  if(result)result.textContent="找到 "+list.length+" 筆（第 "+page+"/"+pages+" 頁）";
   if(keepScroll)window.scrollTo(0,y);
   return list;
 }
@@ -621,6 +642,33 @@ function renderGroup(){
   groupbox.dataset.total=total;
   groupbox.dataset.sum=MAIN.reduce(function(s,m){return s+counts[m];},0);
 }
+function renderStoreHome(){
+  pool.classList.add("storetop");
+  var store=route.store;
+  var all=cards.filter(function(c){return c.dataset.store2===store&&isDisc(c);});
+  title.textContent=store;countEl.textContent=all.length+" 檔";
+  var cats=["飲料咖啡","零食餅乾","清潔衛生紙","美妝保養","其他"];
+  groupbox.innerHTML='<div class="storehomehead" style="grid-column:1/-1">選分類看（每頁20筆）</div>';
+  var cells=[["","全部優惠",all.length]];
+  cats.forEach(function(cat){var n=all.filter(function(c){return c.dataset.pcat===cat;}).length;
+    if(n>0)cells.push([cat,cat,n]);});
+  cells.forEach(function(cell){
+    var b=document.createElement("button");b.type="button";b.className="groupbtn";
+    b.style.background=PASTEL[store]||"#F1F5F9";
+    b.innerHTML="<b></b><small></small>";
+    b.querySelector("b").textContent=cell[1];
+    b.querySelector("small").textContent=cell[2]+" 檔";
+    b.addEventListener("click",function(){go("#/store/"+encodeURIComponent(store)+"/cat/"+encodeURIComponent(cell[0]||"all"));});
+    groupbox.appendChild(b);});
+  var head=document.createElement("div");head.className="storehomehead";
+  head.textContent="本店最划算前 6 名";pool.before(head);head.id="storeTopHead";
+  var top6s=sortCards(all).slice(0,6);var topSet=new Set(top6s);
+  top6s.forEach(function(c){c.hidden=false;c.classList.remove("pg-hide");pool.appendChild(c);});
+  all.forEach(function(c){if(!topSet.has(c)){c.hidden=false;c.classList.add("pg-hide");pool.appendChild(c);}});
+  cards.forEach(function(c){if(all.indexOf(c)<0){c.hidden=true;c.classList.remove("pg-hide");}});
+  pager.hidden=true;if(morebtn)morebtn.hidden=true;
+  if(noresult)noresult.hidden=true;
+}
 function renderHome(){
   home.hidden=false;layer2.hidden=true;
   var ranked=cards.filter(function(c){return +c.dataset.rank>0;})
@@ -636,13 +684,17 @@ function render(){
   home.hidden=true;layer2.hidden=false;
   // return top6 cards to pool first
   [].slice.call(top6.querySelectorAll("article.card")).forEach(function(c){pool.appendChild(c);});
+  var oldHead=document.getElementById("storeTopHead");if(oldHead)oldHead.remove();
   var isGroup=(route.kind==="catgroup");
-  groupbox.hidden=!isGroup;
-  capsBox.hidden=isGroup;pool.hidden=isGroup;
-  if(morebtn)morebtn.hidden=isGroup;
-  if(noresult&&isGroup)noresult.hidden=true;
-  if(isGroup){renderGroup();return;}
-  if(route.kind==="store")title.textContent=route.store;
+  var isStoreHome=(route.kind==="store");
+  groupbox.hidden=!(isGroup||isStoreHome);
+  capsBox.hidden=isGroup||isStoreHome;pool.hidden=isGroup;
+  document.getElementById("pcatcaps").style.display=(route.kind==="storecat")?"none":"";
+  if(morebtn)morebtn.hidden=isGroup||isStoreHome;
+  if(noresult&&(isGroup||isStoreHome))noresult.hidden=true;
+  if(isGroup){renderGroup();pager.hidden=true;return;}
+  if(isStoreHome){renderStoreHome();return;}
+  if(route.kind==="storecat")title.textContent=route.store+"・"+(route.pcat||"全部優惠");
   else if(route.kind==="catstore")title.textContent=CATNAME[route.cat]+"・"+route.store;
   else if(route.kind==="catlist")title.textContent=CATNAME[route.cat];
   else if(route.kind==="search")title.textContent=route.kw?("搜尋："+route.kw):"篩選結果";
@@ -652,9 +704,12 @@ function parseHash(){
   var h=location.hash||"";
   var parts=h.replace(/^#\/?/,"").split("/").filter(function(x){return x!=="";})
     .map(function(x){try{return decodeURIComponent(x);}catch(e){return x;}});
-  sortMode="pct";pcat="";filterBogo=false;shown=20;syncCaps();
+  sortMode="pct";pcat="";filterBogo=false;shown=20;page=1;syncCaps();
   if(!parts.length){route={kind:"home"};return;}
-  if(parts[0]==="store"&&MAIN.indexOf(parts[1])>=0){route={kind:"store",store:parts[1]};return;}
+  if(parts[0]==="store"&&MAIN.indexOf(parts[1])>=0){
+    if(parts[2]==="cat"&&parts[3]){route={kind:"storecat",store:parts[1],pcat:parts[3]==="all"?"":parts[3]};}
+    else route={kind:"store",store:parts[1]};
+    return;}
   if(parts[0]==="cat"&&(parts[1]==="bogo"||parts[1]==="discount")){
     if(parts[2]==="store"&&MAIN.indexOf(parts[3])>=0){route={kind:"catstore",cat:parts[1],store:parts[3]};if(parts[1]==="bogo"){filterBogo=true;syncCaps();}}
     else route={kind:"catgroup",cat:parts[1]};
@@ -678,6 +733,7 @@ function syncCaps(){
 window.addEventListener("hashchange",function(){render();window.scrollTo(0,0);});
 var back=document.getElementById("backbtn");
 if(back)back.addEventListener("click",function(){
+  if(route.kind==="storecat"){go("#/store/"+encodeURIComponent(route.store));return;}
   if(navDepth>0){navDepth--;history.back();}
   else location.hash="#/";
 });
@@ -689,10 +745,10 @@ document.querySelectorAll("#sortcaps .cap").forEach(function(b){
   b.addEventListener("click",function(){
     if(b.dataset.filter==="bogo"){filterBogo=!filterBogo;}
     else if(b.dataset.sort)sortMode=b.dataset.sort;
-    shown=20;syncCaps();applyList(true);});});
+    shown=20;page=1;syncCaps();applyList(true);});});
 document.querySelectorAll("#pcatcaps .cap").forEach(function(b){
   b.addEventListener("click",function(){
-    var v=b.dataset.pcat||"";pcat=(v&&pcat===v)?"":v;shown=20;syncCaps();applyList(true);});});
+    var v=b.dataset.pcat||"";pcat=(v&&pcat===v)?"":v;shown=20;page=1;syncCaps();applyList(true);});});
 if(morebtn)morebtn.addEventListener("click",function(){shown+=20;applyList(true);});
 var topbtn=document.getElementById("topbtn");
 if(topbtn){window.addEventListener("scroll",function(){topbtn.hidden=window.scrollY<600;},{passive:true});
@@ -1253,7 +1309,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["taiwan/data/20261227-120322-a0c532fa/data-cards-0.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-1.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-10.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-2.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-3.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-4.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-5.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-6.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-7.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-8.json", "taiwan/data/20261227-120322-a0c532fa/data-cards-9.json", "taiwan/data/20261227-120322-a0c532fa/data-meta.json"];
+var SHARDS=["taiwan/data/20261227-121932-f4858b5e/data-cards-0.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-1.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-10.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-2.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-3.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-4.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-5.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-6.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-7.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-8.json", "taiwan/data/20261227-121932-f4858b5e/data-cards-9.json", "taiwan/data/20261227-121932-f4858b5e/data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
