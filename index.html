@@ -46,6 +46,8 @@ article.card.top1{border-top:5px solid #d97706}article.card.top2{border-top:5px 
 .card .thumb{width:52px;height:52px;border-radius:14px;background:#ecfdf5;display:flex;align-items:center;justify-content:center;font-size:27px;float:right;margin:0 0 6px 8px}
 .card h3{margin:0 0 6px;font-size:17px;line-height:1.45;border:0;padding:0;background:none;box-shadow:none;display:block}
 .storechip{background:#e0e7ff;color:#1e3a8a;border-radius:8px;padding:1px 8px;margin-right:6px;font-size:14px;font-weight:800;white-space:nowrap}
+.single-media-badge{display:inline-block;background:#B91C1C;color:#FFFFFF;border-radius:10px;padding:5px 12px;margin:2px 0 6px;font-size:16px;font-weight:900;line-height:1.35;letter-spacing:.02em;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+@media(max-width:640px){.single-media-badge{font-size:15px;padding:5px 10px}}
 .area{font-weight:700;color:#9a3412;font-size:14px}
 .org{font-size:14px;color:var(--mut)}.official{color:#9a3412;font-weight:800}.unv{color:var(--mut)}
 .daily{background:#92400e;color:#fff;border-radius:6px;padding:1px 7px;font-weight:800;font-size:14px}
@@ -411,7 +413,7 @@ body{padding-bottom:230px}main{padding-bottom:210px}footer{padding-bottom:210px}
 #fab.fab-hide{transform:translateY(140%);opacity:0;pointer-events:none}
 body.fab-tilezone #fab{transform:translateY(140%);opacity:0;pointer-events:none}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261229-114619-f2c7654c --></head><body>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261229-182654-ec8efca3 --></head><body>
 <div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -1372,7 +1374,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["taiwan/data/20261229-114619-f2c7654c/data-cards-0.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-1.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-10.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-11.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-2.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-3.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-4.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-5.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-6.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-7.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-8.json", "taiwan/data/20261229-114619-f2c7654c/data-cards-9.json", "taiwan/data/20261229-114619-f2c7654c/data-meta.json"];
+var SHARDS=["taiwan/data/20261229-182654-ec8efca3/data-cards-0.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-1.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-10.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-11.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-12.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-2.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-3.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-4.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-5.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-6.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-7.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-8.json", "taiwan/data/20261229-182654-ec8efca3/data-cards-9.json", "taiwan/data/20261229-182654-ec8efca3/data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
