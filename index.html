@@ -153,6 +153,13 @@ main{max-width:1180px;margin:auto;padding:12px 14px 130px}
 #top6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .layer2head{position:sticky;top:66px;z-index:35;background:#EEF2F6;padding:8px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .backbtn{min-height:46px;border:0;border-radius:23px;background:#1E3A8A;color:#fff;font-size:16px;font-weight:900;padding:0 18px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.homebtn{min-height:46px;border:2px solid #1E3A8A;border-radius:23px;background:#fff;color:#1E3A8A;font-size:16px;font-weight:900;padding:0 16px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.zonerow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.zonebtn{flex:1 1 40%;min-height:56px;border:2px solid transparent;border-radius:16px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;color:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 10px}
+.zonebtn small{font-size:13.5px;color:#475569;font-weight:700}
+.zonebtn.zone-fastfood{background:#FFF7ED;border-color:#fdba74}
+.zonebtn.zone-drinks{background:#F0FDFA;border-color:#5eead4}
+.zonebtn:disabled{opacity:.55;cursor:default}
 #layer2title{font-size:22px;font-weight:900;margin:0;white-space:nowrap}
 #layer2count{color:#475569;font-weight:800;white-space:nowrap}
 .capsrow{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
@@ -413,7 +420,7 @@ body{padding-bottom:230px}main{padding-bottom:210px}footer{padding-bottom:210px}
 #fab.fab-hide{transform:translateY(140%);opacity:0;pointer-events:none}
 body.fab-tilezone #fab{transform:translateY(140%);opacity:0;pointer-events:none}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261230-234155-5a1e4725 --></head><body>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1432"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="hk-version" content="2026-12-27-v7-cloud-main-two-layer"><!-- 2026-12-27-v7-cloud-main-two-layer 來源=雲端主版 --><!-- hk-data-version:20261231-000015-dcfaee67 --></head><body>
 <div id="gate"><div class="gatebox">
 <h2>🔒 請輸入密碼</h2>
 <p>這頁給家人朋友看，輸入密碼就能進，同一台裝置不用再打。</p>
@@ -573,8 +580,10 @@ var home=document.getElementById("home"),layer2=document.getElementById("layer2"
     title=document.getElementById("layer2title"),countEl=document.getElementById("layer2count"),
     capsBox=document.getElementById("capsbox"),morebtn=document.getElementById("morebtn"),
     noresult=document.getElementById("noresult"),result=document.getElementById("result");
-var MAIN=["全聯","寶雅","屈臣氏","康是美","7-ELEVEN","全家","美廉社","萬家福","樂家康","其他"];
-var PASTEL={"全聯":"#EFF6FF","寶雅":"#FDF2F8","屈臣氏":"#F0FDFA","康是美":"#FFF7ED","7-ELEVEN":"#ECFDF5","全家":"#F0FDF4","美廉社":"#FEF2F2","萬家福":"#EFF6FF","樂家康":"#F7FEE7","其他":"#F1F5F9"};
+var MAIN=["全聯","寶雅","屈臣氏","康是美","7-ELEVEN","全家","美廉社","萬家福","樂家康","麥當勞","肯德基","必勝客","其他"];
+var PASTEL={"全聯":"#EFF6FF","寶雅":"#FDF2F8","屈臣氏":"#F0FDFA","康是美":"#FFF7ED","7-ELEVEN":"#ECFDF5","全家":"#F0FDF4","美廉社":"#FEF2F2","萬家福":"#EFF6FF","樂家康":"#F7FEE7","麥當勞":"#FFFBEB","肯德基":"#FEF2F2","必勝客":"#FFF7ED","其他":"#F1F5F9"};
+var ZONENAME={fastfood:"🍔 速食區",drinks:"🧋 飲料區（手搖＋咖啡）"};
+var SEARCH_ALIAS={"kfc":"肯德基","麥當當":"麥當勞","m記":"麥當勞","歡樂送":"麥當勞","pk雙饗卡":"肯德基","coco":"coco都可","pizza hut":"必勝客","starbucks":"星巴克","uniqlo":"uniqlo"};
 var CATNAME={bogo:"買一送一",discount:"折扣優惠",free:"免費抽獎",paid:"要消費活動",gov:"政府活動"};
 var route={kind:"home"},sortMode="pct",pcat="",subcat="",filterBogo=false,shown=20,navDepth=0,page=1;var PAGE_N=20;
 var extra={tag:"",dtype:"",cat:"",spend:""};
@@ -594,16 +603,18 @@ function baseList(){
   if(route.kind==="catstore"&&route.cat==="bogo")return cards.filter(function(c){return c.dataset.store2===route.store&&isDisc(c);});
   if(route.kind==="catstore")return cards.filter(function(c){return inCat(c,route.cat)&&c.dataset.store2===route.store;});
   if(route.kind==="catlist")return cards.filter(function(c){return inCat(c,route.cat);});
+  if(route.kind==="zone")return cards.filter(function(c){return (" "+(c.dataset.zone||"")+" ").indexOf(" "+route.zone+" ")>=0;});
   if(route.kind==="search"){
     var kw=(route.kw||"").trim().toLowerCase();
+    var kwAlias=SEARCH_ALIAS[kw]||"";
     return cards.filter(function(c){
       var _h3=c.querySelector("h3"),_pr=c.querySelector(".price");
-      var hay=((_h3?_h3.textContent:"")+" "+(_pr?_pr.textContent:"")+" "+(c.dataset.store2||"")+" "+(c.dataset.pcat||"")+" "+(c.dataset.discount||"")).toLowerCase();
+      var hay=((_h3?_h3.textContent:"")+" "+(_pr?_pr.textContent:"")+" "+(c.dataset.store2||"")+" "+(c.dataset.store||"")+" "+(c.dataset.organizer||"")+" "+(c.dataset.zone||"")+" "+(c.dataset.pcat||"")+" "+(c.dataset.discount||"")).toLowerCase();
       /* 咖啡搜尋排除咖啡因養髮液/咖啡館針織帽; 牛奶排除牛奶灌溉米(直接搜全名仍找得到) */
       if(kw.indexOf("咖啡因")<0)hay=hay.replace(/咖啡因/g,"");
       if(kw.indexOf("咖啡館")<0)hay=hay.replace(/咖啡館/g,"");
       if(kw.indexOf("牛奶灌溉")<0)hay=hay.replace(/牛奶灌溉米/g,"");
-      if(kw&&hay.indexOf(kw)<0)return false;
+      if(kw&&hay.indexOf(kw)<0&&(!kwAlias||hay.indexOf(kwAlias)<0))return false;
       if(extra.tag&&(" "+c.dataset.tags+" ").indexOf(" "+extra.tag+" ")<0)return false;
       if(extra.dtype&&c.dataset.discount!==extra.dtype)return false;
       if(extra.cat&&c.dataset.cat!==extra.cat)return false;
@@ -749,6 +760,7 @@ function render(){
   else if(route.kind==="catstore")title.textContent=CATNAME[route.cat]+"・"+route.store;
   else if(route.kind==="catlist")title.textContent=CATNAME[route.cat];
   else if(route.kind==="search")title.textContent=route.kw?("搜尋："+route.kw):"篩選結果";
+  else if(route.kind==="zone")title.textContent=ZONENAME[route.zone]||"專區";
   applyList(false);
 }
 function parseHash(){
@@ -768,6 +780,7 @@ function parseHash(){
   if(parts[0]==="cat"&&(parts[1]==="free"||parts[1]==="paid"||parts[1]==="gov")){
     route={kind:"catlist",cat:parts[1]};sortMode="deadline";syncCaps();return;}
   if(parts[0]==="search"){route={kind:"search",kw:parts.slice(1).join("/")};return;}
+  if(parts[0]==="zone"&&(parts[1]==="fastfood"||parts[1]==="drinks")){route={kind:"zone",zone:parts[1]};return;}
   route={kind:"home"};
   if(h&&h!=="#/"&&h!=="#"){history.replaceState(null,"","#/");}
 }
@@ -801,6 +814,10 @@ if(gb&&window.IntersectionObserver){new IntersectionObserver(function(es){
  document.body.classList.toggle("fab-tilezone",es.some(function(e){return e.isIntersecting&&!gb.hidden;}));
 },{threshold:0.05}).observe(gb);}
 })();
+var homebtn=document.getElementById("homebtn");
+if(homebtn)homebtn.addEventListener("click",function(){navDepth=0;go("#/");});
+document.querySelectorAll(".zonebtn[data-zone]").forEach(function(b){
+  b.addEventListener("click",function(){if(b.disabled)return;go("#/zone/"+b.dataset.zone);});});
 document.querySelectorAll(".storebtn[data-store]").forEach(function(b){
   b.addEventListener("click",function(){if(b.disabled)return;go("#/store/"+encodeURIComponent(b.dataset.store));});});
 document.querySelectorAll(".catbtn[data-cat]").forEach(function(b){
@@ -1374,7 +1391,7 @@ setInterval(function(){
    scripts in original order. Gate overlay behaviour unchanged from mono page. */
 (function(){
 "use strict";
-var SHARDS=["taiwan/data/20261230-234155-5a1e4725/data-cards-0.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-1.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-10.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-11.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-12.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-2.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-3.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-4.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-5.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-6.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-7.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-8.json", "taiwan/data/20261230-234155-5a1e4725/data-cards-9.json", "taiwan/data/20261230-234155-5a1e4725/data-meta.json"];
+var SHARDS=["taiwan/data/20261231-000015-dcfaee67/data-cards-0.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-1.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-10.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-11.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-2.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-3.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-4.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-5.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-6.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-7.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-8.json", "taiwan/data/20261231-000015-dcfaee67/data-cards-9.json", "taiwan/data/20261231-000015-dcfaee67/data-meta.json"];
 function setStatus(t,retry){
  var b=document.getElementById("hk-shell-status");if(!b)return;
  b.innerHTML='<p class="empty">'+t+'</p>'+(retry?'<button type="button" class="btn" id="hk-split-retry">再試一次</button>':"");
